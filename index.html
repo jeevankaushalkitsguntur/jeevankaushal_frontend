@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Jeevan Kaushal</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & BASIC --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR (Updated for Blue Theme) --- */
+        .sidebar {
+            width: 250px;
+            background-color: #345fd6; /* Changed to Blue */
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 1px solid #172554;
+            transition: transform 0.3s ease;
+            z-index: 100;
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: #ffffff; /* Changed to White */
+            font-size: 1.2rem;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            background: white; /* Added white bg for transparent logo visibility */
+            border-radius: 8px;
+            padding: 2px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #bfdbfe; /* Light blue-ish white text */
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Effect - Giving "Life" to the buttons */
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            color: #ffffff;
+            transform: translateX(5px); /* Slight movement on hover */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-link .icon {
+            font-size: 1.2rem;
+        }
+
+        .logout {
+            margin-top: auto;
+            color: #fda4af; /* Light Red */
+        }
+        
+        .logout:hover {
+            background-color: rgba(255, 71, 87, 0.1);
+            color: #fff;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            padding: 20px 40px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* --- SECTIONS --- */
+        .section-title {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 15px;
+            margin-top: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .featured-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .featured-wrapper {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 5px;
+            width: 100%;
+            /* Hide scrollbar */
+            scrollbar-width: none; 
+        }
+        
+        .featured-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* --- CARDS --- */
+        .featured-card, .featured-card1 {
+            min-width: 260px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .featured-card1 {
+            width: 100%; /* For the grand test */
+            align-items: center;
+            padding: 40px;
+        }
+
+        /* Card Colors */
+        .light-purple {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        .light-pink {
+            background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+        }
+        
+        .light-pp {
+             background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+             color: white;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.5);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            width: fit-content;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .featured-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            transition: all 0.2s;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .play-btn a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: #333;
+            color: #fff;
+        }
+        
+        .play-btn:hover a {
+            color: #fff;
+        }
+
+        .card-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .card-footer strong {
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        /* --- NAVIGATION ARROWS --- */
+        .nav-arrow {
+            background: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        
+        .nav-arrow:hover {
+            background: #f0f0f0;
+        }
+
+        .nav-arrow.left {
+            margin-right: 10px;
+        }
+        
+        .nav-arrow.right {
+            margin-left: 10px;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow: auto;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                border-right: none;
+            }
+            .logo {
+                margin-bottom: 0;
+                margin-right: 20px;
+                font-size: 0.9rem;
+            }
+            .nav-link span:last-child {
+                display: none;
+            }
+            .main-content {
+                padding: 15px;
+            }
+            .header {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+            .search-bar {
+                width: 100%;
+            }
+            .user-profile {
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <img src="assets/logo.png" alt="JK English Hub Logo">
+        <span>JK English<br>Hub</span>
+    </div>
+
+    <!-- Updated with href="#" and ready for your links -->
+    <a href="index.html" class="nav-link active">
+        <span class="icon">🏠</span>
+        <span>Home</span>
+    </a>
+
+    <a href="dailyquiz\index.html" class="nav-link">
+        <span class="icon">🔥</span>
+        <span>Daily Quiz & Streaks</span>
+    </a>
+
+    <a href="dashboad.html" class="nav-link">
+        <span class="icon">⏳</span>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="#" class="nav-link" onclick="commingSoonAlert()">
+        <span class="icon">🧠</span>
+        <span>Reasoning & Aptitude</span>
+    </a>
+
+    <!-- LOGOUT -->
+    <a href="login.html" class="nav-link logout" onclick="logoutUser()">
+        <span class="icon">🚪</span>
+        <span>Logout</span>
+    </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- HEADER (User Profile at Top Right) -->
+    <!-- Added inline CSS for top-right positioning and styling -->
+    <div class="user-profile" style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 30px;">
+        <a href="dashboad.html" class="profile-link" style="text-decoration: none; color: #333; display: flex; align-items: center; gap: 15px; background: white; padding: 8px 16px; border-radius: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+           <span style="font-size: 0.95rem;">Welcome, <strong id="welcome-name">User</strong></span>
+            <img src="https://i.ibb.co/6P0J9R9/avatar.png"
+                 alt="User Avatar"
+                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"
+                 style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #345fd6;">
+        </a>
+    </div>
+
+
+    <!-- ===== MODULE 1 (FOUNDATION) ===== --> 
+    <h2 class="section-title">FOUNDATION OF ENGLISH (Beginner Level)</h2>
+    <div class="featured-section">
+        <!-- LEFT ARROW -->
+        <button class="nav-arrow left" onclick="scrollFeatured(this, -1)">❮</button>
+        <!-- CARDS -->
+        <div class="featured-wrapper">
+            <div class="featured-card light-purple">
+                <span class="badge">Tense Module</span>
+                <h3>Introduction to English Communication</h3>
+                <!-- Used anchor tag inside play-btn -->
+                <div class="play-btn"><a href="modules/module1/introduction.html">▶</a></div>
+
+                <div class="card-footer">
+                    <div><strong>3</strong><span>Chapters</span></div>
+                    <div class="progress">2%</div>
+                </div>
+            </div>
+
+             <div class="featured-card light-pink">
+                <span class="badge">Tense Module</span>
+                <h3>Parts of Speech</h3>
+                <div class="play-btn"><a href="modules/module1/partsofspeech.html">▶</a></div>
+
+                <div class="card-footer">
+                    <div><strong>8</strong><span>Chapters</span></div>
+                    <div class="progress">0%</div>
+                </div>
+            </div>
+
+            <div class="featured-card light-purple">
+                <span class="badge">Tense Module</span>
+                <h3>Pronouns in Detail</h3>
+                <div class="play-btn"><a href="modules/module1/poronouns.html">▶</a></div>
+
+                <div class="card-footer">
+                    <div><strong>6</strong><span>Chapters</span></div>
+                    <div class="progress">0%</div>
+                </div>
+             </div>
+             <div class="featured-card light-pink">
+              <span class="badge">Grammar</span>
+              <h3>FOUNDATION OF ENGLISH QUIZ ✨</h3>
+              <div class="play-btn"><a href="quizs/module1.html">▶</a></div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT ARROW -->
+        <button class="nav-arrow right" onclick="scrollFeatured(this, 1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 2 ===== -->
+    <h2 class="section-title">CORE GRAMMAR STRUCTURE</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this, -1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Verb “Be” Forms</h3>
+        <div class="play-btn"><a href="modules/module2/beforms.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>4</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Verb “Have” Forms</h3>
+          <div class="play-btn"><a href="modules/module2/have.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>4</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>CORE GRAMMAR STRUCTURE QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module2.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this, 1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 3 ===== -->
+    <h2 class="section-title">TENSES – BASIC LEVEL</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Simple Present Tense</h3>
+          <div class="play-btn"><a href="modules/module3/simplepresent.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Simple Past Tense</h3>
+         <div class="play-btn"><a href="modules/module3/simplepast.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Simple Future Tense</h3>
+         <div class="play-btn"><a href="modules/module3/simplefuture.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>TENSES – BASIC LEVEL QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module3.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 4 ===== -->
+    <h2 class="section-title">TENSES – INTERMEDIATE LEVEL</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper" >
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Present Continuous Tense</h3>
+          <div class="play-btn"><a href="modules/module4/presentcontinous.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Past Continuous Tense</h3>
+          <div class="play-btn"><a href="modules/module4/pastcontinous.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Present Perfect Tense</h3>
+        <div class="play-btn"><a href="modules/module4/presentperfect.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Present Perfect Continuous Tense</h3>
+          <div class="play-btn"><a href="modules/module4/presentperfectcontinous.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>TENSES – INTERMEDIATE LEVEL QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module4.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 5 ===== -->
+    <h2 class="section-title">TENSES – ADVANCED LEVEL</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Past Perfect Tense</h3>
+          <div class="play-btn"><a href="modules/module5/pastperfecttense.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Past Perfect Continuous Tense</h3>
+          <div class="play-btn"><a href="modules/module5/pastperfectcontinoustense.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Future Perfect Tense</h3>
+         <div class="play-btn"><a href="modules/module5/futureperfecttense.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Future Perfect Continuous Tense</h3>
+          <div class="play-btn"><a href="modules/module5/futureperfectcontinoustense.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>TENSES – ADVANCED LEVEL QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module5.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+    
+    <!-- ===== MODULE 6 ===== -->
+    <h2 class="section-title">MODALS & AUXILIARY VERBS</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Modal Verbs</h3>
+          <div class="play-btn"><a href="modules/module6/modalverbs.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Obligation & Necessity</h3>
+          <div class="play-btn"><a href="modules/module6/obligationandneccesacity.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Polite Requests & Suggestions</h3>
+         <div class="play-btn"><a href="modules/module6/politerequest.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>MODALS & AUXILIARY VERBS QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module6.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 7 ===== -->
+    <h2 class="section-title">SENTENCE FORMATION & USAGE</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper" >
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Affirmative Sentences</h3>
+         <div class="play-btn"><a href="modules/module7/affirmativ.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Negative Sentences</h3>
+         <div class="play-btn"><a href="modules/module7/negativesentences.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Interrogative Sentences</h3>
+         <div class="play-btn"><a href="modules/module7/interogative.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Tag Questions</h3>
+         <div class="play-btn"><a href="modules/module7/tagquestion.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>SENTENCE FORMATION & USAGE QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module7.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 8 ===== -->
+    <h2 class="section-title">VERBALS & SPECIAL STRUCTURES</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper" >
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Gerund and Present Participle</h3>
+          <div class="play-btn"><a href="modules/module8/gerundandpresentparticiple.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Infinitives</h3>
+         <div class="play-btn"><a href="modules/module8/Infinitives.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Introductory “It”</h3>
+         <div class="play-btn"><a href="modules/module8/introductory.html">▶</a></div>
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>VERBALS & SPECIAL STRUCTURES QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module8.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 9 ===== -->
+    <h2 class="section-title">SPOKEN ENGLISH & CONVERSATION</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Daily Life Conversations</h3>
+         <div class="play-btn"><a href="modules/module9/dailyconversation.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Situational Dialogues</h3>
+      <div class="play-btn"><a href="modules/module9/situation.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Common Spoken English Errors</h3>
+         <div class="play-btn"><a href="modules/module9/commonspokenenglisherrors.html">▶</a></div>
+          <div class="card-footer">
+            <div><strong>7</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>SPOKEN ENGLISH & CONVERSATION QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module9.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 10 ===== -->
+    <h2 class="section-title">PRACTICE & APPLICATION</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Sentence Transformation Exercises</h3>
+          <div class="play-btn"><a href="modules/module10/sentencetransformationexcercise.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>6</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Passage Conversion</h3>
+          <div class="play-btn"><a href="modules/module10/passageconversion.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>6</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Speaking Practice Modules</h3>
+          <div class="play-btn"><a href="modules/module10/speakingpracticemodules.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>6</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>PRACTICE & APPLICATION QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module10.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 11 ===== -->
+    <h2 class="section-title">ADVANCED COMMUNICATION SKILLS</h2>
+    <div class="featured-section">
+      <button class="nav-arrow left" onclick="scrollFeatured(this,-1)">❮</button>
+      <div class="featured-wrapper">
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Expressing Opinions & Possibilities</h3>
+         <div class="play-btn"><a href="modules/module11/expressingprobabilities.html">▶</a></div>
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>Cause & Effect Expressions</h3>
+         <div class="play-btn"><a href="modules/module11/cause&effectexpressions.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+
+        <div class="featured-card light-purple">
+          <span class="badge">Grammar</span>
+          <h3>Confidence Building in English</h3>
+          <div class="play-btn"><a href="modules/module11/confidencebuildinginenglish.html">▶</a></div>
+
+          <div class="card-footer">
+            <div><strong>5</strong><span>Chapters</span></div>
+            <div class="progress">0%</div>
+          </div>
+        </div>
+         <div class="featured-card light-pink">
+          <span class="badge">Grammar</span>
+          <h3>ADVANCED COMMUNICATION SKILLS QUIZ ✨</h3>
+          <div class="play-btn"><a href="quizs/module11.html">▶</a></div>
+        </div>
+      </div>
+      <button class="nav-arrow right" onclick="scrollFeatured(this,1)">❯</button>
+    </div>
+
+    <!-- ===== MODULE 12 ===== -->
+    <div class="featured-section" style="margin-bottom: 50px; margin-top: 30px;">
+            <div class="featured-wrapper">        
+        <div class="featured-card1 light-pp">
+          <h3 style="text-align: center; margin-bottom: 0;">Grand Test</h3>
+        <div class="play-btn" style="position: static; margin-top: 20px;"><a href="quizs/module12.html">▶</a></div>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+<!-- MAIN SCRIPT -->
+<script>
+  
+    function scrollFeatured(btn, direction) {
+        // Find the wrapper relative to the button clicked
+        const section = btn.parentElement;
+        const wrapper = section.querySelector('.featured-wrapper');
+        const scrollAmount = 300; // Adjust scroll distance
+
+        if (wrapper) {
+            wrapper.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    function logoutUser() {
+        if(confirm("Are you sure you want to logout?")) {
+            alert("Logged out successfully!");
+            // window.location.href = 'login.html';
+        }
+    }
+    function loadUserName() {
+
+    const user = JSON.parse(localStorage.getItem("user_data"));
+
+    if (user && user.name) {
+        document.getElementById("welcome-name").innerText = user.name;
+    }
+
+}
+
+loadUserName();
+</script>
+<script src="js/paywall.js"></script>
+
+
+</body>
+</html>

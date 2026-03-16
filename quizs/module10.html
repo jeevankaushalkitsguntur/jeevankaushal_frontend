@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Practice & Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../js/api-glue.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'cyan': '#06b6d4',
+                            'teal': '#14b8a6',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'amber': '#f59e0b', 'amber-dark': '#d97706',
+                            'rose': '#f43f5e', 'rose-dark': '#be123c',
+                            'yellow': '#eab308',
+                            'green': '#22c55e',
+                            'red': '#ef4444',
+                        },
+                    },
+                    animation: {
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slideUp': 'slideUp 0.3s ease-out',
+                        'flip': 'flip 0.6s',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'slideUp': {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #1e293b;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fed7aa 100%); /* Orange/Amber tint */
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-3d {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-3d:active {
+            transform: scale(0.98);
+        }
+
+        /* Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-orange selection:text-white">
+
+    <!-- Header -->
+    <header class="h-20 bg-white/90 backdrop-blur-md border-b-4 border-candy-orange/20 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-4">
+            <button onclick="handleBack()" class="w-12 h-12 rounded-2xl bg-white hover:bg-orange-50 flex items-center justify-center text-slate-600 border-2 border-slate-200 shadow-sm active:translate-y-1 transition-all group">
+                <a href="../index.html"><i class="fas fa-arrow-left text-xl group-hover:scale-110 transition-transform"></i></a>
+            </button>
+            
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-candy-orange to-candy-rose flex items-center justify-center text-white font-bold shadow-lg animate-float">
+                    <i class="fas fa-dumbbell text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-slate-800 text-xl tracking-wide brand-font leading-none">
+                        MODULE <span class="text-candy-orange">TEN</span>
+                    </h1>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Practice & Application</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow overflow-y-auto relative scroll-smooth p-4 md:p-8">
+        <div class="max-w-4xl mx-auto min-h-full pb-20">
+            
+            <!-- HOME SCREEN -->
+            <div id="home-screen" class="animate-pop space-y-10">
+                
+                <!-- Welcome Banner -->
+                <div class="relative bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl border-4 border-white overflow-hidden text-center group">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-candy-orange/10 to-candy-rose/10"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block py-2 px-6 rounded-full bg-candy-orange text-white text-sm font-black uppercase tracking-widest mb-6 shadow-lg transform -rotate-2">Final Module</span>
+                        <h2 class="text-5xl md:text-6xl font-black text-slate-800 mb-6 brand-font tracking-tight">
+                            Put it into <span class="text-transparent bg-clip-text bg-gradient-to-r from-candy-orange to-candy-rose">Practice</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto font-bold leading-relaxed">
+                            Master sentence transformations, passage conversion, and real-world roleplay.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Study Card -->
+                    <div onclick="showStudy()" class="card-3d bg-white p-8 rounded-[2rem] shadow-xl border-4 border-white cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white to-candy-orange/5"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-orange to-candy-amber text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-slate-800 mb-3 brand-font">Interactive Study</h3>
+                            <p class="text-slate-500 font-bold mb-8 text-lg">Tools to transform sentences, convert passages, and practice speaking.</p>
+                            <div class="mt-auto flex items-center text-candy-orange font-black text-lg">
+                                Open Tools <i class="fas fa-arrow-right ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card -->
+                    <div onclick="startQuiz()" class="card-3d bg-slate-800 p-8 rounded-[2rem] shadow-xl border-4 border-slate-700 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-rose to-candy-orange text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-3 brand-font">Final Challenge</h3>
+                            <p class="text-slate-400 font-bold mb-8 text-lg">10 Questions on transformations and application. Pass: 7/10.</p>
+                            <div class="mt-auto flex items-center text-candy-rose font-black text-lg">
+                                Start Quiz <i class="fas fa-play ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDY SCREEN -->
+            <div id="study-screen" class="hidden animate-pop space-y-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black text-slate-800 brand-font">Practice Labs</h2>
+                    <p class="text-slate-600 font-black mt-2">Module 10 Application</p>
+                </div>
+
+                <!-- Topic 30: Sentence Transformation -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-orange/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-orange text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">30. Sentence Transformation</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-6">
+                        <!-- Active to Passive -->
+                        <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                            <h4 class="font-black text-orange-800 mb-4">Active <i class="fas fa-arrow-right mx-2 text-sm"></i> Passive</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-xl border-l-4 border-orange-400">
+                                    <p class="text-xs uppercase font-bold text-slate-400 mb-1">Active</p>
+                                    <p class="font-black text-slate-800">"The chef cooks the meal."</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border-l-4 border-rose-400">
+                                    <p class="text-xs uppercase font-bold text-slate-400 mb-1">Passive</p>
+                                    <p class="font-black text-slate-800">"The meal <span class="text-rose-500">is cooked</span> by the chef."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Positive to Negative -->
+                        <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                            <h4 class="font-black text-orange-800 mb-4">Positive <i class="fas fa-arrow-right mx-2 text-sm"></i> Negative</h4>
+                            <div class="flex flex-col md:flex-row gap-4 items-center">
+                                <div class="font-bold text-slate-700">"She likes coffee."</div>
+                                <i class="fas fa-arrow-down md:fa-arrow-right text-orange-300"></i>
+                                <div class="font-black text-rose-600">"She does <span class="underline">not</span> like coffee."</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 31: Passage Conversion -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-amber/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-amber text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">31. Passage Conversion</h3>
+                    </div>
+                    
+                    <div class="p-8">
+                        <p class="text-slate-500 font-bold mb-4 text-center">Tap to convert Present Tense to Past Tense.</p>
+                        
+                        <div class="bg-amber-50 p-8 rounded-3xl border-2 border-amber-100 relative group cursor-pointer transition-all hover:bg-amber-100" onclick="togglePassage(this)">
+                            <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded-full text-xs font-black text-amber-500 shadow-sm border border-amber-100 transition-colors group-hover:bg-amber-500 group-hover:text-white">
+                                <i class="fas fa-sync-alt mr-1"></i> TAP TO SWITCH
+                            </div>
+                            
+                            <div id="passage-text" class="text-lg md:text-xl font-bold text-slate-700 leading-relaxed text-center">
+                                "John <span class="text-amber-600 border-b-2 border-amber-300">wakes</span> up early. He <span class="text-amber-600 border-b-2 border-amber-300">drinks</span> coffee and <span class="text-amber-600 border-b-2 border-amber-300">goes</span> to work."
+                            </div>
+                            
+                            <div class="mt-6 flex justify-center">
+                                <span id="passage-label" class="bg-amber-200 text-amber-800 px-4 py-1 rounded-lg text-sm font-black">PRESENT TENSE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 32: Speaking Practice -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-rose/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-rose text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">32. Speaking Practice (Role Play)</h3>
+                    </div>
+                    
+                    <div class="p-8">
+                        <p class="text-slate-500 font-bold mb-6 text-center">Tap a card to flip and see a sample response.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Card 1 -->
+                            <div class="flip-card w-full h-64" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front bg-rose-50 border-2 border-rose-100">
+                                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-rose-500 text-2xl shadow-sm mb-4">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <h4 class="font-black text-slate-800 text-xl mb-2">Self Introduction</h4>
+                                        <p class="text-slate-500 font-bold">Introduce yourself to a new team.</p>
+                                        <p class="text-rose-400 text-xs font-black mt-4 uppercase tracking-widest">Tap to Flip</p>
+                                    </div>
+                                    <div class="flip-card-back bg-gradient-to-br from-candy-rose to-red-500 text-white shadow-xl">
+                                        <h4 class="font-black text-xl mb-3">Sample</h4>
+                                        <p class="font-medium text-lg leading-relaxed">"Hello, I'm [Name]. I have a background in design and I'm excited to join this project and work with you all."</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="flip-card w-full h-64" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front bg-orange-50 border-2 border-orange-100">
+                                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-orange-500 text-2xl shadow-sm mb-4">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <h4 class="font-black text-slate-800 text-xl mb-2">Expressing Opinion</h4>
+                                        <p class="text-slate-500 font-bold">What do you think about remote work?</p>
+                                        <p class="text-orange-400 text-xs font-black mt-4 uppercase tracking-widest">Tap to Flip</p>
+                                    </div>
+                                    <div class="flip-card-back bg-gradient-to-br from-candy-orange to-amber-500 text-white shadow-xl">
+                                        <h4 class="font-black text-xl mb-3">Sample</h4>
+                                        <p class="font-medium text-lg leading-relaxed">"In my opinion, remote work is productive, but I believe meeting in person occasionally builds better teamwork."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-10"></div>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quiz-screen" class="hidden w-full mt-4">
+                <!-- Header Info -->
+                <div class="flex justify-between items-end mb-6 bg-white p-4 rounded-2xl shadow-sm border-2 border-orange-100">
+                    <div>
+                        <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Question</span>
+                        <p class="text-3xl font-black text-candy-orange"><span id="q-current">1</span><span class="text-lg text-slate-300 font-bold">/10</span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Score</div>
+                        <div class="bg-orange-50 px-4 py-2 rounded-xl font-black text-candy-orange text-xl" id="score-display">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white h-4 rounded-full mb-8 overflow-hidden shadow-inner border border-white">
+                    <div id="progress-bar" class="bg-gradient-to-r from-candy-orange to-candy-rose h-full rounded-full transition-all duration-500 relative" style="width: 10%">
+                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative min-h-[450px] flex flex-col animate-pop">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <span id="q-category" class="inline-block py-2 px-4 rounded-xl bg-orange-50 text-orange-600 text-xs font-black uppercase tracking-wider mb-6">Topic</span>
+                        <h3 id="q-text" class="text-2xl md:text-3xl font-black text-slate-800 leading-snug mb-8">Question loading...</h3>
+
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback Area -->
+                    <div id="feedback-area" class="hidden p-6 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between animate-slideUp">
+                        <p class="font-bold text-slate-600 pl-2">Answer selected.</p>
+                        <button onclick="nextQuestion()" class="bg-slate-800 text-white px-8 py-3 rounded-2xl font-black hover:bg-black transition shadow-lg active:scale-95">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="result-screen" class="hidden w-full text-center pt-10 animate-pop">
+                <div id="result-icon" class="w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2 id="result-title" class="text-4xl font-black text-slate-800 mb-2 brand-font">Quiz Completed!</h2>
+                <p id="result-message" class="text-lg text-slate-500 font-bold mb-10">Here is your result.</p>
+
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border-4 border-white mb-10 relative overflow-hidden max-w-sm mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-candy-orange to-candy-rose"></div>
+                    <div class="text-sm text-slate-400 font-black uppercase tracking-widest mb-2">Your Score</div>
+                    <div class="text-7xl font-black text-slate-800 mb-6 tracking-tight"><span id="final-score">0</span><span class="text-3xl text-slate-300">/10</span></div>
+                    <div id="pass-fail-badge" class="inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30">PASSED</div>
+                </div>
+
+                <div class="flex gap-4 max-w-sm mx-auto">
+                    <button onclick="goHome()" class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black border-2 border-slate-200 hover:bg-slate-50 transition text-lg shadow-sm">Home</button>
+                    <button id="result-action-btn" onclick="startQuiz()" class="flex-1 bg-gradient-to-r from-candy-orange to-candy-rose text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-orange/30 hover:scale-105 transition text-lg">Try Again</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WRONG ANSWER MODAL -->
+    <div id="wrong-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl animate-pop border-8 border-candy-red/10 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-candy-red/10 rounded-full blur-2xl"></div>
+            <div class="w-20 h-20 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-4xl mx-auto mb-6 relative z-10 animate-bounce">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3 class="text-3xl font-black text-center text-slate-800 mb-3 brand-font relative z-10">Not Quite!</h3>
+            <p class="text-center text-slate-500 mb-8 font-bold text-lg relative z-10">Here is why the correct answer is right:</p>
+            <div class="bg-orange-50 p-6 rounded-3xl border-2 border-orange-100 mb-8 relative z-10">
+                <p id="explanation-text" class="text-orange-900 font-bold leading-relaxed text-lg"></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 rounded-2xl bg-slate-800 text-white font-black text-lg hover:bg-black transition shadow-xl relative z-10 active:scale-95">Got it, continue</button>
+        </div>
+    </div>
+
+    <script>
+        // --- MODULE 10 QUESTIONS ---
+        const questions = [
+            {
+                q: "Change to Passive Voice: 'The mechanic fixes the car.'",
+                options: ["The car is fixed by the mechanic.", "The car fixing the mechanic.", "The car was fixed by the mechanic.", "The mechanic is fixed by the car."],
+                correct: 0,
+                topic: "Active to Passive",
+                explanation: "Active: Subject + Verb + Object. Passive: Object (The car) + is/are + V3 (fixed) + by + Subject."
+            },
+            {
+                q: "Change to Past Tense: 'I go to the market.'",
+                options: ["I gone to the market.", "I went to the market.", "I was go to the market.", "I had go to the market."],
+                correct: 1,
+                topic: "Tense Transformation",
+                explanation: "The past tense of 'go' is 'went'."
+            },
+            {
+                q: "Make Negative: 'She likes ice cream.'",
+                options: ["She no likes ice cream.", "She not like ice cream.", "She does not like ice cream.", "She do not like ice cream."],
+                correct: 2,
+                topic: "Positive to Negative",
+                explanation: "For 'She' in simple present, use 'does not' + base verb (like)."
+            },
+            {
+                q: "Change to Third Person: 'I am happy.' -> 'He ______.'",
+                options: ["am happy", "are happy", "is happy", "be happy"],
+                correct: 2,
+                topic: "Passage Conversion",
+                explanation: "'I am' changes to 'He is'."
+            },
+            {
+                q: "Role Play: How do you start a formal self-introduction?",
+                options: ["Hey, I'm...", "My name is... and I have experience in...", "What's up guys?", "Me is..."],
+                correct: 1,
+                topic: "Speaking Practice",
+                explanation: "A formal introduction should state your name clearly and briefly mention your background."
+            },
+            {
+                q: "Change to Active Voice: 'The book was written by John.'",
+                options: ["John was written the book.", "John wrote the book.", "John writing the book.", "The book wrote John."],
+                correct: 1,
+                topic: "Active to Passive",
+                explanation: "Passive: Was written. Active: Past tense of write -> Wrote."
+            },
+            {
+                q: "Change to Present Continuous: 'I eat lunch.'",
+                options: ["I am eating lunch.", "I was eating lunch.", "I have eaten lunch.", "I ate lunch."],
+                correct: 0,
+                topic: "Tense Transformation",
+                explanation: "Present Continuous = am/is/are + verb-ing (am eating)."
+            },
+            {
+                q: "Make Negative: 'They played football.'",
+                options: ["They played not football.", "They did not played football.", "They did not play football.", "They no play football."],
+                correct: 2,
+                topic: "Positive to Negative",
+                explanation: "Past tense negative = did not + base verb (play)."
+            },
+            {
+                q: "Convert Passage to Past: 'He runs fast.'",
+                options: ["He runned fast.", "He ran fast.", "He running fast.", "He was run fast."],
+                correct: 1,
+                topic: "Passage Conversion",
+                explanation: "The past tense of 'run' is 'ran'."
+            },
+            {
+                q: "Which phrase is best for expressing an opinion?",
+                options: ["I tell you...", "In my opinion...", "You listen...", "That is bad..."],
+                correct: 1,
+                topic: "Speaking Practice",
+                explanation: "'In my opinion...' is a polite and standard way to introduce your thoughts."
+            }
+        ];
+
+        // --- INTERACTIVE LAB LOGIC ---
+        let isPastTense = false;
+        function togglePassage(el) {
+            isPastTense = !isPastTense;
+            const textEl = document.getElementById('passage-text');
+            const labelEl = document.getElementById('passage-label');
+            const btn = el.querySelector('.absolute');
+
+            if (isPastTense) {
+                // Change to Past
+                textEl.innerHTML = '"John <span class="text-rose-600 border-b-2 border-rose-300">woke</span> up early. He <span class="text-rose-600 border-b-2 border-rose-300">drank</span> coffee and <span class="text-rose-600 border-b-2 border-rose-300">went</span> to work."';
+                labelEl.innerText = "PAST TENSE";
+                labelEl.className = "bg-rose-200 text-rose-800 px-4 py-1 rounded-lg text-sm font-black transition-all";
+                btn.innerHTML = '<i class="fas fa-undo mr-1"></i> RESET';
+                btn.classList.add('bg-rose-500', 'text-white');
+            } else {
+                // Reset to Present
+                textEl.innerHTML = '"John <span class="text-amber-600 border-b-2 border-amber-300">wakes</span> up early. He <span class="text-amber-600 border-b-2 border-amber-300">drinks</span> coffee and <span class="text-amber-600 border-b-2 border-amber-300">goes</span> to work."';
+                labelEl.innerText = "PRESENT TENSE";
+                labelEl.className = "bg-amber-200 text-amber-800 px-4 py-1 rounded-lg text-sm font-black transition-all";
+                btn.innerHTML = '<i class="fas fa-sync-alt mr-1"></i> TAP TO SWITCH';
+                btn.classList.remove('bg-rose-500', 'text-white');
+            }
+        }
+
+        // --- GAME STATE ---
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let score = 0;
+        const PASS_SCORE = 7;
+
+        // --- LOGIC ---
+        function handleBack() {
+            if (!document.getElementById('home-screen').classList.contains('hidden')) {
+                location.reload(); 
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            hideAll();
+            document.getElementById('home-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStudy() {
+            hideAll();
+            document.getElementById('study-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            hideAll();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Randomize
+            currentQuiz = [...questions].sort(() => 0.5 - Math.random());
+            
+            currentIndex = 0;
+            score = 0;
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function hideAll() {
+            ['home-screen', 'study-screen', 'quiz-screen', 'result-screen'].forEach(id => 
+                document.getElementById(id).classList.add('hidden')
+            );
+        }
+
+        function loadQuestion() {
+            const qData = currentQuiz[currentIndex];
+            
+            document.getElementById('q-current').innerText = currentIndex + 1;
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('q-category').innerText = qData.topic;
+            document.getElementById('progress-bar').style.width = `${((currentIndex) / 10) * 100}%`;
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-6 rounded-2xl border-2 border-slate-100 font-bold text-slate-600 hover:bg-orange-50 hover:border-orange-200 transition-all active:scale-[0.98] group flex items-center text-lg shadow-sm";
+                btn.onclick = () => checkAnswer(idx);
+                
+                const letter = String.fromCharCode(65 + idx);
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mr-5 group-hover:bg-candy-orange group-hover:text-white transition-colors font-black shadow-inner">${letter}</span>
+                    <span class="flex-grow">${opt}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx) {
+            const qData = currentQuiz[currentIndex];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.onclick = null;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            if (selectedIdx === qData.correct) {
+                score++;
+                updateScoreUI();
+                styleButton(buttons[selectedIdx], 'green');
+                showFeedback('Correct!', 'green');
+            } else {
+                styleButton(buttons[selectedIdx], 'red');
+                styleButton(buttons[qData.correct], 'green');
+                showWrongModal(qData.explanation);
+                showFeedback('Wrong Answer', 'red');
+            }
+        }
+
+        function styleButton(btn, color) {
+            btn.classList.remove('opacity-50', 'border-slate-100');
+            const colors = color === 'green' ? ['bg-green-50', 'border-green-400', 'text-green-800', 'bg-green-500'] : ['bg-red-50', 'border-red-400', 'text-red-800', 'bg-red-500'];
+            btn.classList.add(colors[0], colors[1], colors[2]);
+            btn.querySelector('span:first-child').classList.replace('bg-slate-100', colors[3]);
+            btn.querySelector('span:first-child').classList.replace('text-slate-500', 'text-white');
+        }
+
+        function showFeedback(msg, color) {
+            const feedback = document.getElementById('feedback-area');
+            feedback.classList.remove('hidden');
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('final-score');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+            const badge = document.getElementById('pass-fail-badge');
+            const icon = document.getElementById('result-icon');
+            const actionBtn = document.getElementById('result-action-btn');
+
+            let tempScore = 0;
+            const interval = setInterval(() => {
+                scoreDisplay.innerText = tempScore;
+                if (tempScore >= score) clearInterval(interval);
+                tempScore++;
+            }, 100);
+
+            if (score >= PASS_SCORE) {
+                title.innerText = "Fantastic Work!";
+                title.className = "text-4xl font-black text-candy-green mb-2 brand-font";
+                msg.innerText = "You've mastered Module 10 and completed the series!";
+                badge.innerText = "PASSED";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30 animate-pulse";
+                icon.className = "w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white animate-bounce";
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                
+                actionBtn.innerHTML = 'Complete Course <i class="fas fa-check-circle ml-2"></i>';
+                actionBtn.classList.replace('from-candy-orange', 'from-candy-blue');
+                actionBtn.classList.replace('to-candy-rose', 'to-candy-teal');
+                actionBtn.onclick = () => {
+                    alert("Congratulations on finishing the entire course! Keep practicing.");
+                    goHome();
+                };
+            } else {
+                title.innerText = "Almost There";
+                title.className = "text-4xl font-black text-slate-800 mb-2 brand-font";
+                msg.innerText = "Try the practice exercises again.";
+                badge.innerText = "NEEDS PRACTICE";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-red text-white shadow-lg shadow-candy-red/30";
+                icon.className = "w-32 h-32 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white";
+                icon.innerHTML = '<i class="fas fa-redo"></i>';
+                
+                actionBtn.innerHTML = 'Try Again';
+                actionBtn.onclick = () => startQuiz();
+            }
+        }
+        function finishModule() {
+    triggerConfetti();
+
+    // 8.3% for Module 1. 
+    // For Module 2, you would send 16.6%, and so on.
+    syncProgress(80.0); 
+
+    setTimeout(() => { 
+        window.location.href = '../index.html'; 
+    }, 2500);
+}
+
+        function updateScoreUI() {
+            document.getElementById('score-display').innerText = score;
+        }
+
+        function showWrongModal(text) {
+            document.getElementById('explanation-text').innerText = text;
+            document.getElementById('wrong-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('wrong-modal').classList.add('hidden');
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

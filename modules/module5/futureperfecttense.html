@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Perfect Master Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                            'teal': '#14b8a6', 'teal-dark': '#0f766e',
+                            'pink': '#ec4899', 'pink-dark': '#be185d',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'yellow': '#eab308', 'yellow-dark': '#854d0e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'pop': { '0%': { transform: 'scale(0.8)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        :root { --transition: 0.2s ease; --shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
+        body { font-family: 'Nunito', sans-serif; color: #1e293b; }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 
+            20%, 80% { transform: translate3d(2px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+            40%, 60% { transform: translate3d(4px, 0, 0); } 
+        }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 4px solid rgba(255, 255, 255, 0.5); border-radius: 1.5rem; box-shadow: var(--shadow); }
+        
+        .sidebar-item { transition: all var(--transition); border-radius: 12px; margin-bottom: 8px; border-left: 5px solid transparent; font-weight: 800; cursor: pointer; }
+        .sidebar-item:hover:not(.locked) { transform: translateX(4px); background-color: #f3e8ff; } 
+        .sidebar-item.active { background-color: #e0f2fe; border-left-color: #3b82f6; color: #1d4ed8; } 
+        .sidebar-item.locked { opacity: 0.6; cursor: not-allowed; filter: grayscale(100%); }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #d8b4fe, #a855f7); border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: #f3e8ff; }
+
+        .img-container {
+            width: 100%;
+            height: 160px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .img-container:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-yellow selection:text-white bg-gradient-to-br from-indigo-50 via-pink-50 to-purple-50 font-bold">
+
+    <!-- Header -->
+    <header class="h-16 bg-white/95 backdrop-blur border-b-4 border-pink-200 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-3">
+            <button onclick="goBack()" class="w-10 h-10 rounded-xl bg-pink-50 hover:bg-pink-100 flex items-center justify-center text-pink-600 transition shadow-sm border-2 border-pink-200 active:scale-95 mr-2">
+                <a href="../../index.html"><i class="fas fa-arrow-left"></i> </button></a>
+            </button>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-candy-pink to-candy-purple flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fas fa-rocket text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-800 text-lg tracking-wide brand-font">
+                    FUTURE PERFECT <span class="text-candy-pink text-xs ml-1 bg-pink-100 px-2 py-1 rounded-lg">MASTER CLASS</span>
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-pink-50 px-4 py-2 rounded-full border-2 border-pink-200 shadow-inner">
+            <span class="text-sm text-pink-900 font-bold hidden sm:inline mr-2">Welcome, folks!</span>
+            <div class="w-24 h-3 bg-pink-200 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-candy-pink to-candy-purple transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-sm text-pink-700 font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        <aside class="hidden md:flex flex-col w-64 bg-white/90 backdrop-blur border-r border-pink-100 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 pl-1">Modules</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-pink-100 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-2 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <main class="flex-grow overflow-y-auto relative scroll-smooth pt-16 md:pt-0" id="main-content"></main>
+
+        <!-- Modals -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-green-100 animate-pop">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-5xl bounce-slow shadow-inner border-4 border-green-200">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 id="completion-title" class="text-3xl font-black text-slate-800 mb-2 brand-font">Module Complete!</h3>
+                <p id="completion-msg" class="text-slate-500 mb-8 font-bold text-lg">Great job, folks! You've unlocked the next level.</p>
+                <button id="completion-btn" onclick="nextModule()" class="w-full py-4 rounded-2xl bg-candy-green hover:bg-candy-green-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">Next Module <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+        <div id="quiz-failed-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-red-100 animate-pop">
+                <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500 text-5xl bounce-slow shadow-inner border-4 border-red-200"><i class="fas fa-heart-crack"></i></div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Not Quite...</h3>
+                <p class="text-slate-500 mb-4 font-bold text-lg">You got <span id="quiz-score-display">0</span>/5</p>
+                <button onclick="retryQuiz()" class="w-full py-4 rounded-2xl bg-candy-red hover:bg-candy-red-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 mb-3">Try Again <i class="fas fa-redo ml-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // --- DATA STRUCTURE: Future Perfect ---
+        const modules = [
+            {
+                id: 'mod_form',
+                title: '1. The Formula',
+                icon: 'fa-flask',
+                color: 'pink',
+                locked: false,
+                entry: {
+                    title: "Building the Tense",
+                    desc: "It's the ultimate combination! Subject + WILL + HAVE + Verb (V3).",
+                    btn: "Start Building ▶"
+                },
+                steps: [
+                    { 
+                        title: "The Components", 
+                        icon: "fa-puzzle-piece",
+                        content: `
+                            <div class="img-container">
+                                <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=500&q=80" alt="Blocks">
+                            </div>
+                            <p class="text-center text-slate-700 mb-3 font-bold text-lg">Always use 'Will Have'!</p>
+                            <div class="bg-pink-100 p-4 rounded-xl text-center border-2 border-pink-200 text-pink-900 font-black shadow-sm">
+                                I / You / He / They <br>
+                                <span class="text-3xl text-candy-pink">WILL HAVE</span> <br>
+                                <span class="text-xl text-candy-purple">Finished</span> (V3)
+                            </div>
+                            <p class="mt-2 text-xs text-center text-slate-500 font-bold">Note: Never use 'Has', even for He/She!</p>
+                        `
+                    },
+                    {
+                        title: "Why 'Have'?",
+                        icon: "fa-question",
+                        content: `
+                            <div class="text-center h-full flex flex-col justify-center">
+                                <p class="text-slate-700 mb-4 font-bold">Because 'Will' is a modal verb, it must be followed by the base form 'Have'.</p>
+                                <div class="bg-white p-3 rounded-lg border-2 border-slate-200">
+                                    <p class="text-red-500 line-through">She will has eaten.</p>
+                                    <p class="text-green-600 font-bold mt-2">She will HAVE eaten.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'builder',
+                        title: "Sentence Construction",
+                        rounds: [
+                            { q: "Create: She will have eaten.", parts: ["She", "will", "have", "eaten."] },
+                            { q: "Create: They will have left.", parts: ["They", "will", "have", "left."] },
+                            { q: "Create: I will have finished.", parts: ["I", "will", "have", "finished."] }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Pick the Helper",
+                        rounds: [
+                            { q: "He ___ have arrived by noon.", opts: [{ label: "will", icon: "fa-check", correct: true }, { label: "is", icon: "fa-times", correct: false }] },
+                            { q: "We will ___ done it soon.", opts: [{ label: "have", icon: "fa-check", correct: true }, { label: "has", icon: "fa-times", correct: false }] },
+                            { q: "She will have ___ lunch.", opts: [{ label: "eat", icon: "fa-times", correct: false }, { label: "eaten", icon: "fa-utensils", correct: true }] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "The formula is: Subject + ___ + Have + V3", opts: ["Will", "Did", "Do"], a: 0, why: "Future Perfect uses Will." },
+                    { q: "She ___ have finished by 8pm.", opts: ["will", "is", "going to"], a: 0, why: "She + Will Have." },
+                    { q: "We will ___ arrived soon.", opts: ["has", "have", "had"], a: 1, why: "After Will, always use Have." },
+                    { q: "Negative: I ___ have gone.", opts: ["will not", "not will", "didn't"], a: 0, why: "Will + Not + Have." },
+                    { q: "He will have ___ the car.", opts: ["wash", "washing", "washed"], a: 2, why: "Need V3 (Past Participle)." }
+                ]
+            },
+            {
+                id: 'mod_mission',
+                title: '2. Mission Deadline',
+                icon: 'fa-flag-checkered',
+                color: 'purple',
+                locked: true,
+                entry: {
+                    title: "Action Completed",
+                    desc: "Use this tense when an action will be FINISHED before a specific future time.",
+                    btn: "Start Mission ▶"
+                },
+                steps: [
+                    { 
+                        title: "The Timeline", 
+                        icon: "fa-sort-numeric-down",
+                        content: `
+                            <div class="h-full flex flex-col justify-center items-center text-center">
+                                <div class="flex items-center w-full justify-between mb-4 px-2">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                        <span class="text-xs text-green-600 font-bold">Now</span>
+                                    </div>
+                                    <div class="h-1 bg-slate-200 flex-grow mx-2 relative">
+                                        <!-- Action happens here -->
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-3 h-3 bg-candy-blue rounded-full"></div>
+                                        <span class="text-xs text-slate-700 font-bold">Action Done ✔</span>
+                                    </div>
+                                    <div class="h-1 bg-slate-200 w-8 mx-2"></div>
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                        <span class="text-xs text-red-600 font-bold">Deadline (8pm)</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-bold text-slate-600">The action finishes BEFORE the deadline.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Mission Logic",
+                        icon: "fa-clipboard-check",
+                        content: `
+                            <div class="text-center">
+                                <div class="img-container">
+                                    <img src="https://images.unsplash.com/photo-1584208124888-3a20b9c799e2?auto=format&fit=crop&w=500&q=80" alt="Checklist">
+                                </div>
+                                <p class="text-slate-600 mb-2 font-bold">"By 8 PM, I will have finished."</p>
+                                <div class="bg-purple-100 p-3 rounded-lg border-2 border-purple-200 text-purple-900 text-xs font-bold">
+                                    This guarantees completion. <br> It's not just a plan, it's a promise of a result!
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'mission',
+                        title: "Mission Control",
+                        rounds: [
+                            { deadline: "By 8 PM", task: "finish homework", options: [{text:"I will have finished homework.", correct:true}, {text:"I will finish homework.", correct:false}] },
+                            { deadline: "By next year", task: "graduate", options: [{text:"I will graduate.", correct:false}, {text:"I will have graduated.", correct:true}] },
+                            { deadline: "Before mom comes", task: "clean room", options: [{text:"I will have cleaned the room.", correct:true}, {text:"I am cleaning the room.", correct:false}] }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Fill the Gap",
+                        rounds: [
+                            { q: "By next week, I ___ read the book.", opts: [{ label: "will have", icon: "fa-book", correct: true }, { label: "will", icon: "fa-times", correct: false }] },
+                            { q: "She ___ left by the time you arrive.", opts: [{ label: "will have", icon: "fa-walking", correct: true }, { label: "has", icon: "fa-times", correct: false }] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "We use Future Perfect for actions completed ___ a future time.", opts: ["After", "Before", "During"], a: 1, why: "Completed BEFORE the deadline." },
+                    { q: "By 10 PM, I ___ slept.", opts: ["will have", "will", "am"], a: 0, why: "Completed state in future." },
+                    { q: "They ___ arrived by the time we start.", opts: ["will have", "have", "are"], a: 0, why: "Future Perfect Formula." },
+                    { q: "Does 'I will have eaten' mean I am eating now?", opts: ["Yes", "No"], a: 1, why: "No, it means it will be done in the future." },
+                    { q: "Is 'By tomorrow' a good signal word?", opts: ["Yes", "No"], a: 0, why: "Yes! 'By' sets the deadline." }
+                ]
+            },
+            {
+                id: 'mod_signals',
+                title: '3. Signal Words',
+                icon: 'fa-traffic-light',
+                color: 'orange',
+                locked: true,
+                entry: {
+                    title: "Time Clues",
+                    desc: "By, By the time, Before. These words set the deadline.",
+                    btn: "Find Clues ▶"
+                },
+                steps: [
+                    { 
+                        title: "The 'By' Rule", 
+                        icon: "fa-clock",
+                        content: `
+                            <div class="space-y-3 text-sm font-bold text-slate-700">
+                                <div class="bg-white p-3 rounded border-l-8 border-orange-500 shadow-sm">
+                                    <span class="text-orange-600 font-black text-lg">BY + Time</span> <br> "<b>By 5pm</b>, I will have left."
+                                </div>
+                                <div class="bg-white p-3 rounded border-l-8 border-purple-500 shadow-sm">
+                                    <span class="text-purple-600 font-black text-lg">BY THE TIME</span> <br> "<b>By the time</b> you arrive, I will have cooked."
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Before / When",
+                        icon: "fa-calendar-alt",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-600 mb-2">We can also use these:</p>
+                                <div class="bg-orange-100 p-4 rounded-lg border-2 border-orange-300 font-bold text-orange-900 text-sm">
+                                    "<b>Before</b> June, I will have saved money." <br>
+                                    "<b>When</b> you wake up, I will have gone."
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Choose the Signal",
+                        rounds: [
+                            { q: "___ next year, I will have bought a car.", opts: [{ label: "By", icon: "fa-calendar", correct: true }, { label: "At", icon: "fa-clock", correct: false }] },
+                            { q: "___ you arrive, I will have finished.", opts: [{ label: "By the time", icon: "fa-clock", correct: true }, { label: "While", icon: "fa-sync", correct: false }] }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        title: "Place the Clue",
+                        rounds: [
+                            { q: "Add 'By':", parts: ["By", "noon", "I", "will", "have", "left."] },
+                            { q: "Add 'Before':", parts: ["Before", "Monday", "she", "will", "have", "returned."] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "___ Friday, I will have finished the project.", opts: ["By", "On", "At"], a: 0, why: "By sets the deadline." },
+                    { q: "___ you get here, we will have eaten.", opts: ["By the time", "While", "During"], a: 0, why: "By the time + Present Simple clause." },
+                    { q: "Will you have finished ___ 8 o'clock?", opts: ["by", "for", "since"], a: 0, why: "By + Time." },
+                    { q: "Is 'At 5pm' usually Future Perfect?", opts: ["No", "Yes"], a: 0, why: "'At' is usually Future Continuous or Simple. 'By' is Perfect." },
+                    { q: "I will have graduated ___ June.", opts: ["before", "after", "while"], a: 0, why: "Before a future date." }
+                ]
+            },
+            {
+                id: 'mod_mistakes',
+                title: '4. Common Mistakes',
+                icon: 'fa-times-circle',
+                color: 'red',
+                locked: true,
+                entry: {
+                    title: "Don't Do This!",
+                    desc: "Confusing Future Simple (Will do) with Future Perfect (Will have done).",
+                    btn: "Fix It ▶"
+                },
+                steps: [
+                    { 
+                        title: "Future Simple vs. Perfect", 
+                        icon: "fa-balance-scale",
+                        content: `
+                            <div class="text-center space-y-3 text-sm font-bold">
+                                <div class="bg-white p-3 rounded-lg border-2 border-slate-200">
+                                    <p class="text-slate-400 text-xs uppercase mb-1">Future Simple</p>
+                                    <p>"I will finish at 5pm."</p>
+                                    <p class="text-xs text-blue-500 mt-1">Action happens AT 5pm.</p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded-lg border-2 border-red-200">
+                                    <p class="text-red-400 text-xs uppercase mb-1">Future Perfect</p>
+                                    <p>"I will have finished by 5pm."</p>
+                                    <p class="text-xs text-red-600 mt-1">Action is ALREADY DONE before 5pm.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Forgetting 'Have'",
+                        icon: "fa-ban",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-600 mb-2 font-bold">Never say "will done".</p>
+                                <div class="bg-red-100 p-2 rounded-lg mb-2 line-through text-red-600 font-bold border border-red-200">
+                                    I will done it.
+                                </div>
+                                <div class="bg-green-100 p-2 rounded-lg text-green-700 font-bold border border-green-200">
+                                    I will <span class="underline">HAVE</span> done it.
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'fixer',
+                        title: "Fix the Sentence",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>By 5pm, I will finish.</span>", opts: ["I will have finished.", "I finish.", "I am finishing."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>She will has gone.</span>", opts: ["She will have gone.", "She has gone.", "She will go."], correct: 0 }
+                        ]
+                    },
+                    {
+                        type: 'yesno',
+                        title: "Is it Correct?",
+                        rounds: [
+                            { q: "Is 'I will have been there' correct?", ans: true, feedback: "Yes! Will + Have + V3 (Been)." },
+                            { q: "Is 'They will done it' correct?", ans: false, feedback: "No! 'They will HAVE done it'." },
+                            { q: "Is 'He will have arrived' correct?", ans: true, feedback: "Yes! Correct formula." }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Which tense emphasizes completion BEFORE a time?", opts: ["Future Simple", "Future Perfect"], a: 1, why: "Deadline focus." },
+                    { q: "Fix: He will gone.", opts: ["He will go", "He will have gone"], a: 1, why: "Need 'Have' for perfect tense." },
+                    { q: "Is 'She will has' ever correct?", opts: ["No", "Yes"], a: 0, why: "After Will, always use HAVE." },
+                    { q: "By next week, I ___ my exam.", opts: ["will pass", "will have passed"], a: 1, why: "Completion before deadline." },
+                    { q: "Which implies the action is finished?", opts: ["I will do it", "I will have done it"], a: 1, why: "Perfect aspect = Finished." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            currentModule: 0,
+            currentQuestion: 0,
+            xp: 0,
+            maxXp: 400,
+            matchSelection: { left: null, right: null, leftVal: null },
+            quizScore: 0,
+            gameProgress: {}
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            renderNavigation();
+            switchTab('mod_form');
+        }
+
+        function goBack() {
+            console.log("Back clicked");
+        }
+
+        // --- NAVIGATION & RENDERING ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            desktopNav.innerHTML = modules.map(createNavItem).join('');
+            mobileNav.innerHTML = modules.map(createNavItemMobile).join('');
+        }
+
+        function createNavItem(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            // Dynamic colors for sidebar
+            const bgClass = `bg-candy-${mod.color}/10`;
+            const textClass = `text-candy-${mod.color}`;
+            
+            return `
+                <div id="d-btn-${mod.id}" 
+                     class="sidebar-item w-full text-left px-4 py-3 text-sm text-slate-500 flex items-center ${mod.locked ? 'locked' : ''}" 
+                     ${clickAction}>
+                    <div class="w-8 h-8 rounded-lg ${bgClass} flex items-center justify-center mr-3 ${textClass}">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    ${mod.title}
+                    ${mod.locked ? '<i class="fas fa-lock ml-auto text-slate-300"></i>' : ''}
+                </div>
+            `;
+        }
+
+        function createNavItemMobile(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <button id="m-btn-${mod.id}" 
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border-2 border-slate-200 bg-white text-slate-500 mr-2 flex items-center ${mod.locked ? 'locked opacity-50' : ''}" 
+                        ${clickAction}>
+                    <i class="fas ${mod.icon} mr-2"></i> ${mod.title}
+                </button>
+            `;
+        }
+
+        function switchTab(moduleId) {
+            const modIndex = modules.findIndex(m => m.id === moduleId);
+            if (modules[modIndex].locked) return;
+
+            state.currentModule = modIndex;
+            updateNavigation(moduleId);
+            renderModule(modules[modIndex]);
+        }
+
+        function updateNavigation(activeId) {
+            modules.forEach(mod => {
+                const dBtn = document.getElementById(`d-btn-${mod.id}`);
+                const mBtn = document.getElementById(`m-btn-${mod.id}`);
+                
+                // Color mapping for active state borders
+                const borderClass = `border-candy-${mod.color}`;
+                const textClass = `text-candy-${mod.color}`;
+
+                if (mod.id === activeId) {
+                    dBtn?.classList.add('active');
+                    mBtn?.classList.add(borderClass, textClass);
+                } else {
+                    dBtn?.classList.remove('active');
+                    mBtn?.classList.remove(borderClass, textClass);
+                }
+            });
+        }
+
+        function renderModule(module) {
+            const container = document.getElementById('main-content');
+            const stepsHTML = module.steps.length > 0 ? createStepsHTML(module) : '';
+            
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    <!-- ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-candy-${module.color}/10">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-candy-${module.color}"></div>
+                        <h2 class="text-4xl md:text-5xl font-black text-slate-800 mb-4 brand-font tracking-tight mt-4">${module.entry.title}</h2>
+                        <p class="text-xl text-slate-600 mb-8 leading-relaxed font-bold">${module.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow')" 
+                                class="bg-candy-${module.color} hover:bg-candy-${module.color}-dark text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition animate-bounce border-b-4 border-candy-${module.color}-dark active:border-b-0 active:translate-y-1">
+                            ${module.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow" class="hidden space-y-12 slide-up">
+                        ${stepsHTML}
+
+                        <!-- GAME ZONE -->
+                        <div class="bg-slate-900 rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12">
+                                <i class="fas fa-gamepad text-9xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center">
+                                <span class="bg-candy-${module.color} w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                ${renderGames(module.games, module.color, module.id)}
+                            </div>
+                        </div>
+
+                        <!-- QUIZ -->
+                        <div class="text-center">
+                            <p class="text-slate-400 font-bold mb-2">Ready to master this level?</p>
+                            <button onclick="startQuiz('${module.id}', '${module.color}')" 
+                                    class="bg-white text-slate-800 border-4 border-slate-200 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-white transition">
+                                Start Quiz <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-candy-${module.color}-dark p-8 shadow-2xl relative mt-8">
+                                <div id="question-container"></div>
+                            </section>
+                        </div>
+                        <div class="h-20"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createStepsHTML(module) {
+            return `
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    ${module.steps.map((step, index) => `
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-candy-${module.color}/20 hover:border-candy-${module.color} transition group cursor-pointer flex flex-col justify-between" 
+                             onclick="revealStepContent(this)">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-candy-${module.color}/20 flex items-center justify-center text-candy-${module.color} text-xl shadow-sm shrink-0">
+                                    <i class="fas ${step.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-700">${step.title}</h3>
+                            </div>
+                            <div class="tap-hint text-center py-8 text-slate-400 font-bold animate-pulse">
+                                <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                            </div>
+                            <div class="content-reveal hidden fade-in h-full flex flex-col justify-between">
+                                ${step.content}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+        function renderGames(games, color, moduleId) {
+            return games.map((game, index) => `
+                <div id="game-container-${index}" class="bg-slate-800 p-6 rounded-2xl border-2 border-slate-700 shadow-lg relative transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                        <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (index + 1)}</h4>
+                        <span id="game-progress-${index}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                            Round 1/${game.rounds.length}
+                        </span>
+                    </div>
+                    ${getGameContent(game, index, color, moduleId)}
+                </div>
+            `).join('');
+        }
+
+        function getGameContent(game, index, color, moduleId) {
+            const gameKey = `${moduleId}-${index}`;
+            const currentRoundIdx = state.gameProgress[gameKey] || 0;
+            
+            if (currentRoundIdx >= game.rounds.length) {
+                return `
+                    <div class="text-center py-8 animate-pop">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Game Complete!</h4>
+                        <p class="text-slate-400">Great practice!</p>
+                        <button onclick="resetGame('${gameKey}', ${index}, '${color}', '${moduleId}')" class="mt-4 text-sm text-slate-500 hover:text-white underline">Play Again</button>
+                    </div>
+                `;
+            }
+
+            const roundData = game.rounds[currentRoundIdx];
+            
+            // SPECIAL MISSION GAME RENDERER
+            if (game.type === 'mission') {
+                return renderMissionGame(roundData, index, gameKey, moduleId, color);
+            }
+            
+            return `<div id="round-content-${gameKey}" class="fade-in">${generateRoundHTML(game.type, roundData, index, color, gameKey, game.rounds.length)}</div>`;
+        }
+
+        // MISSION GAME RENDERER
+        function renderMissionGame(data, index, gameKey, moduleId, color) {
+            return `
+                <div class="text-center">
+                    <div class="flex justify-between items-center mb-4 text-xs font-bold text-slate-400 uppercase tracking-widest bg-slate-900 p-2 rounded">
+                        <span><i class="fas fa-clock mr-1 text-candy-orange"></i> DEADLINE: ${data.deadline}</span>
+                        <span><i class="fas fa-tasks mr-1 text-candy-blue"></i> TASK: ${data.task}</span>
+                    </div>
+                    
+                    <div class="relative h-24 mb-6 bg-slate-700 rounded-xl overflow-hidden flex items-center justify-between px-4 border-2 border-slate-600">
+                        <div class="flex flex-col items-center z-10">
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-xs text-slate-300 font-bold mt-1">NOW</span>
+                        </div>
+                        
+                        <div class="h-1 bg-slate-500 absolute left-8 right-8 top-1/2 -translate-y-1/2 z-0"></div>
+                        
+                        <!-- Timeline Logic Animation Area -->
+                        <div id="mission-anim-${index}" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 opacity-0 transition-opacity duration-500">
+                             <div class="bg-candy-purple text-white text-xs px-2 py-1 rounded font-bold shadow-lg">Action Done!</div>
+                        </div>
+
+                        <div class="flex flex-col items-center z-10">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <span class="text-xs text-red-400 font-bold mt-1 text-center leading-tight">${data.deadline}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-white font-bold mb-4 text-lg">Choose the correct plan:</p>
+                    <div class="space-y-3">
+                        ${data.options.map((opt, i) => `
+                            <button onclick="checkMission(${i}, ${opt.correct}, '${gameKey}', ${index}, '${moduleId}', '${color}')" 
+                                    class="w-full bg-slate-700 hover:bg-slate-600 border-2 border-slate-600 text-white p-4 rounded-xl font-bold transition text-left flex items-center group">
+                                <span class="w-6 h-6 rounded-full border-2 border-slate-400 flex items-center justify-center mr-3 text-xs group-hover:border-white group-hover:bg-white group-hover:text-slate-800 transition">${String.fromCharCode(65+i)}</span>
+                                ${opt.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="mission-feedback-${index}" class="mt-4 h-6 text-sm font-bold text-center"></div>
+                </div>
+            `;
+        }
+
+        function checkMission(optIdx, isCorrect, gameKey, index, moduleId, color) {
+            const feedback = document.getElementById(`mission-feedback-${index}`);
+            const anim = document.getElementById(`mission-anim-${index}`);
+            
+            if (isCorrect) {
+                feedback.innerHTML = "<span class='text-green-400'>Mission Success! Action completed in time.</span>";
+                anim.classList.remove('opacity-0');
+                anim.classList.add('pop-in');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, index, color, moduleId), 2000);
+            } else {
+                feedback.innerHTML = "<span class='text-red-400'>Mission Failed! Action not finished by deadline.</span>";
+                // Shake effect on container could go here
+            }
+        }
+
+        function generateRoundHTML(type, data, index, color, gameKey, totalRounds) {
+             if(type === 'picker') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-6 text-lg">${data.q}</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${data.opts.map(opt => `
+                                <button onclick="checkPicker(this, ${opt.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}', '${state.currentModule}')" 
+                                        class="bg-slate-700 p-4 rounded-xl hover:bg-slate-600 transition group relative flex flex-col items-center gap-2 border-2 border-slate-600">
+                                    <i class="fas ${opt.icon} text-3xl text-slate-400 group-hover:text-white transition"></i>
+                                    <span class="text-sm font-bold text-slate-300 group-hover:text-white">${opt.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="picker-feedback mt-4 h-6 text-lg font-bold"></div>
+                    </div>`;
+            } else if (type === 'builder') {
+                const shuffled = [...data.parts].sort(() => Math.random() - 0.5);
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4">${data.q}</p>
+                        <div id="build-zone-${index}" class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl p-4 min-h-[60px] flex gap-2 mb-4 flex-wrap justify-center"></div>
+                        <div class="flex gap-2 justify-center flex-wrap">
+                            ${shuffled.map(part => `<button onclick="moveWord(this, 'build-zone-${index}', '${data.parts.join(' ')}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-white text-slate-800 px-4 py-2 rounded-lg font-bold shadow hover:bg-candy-purple transition">${part}</button>`).join('')}
+                        </div>
+                        <div id="build-feedback-build-zone-${index}" class="mt-3 font-bold text-green-400 hidden"></div>
+                    </div>`;
+            } else if (type === 'fixer') {
+                 return `
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-slate-300 mb-4">${data.q}</p>
+                        <div class="flex flex-col gap-3">
+                            ${data.opts.map((opt, idx) => `
+                                <button onclick="checkFixer(this, ${idx}, ${data.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-lg border-2 border-slate-600">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div class="fixer-feedback mt-4 h-8 text-xl font-bold"></div>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function nextRound(gameKey, gameIndex, color, moduleId) {
+            if (!state.gameProgress[gameKey]) state.gameProgress[gameKey] = 0;
+            state.gameProgress[gameKey]++;
+            
+            const module = modules.find(m => m.id === moduleId) || modules[state.currentModule];
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+            const progressEl = document.getElementById(`game-progress-${gameIndex}`);
+            if(progressEl) {
+                const nextR = Math.min(state.gameProgress[gameKey] + 1, game.rounds.length);
+                if (state.gameProgress[gameKey] < game.rounds.length) {
+                    progressEl.textContent = `Round ${nextR}/${game.rounds.length}`;
+                } else {
+                    progressEl.textContent = "Complete";
+                    progressEl.classList.replace('text-slate-400', 'text-green-400');
+                }
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold ${state.gameProgress[gameKey] >= game.rounds.length ? 'text-green-400' : 'text-slate-400'} bg-slate-900 px-2 py-1 rounded-lg">
+                        ${state.gameProgress[gameKey] >= game.rounds.length ? 'Complete' : `Round ${state.gameProgress[gameKey] + 1}/${game.rounds.length}`}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, module.id)}
+            `;
+        }
+
+        function resetGame(gameKey, gameIndex, color, moduleId) {
+            state.gameProgress[gameKey] = 0;
+            const module = modules.find(m => m.id === moduleId);
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+             container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                        Round 1/${game.rounds.length}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, moduleId)}
+            `;
+        }
+
+
+        // --- INTERACTION HANDLERS ---
+        function revealSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden');
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+
+        function revealStepContent(element) {
+            element.querySelector('.content-reveal').classList.remove('hidden');
+            element.querySelector('.tap-hint').classList.add('hidden');
+        }
+
+        function addXP(amount) {
+            state.xp = Math.min(state.xp + amount, state.maxXp);
+            document.getElementById('xp-bar').style.width = `${(state.xp / state.maxXp) * 100}%`;
+            document.getElementById('xp-text').textContent = `${state.xp} XP`;
+        }
+
+        // --- GAME HANDLERS ---
+        function checkPicker(btn, correct, gameKey, total, idx, color, modId) {
+            const feedback = btn.parentElement.nextElementSibling;
+            if (correct) {
+                btn.classList.add('ring-4', 'ring-green-500', 'bg-green-900');
+                feedback.innerHTML = "<span class='text-green-400'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, modId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-900', 'border-red-500');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                feedback.innerHTML = "<span class='text-red-400'>Try again!</span>";
+            }
+        }
+
+        function moveWord(btn, zoneId, correctPhrase, gameKey, total, idx, color) {
+            const zone = document.getElementById(zoneId);
+            const feedback = document.getElementById(`build-feedback-${zoneId}`);
+            const moduleId = modules[state.currentModule].id;
+            
+            zone.appendChild(btn);
+            
+            const currentPhrase = Array.from(zone.children).map(c => c.textContent).join(' ');
+            
+            if (currentPhrase === correctPhrase) {
+                feedback.textContent = "Perfect! ✓";
+                feedback.classList.remove('hidden');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else if (currentPhrase.length >= correctPhrase.length) {
+                setTimeout(() => {
+                    Array.from(zone.children).forEach(child => child.parentElement.parentElement.children[2].appendChild(child));
+                    feedback.classList.add('hidden');
+                }, 1000);
+            }
+        }
+
+        function checkFixer(btn, idx, correctIdx, gameKey, total, gameIdx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if(idx === correctIdx) {
+                btn.classList.replace('bg-slate-700', 'bg-green-500');
+                feedback.innerHTML = "<span class='text-green-400'>Perfect! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-500');
+                setTimeout(() => btn.classList.remove('shake', 'bg-red-500'), 500);
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(moduleId, color) {
+            state.currentQuestion = 0;
+            state.quizScore = 0;
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(moduleId, color);
+        }
+
+        function showQuestion(moduleId, color) {
+            const module = modules.find(m => m.id === moduleId);
+            const question = module.quiz[state.currentQuestion];
+            const container = document.getElementById('question-container');
+            const progress = (state.currentQuestion / 5) * 100;
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Question ${state.currentQuestion + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-candy-${color}" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-slate-800 mb-8 leading-snug">${question.q}</p>
+                    <div class="grid gap-4">
+                        ${question.opts.map((option, index) => `
+                            <button onclick="handleAnswer('${moduleId}', ${index}, ${question.a}, '${color}')" 
+                                    class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-100 text-slate-600 font-bold text-lg hover:bg-candy-${color} hover:text-white hover:border-candy-${color} transition quiz-opt-btn group">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-200 text-slate-500 text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-candy-${color}">${String.fromCharCode(65 + index)}</span>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn" onclick="nextQuestion('${moduleId}', '${color}')" class="hidden mt-8 w-full bg-slate-800 text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(moduleId, selected, correct, color) {
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-quiz-btn');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const module = modules.find(m => m.id === moduleId);
+
+            buttons.forEach(btn => btn.classList.add('pointer-events-none', 'opacity-50'));
+            buttons[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                state.quizScore++;
+                buttons[selected].classList.replace('border-slate-100', 'border-green-500');
+                buttons[selected].classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<div class="p-5 bg-green-50 text-green-800 rounded-2xl border-2 border-green-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-green-500"></i><div>Correct!<br><span class="text-sm font-normal text-green-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                buttons[selected].classList.replace('border-slate-100', 'border-red-500');
+                buttons[selected].classList.add('bg-red-100', 'text-red-800', 'shake');
+                buttons[correct].classList.remove('opacity-50');
+                buttons[correct].classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                feedback.innerHTML = `<div class="p-5 bg-red-50 text-red-800 rounded-2xl border-2 border-red-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-red-500"></i><div>Oops!<br><span class="text-sm font-normal text-red-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (state.currentQuestion === 4) {
+                nextButton.innerHTML = `Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextButton.onclick = checkQuizResults;
+            }
+        }
+
+        function nextQuestion(moduleId, color) {
+            state.currentQuestion++;
+            showQuestion(moduleId, color);
+        }
+
+        function checkQuizResults() {
+            if (state.quizScore >= 3) {
+                const modal = document.getElementById('completion-modal');
+                modal.classList.remove('hidden');
+                triggerConfetti();
+                
+                if (state.currentModule < modules.length - 1) {
+                    modules[state.currentModule + 1].locked = false;
+                    renderNavigation();
+                }
+            } else {
+                document.getElementById('quiz-score-display').textContent = state.quizScore;
+                document.getElementById('quiz-failed-modal').classList.remove('hidden');
+            }
+        }
+
+        function retryQuiz() {
+            document.getElementById('quiz-failed-modal').classList.add('hidden');
+            startQuiz(modules[state.currentModule].id, modules[state.currentModule].color);
+        }
+
+        function nextModule() {
+            document.getElementById('completion-modal').classList.add('hidden');
+            if (state.currentModule < modules.length - 1) {
+                switchTab(modules[state.currentModule + 1].id);
+            }
+        }
+
+        // --- VISUAL FX ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = Array.from({ length: 100 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10,
+                r: Math.random() * 6 + 4,
+                c: ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 2
+            }));
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

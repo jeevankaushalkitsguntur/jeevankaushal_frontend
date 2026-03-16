@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Modals & Auxiliaries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../js/api-glue.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'amber': '#f59e0b', 'amber-dark': '#d97706',
+                            'yellow': '#eab308', 'yellow-dark': '#a16207',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'lime': '#84cc16', 'lime-dark': '#4d7c0f',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                        }
+                    },
+                    animation: {
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #1e293b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%); /* Amber Theme */
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-3d {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-3d:active {
+            transform: scale(0.98);
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-amber selection:text-white">
+
+    <!-- Header -->
+    <header class="h-20 bg-white/90 backdrop-blur-md border-b-4 border-candy-amber/20 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-4">
+            <button onclick="handleBack()" class="w-12 h-12 rounded-2xl bg-white hover:bg-amber-50 flex items-center justify-center text-slate-600 border-2 border-slate-200 shadow-sm active:translate-y-1 transition-all group">
+                <a href="../index.html"><i class="fas fa-arrow-left text-xl group-hover:scale-110 transition-transform"></i></a>
+            </button>
+            
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-candy-amber to-candy-yellow flex items-center justify-center text-white font-bold shadow-lg animate-float">
+                    <i class="fas fa-key text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-slate-800 text-xl tracking-wide brand-font leading-none">
+                        MODULE <span class="text-candy-amber">SIX</span>
+                    </h1>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Modals & Auxiliaries</span>
+                </div>
+            </div>
+        </div>
+        
+        
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow overflow-y-auto relative scroll-smooth p-4 md:p-8">
+        <div class="max-w-4xl mx-auto min-h-full pb-20">
+            
+            <!-- HOME SCREEN -->
+            <div id="home-screen" class="animate-pop space-y-10">
+                
+                <!-- Welcome Banner -->
+                <div class="relative bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl border-4 border-white overflow-hidden text-center group">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-candy-amber/10 to-candy-yellow/10"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block py-2 px-6 rounded-full bg-candy-amber text-white text-sm font-black uppercase tracking-widest mb-6 shadow-lg transform -rotate-2">Topics 17-19</span>
+                        <h2 class="text-5xl md:text-6xl font-black text-slate-800 mb-6 brand-font tracking-tight">
+                            Polite <span class="text-transparent bg-clip-text bg-gradient-to-r from-candy-amber to-candy-orange">Power</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto font-bold leading-relaxed">
+                            Learn how to ask, offer, and express necessity using Modal Verbs like Can, Must, and Should.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Study Card -->
+                    <div onclick="showStudy()" class="card-3d bg-white p-8 rounded-[2rem] shadow-xl border-4 border-white cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white to-candy-amber/5"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-amber to-candy-orange text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-slate-800 mb-3 brand-font">Study Rules</h3>
+                            <p class="text-slate-600 font-bold mb-8 text-lg">Modals, Obligations, and Polite Requests explained.</p>
+                            <div class="mt-auto flex items-center text-candy-amber font-black text-lg">
+                                Open Notes <i class="fas fa-arrow-right ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card -->
+                    <div onclick="startQuiz()" class="card-3d bg-slate-800 p-8 rounded-[2rem] shadow-xl border-4 border-slate-700 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-yellow to-candy-amber text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-3 brand-font">Modals Quiz</h3>
+                            <p class="text-slate-400 font-bold mb-8 text-lg">10 Questions on Can/Could, Must/Have to, and more.</p>
+                            <div class="mt-auto flex items-center text-candy-yellow font-black text-lg">
+                                Start Quiz <i class="fas fa-play ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDY SCREEN -->
+            <div id="study-screen" class="hidden animate-pop space-y-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black text-slate-800 brand-font">Grammar Notes</h2>
+                    <p class="text-slate-600 font-black mt-2">Expression & Attitude</p>
+                </div>
+
+                <!-- Topic 17: Modal Verbs -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-amber/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-amber text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">17. Modal Verbs</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                                <h4 class="font-black text-amber-800 mb-2">💪 Ability</h4>
+                                <ul class="text-base font-bold text-slate-700 space-y-2">
+                                    <li><span class="text-amber-600 font-black">Can:</span> Present ability ("I can swim")</li>
+                                    <li><span class="text-amber-600 font-black">Could:</span> Past ability ("I could run fast")</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                                <h4 class="font-black text-amber-800 mb-2">🎲 Possibility</h4>
+                                <ul class="text-base font-bold text-slate-700 space-y-2">
+                                    <li><span class="text-amber-600 font-black">May:</span> High possibility ("It may rain")</li>
+                                    <li><span class="text-amber-600 font-black">Might:</span> Lower possibility ("He might come")</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                                <h4 class="font-black text-amber-800 mb-2">🔮 Future/Will</h4>
+                                <ul class="text-base font-bold text-slate-700 space-y-2">
+                                    <li><span class="text-amber-600 font-black">Will:</span> Certainty/Decision ("I will go")</li>
+                                    <li><span class="text-amber-600 font-black">Would:</span> Past future/Conditional ("I would go if...")</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                                <h4 class="font-black text-amber-800 mb-2">💡 Advice/Duty</h4>
+                                <ul class="text-base font-bold text-slate-700 space-y-2">
+                                    <li><span class="text-amber-600 font-black">Should:</span> Recommendation ("You should sleep")</li>
+                                    <li><span class="text-amber-600 font-black">Must:</span> Internal obligation ("I must study")</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 18: Obligation -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-orange/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-orange text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">18. Obligation & Necessity</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-6">
+                        <div class="bg-orange-50 p-6 rounded-2xl border border-orange-200">
+                            <h4 class="font-black text-orange-800 mb-3">Have to vs Must</h4>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-white rounded-xl shadow-sm border border-orange-100">
+                                    <p class="font-black text-slate-800 text-base"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded mr-2">Have to</span> External Rule</p>
+                                    <p class="text-sm text-slate-600 font-bold mt-1 italic">"I have to wear a uniform (It's a rule)."</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-xl shadow-sm border border-orange-100">
+                                    <p class="font-black text-slate-800 text-base"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded mr-2">Must</span> Personal Feeling</p>
+                                    <p class="text-sm text-slate-600 font-bold mt-1 italic">"I must call my mom (It's important to me)."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <p class="text-xs font-black text-slate-500 uppercase mb-1">Necessity</p>
+                                <p class="font-black text-slate-800 text-lg">Need to / Need not</p>
+                                <p class="text-sm text-slate-600 font-bold italic mt-2">"You need not worry."</p>
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <p class="text-xs font-black text-slate-500 uppercase mb-1">Moral Duty</p>
+                                <p class="font-black text-slate-800 text-lg">Ought to</p>
+                                <p class="text-sm text-slate-600 font-bold italic mt-2">"You ought to apologize."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 19: Polite Requests -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-yellow/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-yellow text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">19. Polite Requests</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-start p-5 bg-yellow-50 rounded-2xl border border-yellow-100">
+                                <i class="fas fa-comment-dots text-yellow-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <p class="font-black text-yellow-900 text-lg">Would you mind...?</p>
+                                    <p class="text-base font-bold text-slate-700">Rule: Follow with V-ing</p>
+                                    <p class="text-sm font-bold text-slate-600 italic mt-1">"Would you mind <span class="font-black text-yellow-700">opening</span> the window?"</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start p-5 bg-yellow-50 rounded-2xl border border-yellow-100">
+                                <i class="fas fa-hand-sparkles text-yellow-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <p class="font-black text-yellow-900 text-lg">Would like to...</p>
+                                    <p class="text-base font-bold text-slate-700">Polite version of "Want"</p>
+                                    <p class="text-sm font-bold text-slate-600 italic mt-1">"I <span class="font-black text-yellow-700">would like to</span> order pizza."</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-5 bg-yellow-50 rounded-2xl border border-yellow-100">
+                                <i class="fas fa-exchange-alt text-yellow-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <p class="font-black text-yellow-900 text-lg">Would rather...</p>
+                                    <p class="text-base font-bold text-slate-700">Preference</p>
+                                    <p class="text-sm font-bold text-slate-600 italic mt-1">"I <span class="font-black text-yellow-700">would rather</span> stay home."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-10"></div>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quiz-screen" class="hidden w-full mt-4">
+                <!-- Header Info -->
+                <div class="flex justify-between items-end mb-6 bg-white p-4 rounded-2xl shadow-sm border-2 border-amber-100">
+                    <div>
+                        <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Question</span>
+                        <p class="text-3xl font-black text-candy-amber"><span id="q-current">1</span><span class="text-lg text-slate-300 font-bold">/10</span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Score</div>
+                        <div class="bg-amber-50 px-4 py-2 rounded-xl font-black text-candy-amber text-xl" id="score-display">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white h-4 rounded-full mb-8 overflow-hidden shadow-inner border border-white">
+                    <div id="progress-bar" class="bg-gradient-to-r from-candy-amber to-candy-yellow h-full rounded-full transition-all duration-500 relative" style="width: 10%">
+                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative min-h-[450px] flex flex-col animate-pop">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <span id="q-category" class="inline-block py-2 px-4 rounded-xl bg-amber-50 text-amber-600 text-xs font-black uppercase tracking-wider mb-6">Module 6</span>
+                        <h3 id="q-text" class="text-2xl md:text-3xl font-black text-slate-800 leading-snug mb-8">Question loading...</h3>
+
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback Area -->
+                    <div id="feedback-area" class="hidden p-6 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between animate-slideUp">
+                        <p class="font-bold text-slate-600 pl-2">Answer selected.</p>
+                        <button onclick="nextQuestion()" class="bg-slate-800 text-white px-8 py-3 rounded-2xl font-black hover:bg-black transition shadow-lg active:scale-95">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="result-screen" class="hidden w-full text-center pt-10 animate-pop">
+                <div id="result-icon" class="w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2 id="result-title" class="text-4xl font-black text-slate-800 mb-2 brand-font">Quiz Completed!</h2>
+                <p id="result-message" class="text-lg text-slate-500 font-bold mb-10">Here is your result.</p>
+
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border-4 border-white mb-10 relative overflow-hidden max-w-sm mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-candy-amber to-candy-orange"></div>
+                    <div class="text-sm text-slate-400 font-black uppercase tracking-widest mb-2">Your Score</div>
+                    <div class="text-7xl font-black text-slate-800 mb-6 tracking-tight"><span id="final-score">0</span><span class="text-3xl text-slate-300">/10</span></div>
+                    <div id="pass-fail-badge" class="inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30">PASSED</div>
+                </div>
+
+                <div class="flex gap-4 max-w-sm mx-auto">
+                    <button onclick="goHome()" class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black border-2 border-slate-200 hover:bg-slate-50 transition text-lg shadow-sm">Home</button>
+                    <button id="result-action-btn" onclick="startQuiz()" class="flex-1 bg-gradient-to-r from-candy-amber to-candy-orange text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-amber/30 hover:scale-105 transition text-lg">Try Again</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WRONG ANSWER MODAL -->
+    <div id="wrong-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl animate-pop border-8 border-candy-red/10 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-candy-red/10 rounded-full blur-2xl"></div>
+            <div class="w-20 h-20 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-4xl mx-auto mb-6 relative z-10 animate-bounce">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3 class="text-3xl font-black text-center text-slate-800 mb-3 brand-font relative z-10">Not Quite!</h3>
+            <p class="text-center text-slate-500 mb-8 font-bold text-lg relative z-10">Here is why the correct answer is right:</p>
+            <div class="bg-amber-50 p-6 rounded-3xl border-2 border-amber-100 mb-8 relative z-10">
+                <p id="explanation-text" class="text-amber-900 font-bold leading-relaxed text-lg"></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 rounded-2xl bg-slate-800 text-white font-black text-lg hover:bg-black transition shadow-xl relative z-10 active:scale-95">Got it, continue</button>
+        </div>
+    </div>
+
+    <script>
+        // --- MODULE 6 QUESTIONS ---
+        const questions = [
+            { 
+                q: "I ___ swim very well when I was five.", 
+                options: ["can", "could", "should", "must"], 
+                correct: 1, 
+                explanation: "We use 'could' to talk about ability in the past." 
+            },
+            { 
+                q: "You ___ smoke in the hospital. It's forbidden.", 
+                options: ["must not", "don't have to", "should not", "might not"], 
+                correct: 0, 
+                explanation: "'Must not' indicates prohibition (it is not allowed)." 
+            },
+            { 
+                q: "It's cloudy. It ___ rain later.", 
+                options: ["should", "must", "might", "has to"], 
+                correct: 2, 
+                explanation: "'Might' expresses possibility. It is not certain." 
+            },
+            { 
+                q: "You ___ wear a uniform at school. It's a rule.", 
+                options: ["have to", "must", "should", "could"], 
+                correct: 0, 
+                explanation: "We generally use 'have to' for external obligations/rules." 
+            },
+            { 
+                q: "Would you mind ___ the door?", 
+                options: ["close", "to close", "closing", "closed"], 
+                correct: 2, 
+                explanation: "After 'Would you mind', we always use the verb ending in -ing (Gerund)." 
+            },
+            { 
+                q: "I ___ rather stay home tonight.", 
+                options: ["would", "should", "could", "must"], 
+                correct: 0, 
+                explanation: "The phrase is 'would rather', used to express preference." 
+            },
+            { 
+                q: "You ___ to apologize to her.", 
+                options: ["should", "must", "ought", "can"], 
+                correct: 2, 
+                explanation: "'Ought' is always followed by 'to' (Ought to). 'Should' does not take 'to'." 
+            },
+            { 
+                q: "I would like ___ a cup of coffee.", 
+                options: ["order", "to order", "ordering", "ordered"], 
+                correct: 1, 
+                explanation: "'Would like' is followed by 'to' + verb (infinitive)." 
+            },
+            { 
+                q: "You ___ come if you are busy.", 
+                options: ["must not", "don't have to", "cannot", "won't"], 
+                correct: 1, 
+                explanation: "'Don't have to' means it is not necessary (lack of obligation)." 
+            },
+            { 
+                q: "___ you help me with this bag, please?", 
+                options: ["Should", "Must", "Could", "May"], 
+                correct: 2, 
+                explanation: "'Could' is a polite way to ask for help." 
+            }
+        ];
+
+        // --- GAME STATE ---
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let score = 0;
+        const PASS_SCORE = 7;
+        const EXTERNAL_HOME_LINK = "https://www.google.com"; 
+
+        // --- LOGIC ---
+        function handleBack() {
+            if (!document.getElementById('home-screen').classList.contains('hidden')) {
+                window.location.href = EXTERNAL_HOME_LINK;
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            hideAll();
+            document.getElementById('home-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStudy() {
+            hideAll();
+            document.getElementById('study-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            hideAll();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Randomize
+            currentQuiz = [...questions].sort(() => 0.5 - Math.random());
+            
+            currentIndex = 0;
+            score = 0;
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function hideAll() {
+            ['home-screen', 'study-screen', 'quiz-screen', 'result-screen'].forEach(id => 
+                document.getElementById(id).classList.add('hidden')
+            );
+        }
+
+        function loadQuestion() {
+            const qData = currentQuiz[currentIndex];
+            
+            document.getElementById('q-current').innerText = currentIndex + 1;
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('progress-bar').style.width = `${((currentIndex) / 10) * 100}%`;
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-6 rounded-2xl border-2 border-slate-100 font-bold text-slate-600 hover:bg-amber-50 hover:border-amber-200 transition-all active:scale-[0.98] group flex items-center text-lg shadow-sm";
+                btn.onclick = () => checkAnswer(idx);
+                
+                const letter = String.fromCharCode(65 + idx);
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mr-5 group-hover:bg-candy-amber group-hover:text-white transition-colors font-black shadow-inner">${letter}</span>
+                    <span class="flex-grow">${opt}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx) {
+            const qData = currentQuiz[currentIndex];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.onclick = null;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            if (selectedIdx === qData.correct) {
+                score++;
+                updateScoreUI();
+                styleButton(buttons[selectedIdx], 'green');
+                showFeedback('Correct!', 'green');
+            } else {
+                styleButton(buttons[selectedIdx], 'red');
+                styleButton(buttons[qData.correct], 'green');
+                showWrongModal(qData.explanation);
+                showFeedback('Wrong Answer', 'red');
+            }
+        }
+
+        function styleButton(btn, color) {
+            btn.classList.remove('opacity-50', 'border-slate-100');
+            const colors = color === 'green' ? ['bg-green-50', 'border-green-400', 'text-green-800', 'bg-green-500'] : ['bg-red-50', 'border-red-400', 'text-red-800', 'bg-red-500'];
+            btn.classList.add(colors[0], colors[1], colors[2]);
+            btn.querySelector('span:first-child').classList.replace('bg-slate-100', colors[3]);
+            btn.querySelector('span:first-child').classList.replace('text-slate-500', 'text-white');
+        }
+
+        function showFeedback(msg, color) {
+            const feedback = document.getElementById('feedback-area');
+            feedback.classList.remove('hidden');
+            const icon = color === 'green' ? 'check-circle' : 'times-circle';
+            feedback.querySelector('p').innerHTML = `<span class="text-${color}-600 text-xl flex items-center"><i class="fas fa-${icon} mr-2"></i> ${msg}</span>`;
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('final-score');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+            const badge = document.getElementById('pass-fail-badge');
+            const icon = document.getElementById('result-icon');
+            const actionBtn = document.getElementById('result-action-btn');
+
+            let tempScore = 0;
+            const interval = setInterval(() => {
+                scoreDisplay.innerText = tempScore;
+                if (tempScore >= score) clearInterval(interval);
+                tempScore++;
+            }, 100);
+
+            if (score >= PASS_SCORE) {
+                title.innerText = "Excellent Work!";
+                title.className = "text-4xl font-black text-candy-green mb-2 brand-font";
+                msg.innerText = "You have mastered Module 6, Sam!";
+                badge.innerText = "PASSED";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30 animate-pulse";
+                icon.className = "w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white animate-bounce";
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                
+                // Change button to "Next Module"
+                actionBtn.innerHTML = 'Next Module <i class="fas fa-arrow-right ml-2"></i>';
+                actionBtn.classList.replace('from-candy-amber', 'from-candy-blue');
+                actionBtn.classList.replace('to-candy-orange', 'to-candy-indigo');
+                actionBtn.classList.replace('shadow-candy-amber/30', 'shadow-candy-blue/30');
+                actionBtn.onclick = () => {
+                    alert("Congratulations Sam! You've completed Module 6. More modules coming soon!");
+                    goHome();
+                };
+            } else {
+                title.innerText = "Keep Practicing";
+                title.className = "text-4xl font-black text-slate-800 mb-2 brand-font";
+                msg.innerText = "Review Modals and try again.";
+                badge.innerText = "NEEDS PRACTICE";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-red text-white shadow-lg shadow-candy-red/30";
+                icon.className = "w-32 h-32 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white";
+                icon.innerHTML = '<i class="fas fa-book-reader"></i>';
+                
+                // Ensure button is "Try Again"
+                actionBtn.innerHTML = 'Try Again';
+                actionBtn.className = "flex-1 bg-gradient-to-r from-candy-amber to-candy-orange text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-amber/30 hover:scale-105 transition text-lg";
+                actionBtn.onclick = () => startQuiz();
+            }
+        }
+        function finishModule() {
+    triggerConfetti();
+
+    // 8.3% for Module 1. 
+    // For Module 2, you would send 16.6%, and so on.
+    syncProgress(50.0); 
+
+    setTimeout(() => { 
+        window.location.href = '../index.html'; 
+    }, 2500);
+}
+
+        function updateScoreUI() {
+            document.getElementById('score-display').innerText = score;
+        }
+
+        function showWrongModal(text) {
+            document.getElementById('explanation-text').innerText = text;
+            document.getElementById('wrong-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('wrong-modal').classList.add('hidden');
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spoken English Master - Daily Conversations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                            'teal': '#14b8a6', 'teal-dark': '#0f766e',
+                            'pink': '#ec4899', 'pink-dark': '#be185d',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'yellow': '#eab308', 'yellow-dark': '#854d0e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        :root {
+            --transition: 0.2s ease;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+        
+        body { font-family: 'Nunito', sans-serif; color: #1e293b; }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        /* Animation Utilities */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 
+            20%, 80% { transform: translate3d(2px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+            40%, 60% { transform: translate3d(4px, 0, 0); } 
+        }
+
+        /* UI Components */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border: 4px solid rgba(255, 255, 255, 0.5); 
+            border-radius: 1.5rem; 
+            box-shadow: var(--shadow); 
+        }
+        
+        .sidebar-item { 
+            transition: all var(--transition); 
+            border-radius: 12px; 
+            margin-bottom: 8px; 
+            border-left: 5px solid transparent; 
+            font-weight: 800; 
+            cursor: pointer; 
+        }
+        .sidebar-item:hover:not(.locked) { 
+            transform: translateX(4px); 
+            background-color: #f1f5f9; 
+        }
+        .sidebar-item.active { 
+            background-color: #e0f2fe; 
+            border-left-color: #3b82f6; 
+            color: #1d4ed8; 
+        }
+        .sidebar-item.locked { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            filter: grayscale(100%); 
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #94a3b8, #64748b); 
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-yellow selection:text-white bg-gradient-to-br from-teal-50 via-blue-50 to-green-50">
+
+    <!-- Header -->
+    <header class="h-16 bg-white/95 backdrop-blur border-b-4 border-slate-200 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-3">
+            <button onclick="goBack()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shadow-sm border-2 border-slate-300 active:scale-95 mr-2">
+                <a href="../../index.html"><i class="fas fa-arrow-left"></i> </button></a>
+            </button>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-candy-teal to-candy-blue flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fas fa-microphone text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-800 text-lg tracking-wide brand-font">
+                    SPOKEN ENGLISH <span class="text-candy-teal text-xs ml-1 bg-teal-100 px-2 py-1 rounded-lg">DAILY CONVERSATIONS</span>
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-slate-100 px-4 py-2 rounded-full border-2 border-slate-300 shadow-inner">
+            <span class="text-sm text-slate-500 font-bold hidden sm:inline mr-2">Welcome, Speaker!</span>
+            <div class="w-24 h-3 bg-slate-300 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-candy-teal to-candy-blue transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-sm text-slate-700 font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        
+        <!-- Sidebar -->
+        <aside class="hidden md:flex flex-col w-64 bg-white/90 backdrop-blur border-r border-slate-200 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 pl-1">Conversation Topics</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Nav -->
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-slate-200 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-2 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <!-- Content Area -->
+        <main class="flex-grow overflow-y-auto relative scroll-smooth pt-16 md:pt-0" id="main-content"></main>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-green-100 animate-pop">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-5xl bounce-slow shadow-inner border-4 border-green-200">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Topic Mastered!</h3>
+                <p class="text-slate-500 mb-8 font-bold text-lg">Great job! You've unlocked the next conversation topic.</p>
+                <button onclick="nextModule()" 
+                        class="w-full py-4 rounded-2xl bg-candy-green hover:bg-candy-green-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">
+                    Next Topic <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Failed Modal -->
+        <div id="quiz-failed-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-red-100 animate-pop">
+                <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500 text-5xl bounce-slow shadow-inner border-4 border-red-200">
+                    <i class="fas fa-heart-crack"></i>
+                </div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Not Quite...</h3>
+                <p class="text-slate-500 mb-4 font-bold text-lg">You got <span id="quiz-score-display">0</span>/5</p>
+                <p class="text-slate-500 mb-8 font-bold text-sm">You need 3/5 to pass. Keep practicing!</p>
+                <button onclick="retryQuiz()" 
+                        class="w-full py-4 rounded-2xl bg-candy-red hover:bg-candy-red-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 mb-3">
+                    Try Again <i class="fas fa-redo ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // --- DATA STRUCTURE: Spoken English Daily Conversations ---
+        const modules = [
+            {
+                id: 'introductions',
+                title: 'Introductions',
+                icon: 'fa-handshake',
+                color: 'teal',
+                locked: false,
+                entry: {
+                    title: "Making Introductions",
+                    desc: "Learn how to introduce yourself and others confidently in any situation!",
+                    btn: "Start Learning ▶"
+                },
+                steps: [
+                    { 
+                        title: "Introducing Yourself", 
+                        icon: "fa-user-plus",
+                        content: `
+                            <div class="bg-teal-100 p-4 rounded-xl border-2 border-teal-200 mb-3">
+                                <h4 class="font-bold text-teal-700 mb-2">First Impressions Matter</h4>
+                                <p class="text-slate-600">The perfect self-introduction formula</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Formal Introduction:</p>
+                                    <p class="text-sm text-slate-600">"Hello, my name is <span class="text-teal-600 font-bold">John Smith</span>. I'm a software developer from New York."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Casual Introduction:</p>
+                                    <p class="text-sm text-slate-600">"Hi, I'm <span class="text-teal-600 font-bold">Sarah</span>. Nice to meet you!"</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Professional Setting:</p>
+                                    <p class="text-sm text-slate-600">"Good morning, I'm <span class="text-teal-600 font-bold">Michael Chen</span>, the project manager at ABC Corp."</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 p-3 bg-yellow-50 rounded-lg">
+                                <p class="text-sm text-slate-600"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> <b>Formula:</b> Greeting + Name + Role/Background + Connection</p>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Introducing Others", 
+                        icon: "fa-user-friends",
+                        content: `
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-blue-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-blue-600">Friend to Friend</p>
+                                    <p class="text-xs text-slate-600">"This is my friend Alex."</p>
+                                </div>
+                                <div class="bg-purple-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-purple-600">Professional Context</p>
+                                    <p class="text-xs text-slate-600">"Let me introduce our CEO, Ms. Sharma."</p>
+                                </div>
+                                <div class="bg-pink-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-pink-600">Social Event</p>
+                                    <p class="text-xs text-slate-600">"Have you met David? He's an artist."</p>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-green-600">Family Introduction</p>
+                                    <p class="text-xs text-slate-600">"This is my brother, Rohan."</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 mt-3">
+                                <p class="text-sm text-slate-600"><i class="fas fa-exclamation-triangle text-yellow-500 mr-1"></i> Always mention how you know the person and add relevant details!</p>
+                            </div>
+                            <div class="mt-3">
+                                <p class="font-bold text-slate-700 text-sm">Common Phrases:</p>
+                                <ul class="text-sm text-slate-600 list-disc pl-5">
+                                    <li>"I'd like you to meet..."</li>
+                                    <li>"This is..."</li>
+                                    <li>"Allow me to introduce..."</li>
+                                    <li>"Have you two met?"</li>
+                                </ul>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Choose the Best Introduction",
+                        rounds: [
+                            { 
+                                q: "At a job interview, how would you introduce yourself?", 
+                                opts: [
+                                    { label: "Hey, what's up?", icon: "fa-hand-peace", correct: false },
+                                    { label: "Good morning, I'm Priya Kumar. Thank you for this opportunity.", icon: "fa-briefcase", correct: true },
+                                    { label: "I'm here for the job.", icon: "fa-user", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Introducing your friend to your parents:", 
+                                opts: [
+                                    { label: "Mom, Dad, this is my friend Anjali.", icon: "fa-users", correct: true },
+                                    { label: "This is Anjali.", icon: "fa-user-friends", correct: false },
+                                    { label: "Meet Anjali, we hang out.", icon: "fa-glass-cheers", correct: false }
+                                ] 
+                            }
+                        ]
+                    },
+                    {
+                        type: 'match',
+                        title: "Match Introduction to Situation",
+                        rounds: [
+                            { 
+                                q: "Match the Introduction Style to Situation",
+                                pairs: [
+                                    { left: "Business Conference", right: "Formal, with title and company" },
+                                    { left: "Friend's Party", right: "Casual, with common interests" },
+                                    { left: "Academic Seminar", right: "Professional, with credentials" },
+                                    { left: "Neighborhood Meeting", right: "Friendly, with local connection" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "In a formal meeting, you should introduce yourself with:", opts: ["Your first name only", "Full name and role", "Nickname"], a: 1, why: "Formal settings require complete professional introduction." },
+                    { q: "When introducing colleagues, mention:", opts: ["Only their name", "Name and your relationship", "Name, role, and relevant context"], a: 2, why: "Adding context helps conversation flow." },
+                    { q: "What should you include in a self-introduction?", opts: ["Only your job", "Basic info and conversation starter", "Your entire life story"], a: 1, why: "Keep it concise but engaging." },
+                    { q: "When meeting someone's parents, be:", opts: ["Super casual", "Formal and respectful", "Quiet and avoid eye contact"], a: 1, why: "Show respect to elders." },
+                    { q: "Good follow-up after introduction:", opts: ["Silence", "Ask a relevant question", "Talk only about yourself"], a: 1, why: "Questions show interest and continue conversation." }
+                ]
+            },
+            {
+                id: 'asking_answering',
+                title: 'Asking & Answering Questions',
+                icon: 'fa-question-circle',
+                color: 'blue',
+                locked: true,
+                entry: {
+                    title: "Asking & Answering Questions",
+                    desc: "Master the art of conversation through effective questioning and responding!",
+                    btn: "Learn Question Skills ▶"
+                },
+                steps: [
+                    { 
+                        title: "Types of Questions", 
+                        icon: "fa-question",
+                        content: `
+                            <div class="bg-blue-100 p-4 rounded-xl border-2 border-blue-200 mb-3">
+                                <h4 class="font-bold text-blue-700 mb-2">Question Forms for Different Purposes</h4>
+                                <p class="text-slate-600">Learn to ask the right questions in the right way</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="text-blue-600 font-bold">Open-ended:</span> "What do you think about the new policy?"</p>
+                                    <p class="text-xs text-slate-400">(Encourages detailed responses)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="text-blue-600 font-bold">Closed:</span> "Did you attend the meeting?"</p>
+                                    <p class="text-xs text-slate-400">(Yes/No answers, for specific information)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="text-blue-600 font-bold">Clarifying:</span> "Could you explain what you mean by that?"</p>
+                                    <p class="text-xs text-slate-400">(Seeks understanding)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="text-blue-600 font-bold">Follow-up:</span> "That's interesting. How did that make you feel?"</p>
+                                    <p class="text-xs text-slate-400">(Shows interest, continues conversation)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Giving Complete Answers", 
+                        icon: "fa-comment-alt",
+                        content: `
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-green-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-green-600">Direct Answer</p>
+                                    <p class="text-xs text-slate-600">"Yes, I have experience with that."</p>
+                                </div>
+                                <div class="bg-yellow-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-yellow-600">Answer + Example</p>
+                                    <p class="text-xs text-slate-600">"Yes, for example, last year I..."</p>
+                                </div>
+                                <div class="bg-purple-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-purple-600">Answer + Explanation</p>
+                                    <p class="text-xs text-slate-600">"No, because the circumstances changed."</p>
+                                </div>
+                                <div class="bg-red-50 p-2 rounded-lg text-center">
+                                    <p class="font-bold text-red-600">Polite Decline</p>
+                                    <p class="text-xs text-slate-600">"I'd prefer not to answer that, if you don't mind."</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 mt-3">
+                                <p class="text-sm text-slate-600"><i class="fas fa-info-circle text-blue-500 mr-1"></i> Good answers are clear, relevant, and appropriate to the context.</p>
+                            </div>
+                            <div class="mt-3">
+                                <p class="font-bold text-slate-700 text-sm">Answer Techniques:</p>
+                                <ul class="text-sm text-slate-600 list-disc pl-5">
+                                    <li>Acknowledge the question</li>
+                                    <li>Provide the main answer</li>
+                                    <li>Add supporting details</li>
+                                    <li>Check if they need more information</li>
+                                </ul>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Question or Answer?",
+                        rounds: [
+                            { 
+                                q: "Someone says: 'I just returned from Japan.' Best response?", 
+                                opts: [
+                                    { label: "Oh.", icon: "fa-comment", correct: false },
+                                    { label: "That's interesting! What was your favorite part?", icon: "fa-globe-asia", correct: true },
+                                    { label: "I went to China once.", icon: "fa-plane", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Colleague asks: 'Can you handle this project?'", 
+                                opts: [
+                                    { label: "Yes.", icon: "fa-check", correct: false },
+                                    { label: "Yes, I have experience with similar projects.", icon: "fa-thumbs-up", correct: true },
+                                    { label: "Maybe, ask someone else.", icon: "fa-shrug", correct: false }
+                                ] 
+                            }
+                        ]
+                    },
+                    {
+                        type: 'yesno',
+                        title: "Good Conversation Practice?",
+                        rounds: [
+                            { q: "Is interrupting someone to ask a question good practice?", ans: false, feedback: "No! Wait for a pause or say 'Excuse me' politely." },
+                            { q: "Should you maintain eye contact while answering?", ans: true, feedback: "Yes! Eye contact shows confidence and engagement." },
+                            { q: "Is 'I don't know' always a bad answer?", ans: false, feedback: "Sometimes it's honest, but better to say 'I'm not sure, but I can find out.'" }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Open-ended questions typically start with:", opts: ["Did/Do/Does", "What/How/Why", "Is/Are/Was"], a: 1, why: "Wh- questions encourage detailed responses." },
+                    { q: "When you don't know an answer:", opts: ["Make something up", "Admit it and offer to find out", "Ignore the question"], a: 1, why: "Honesty and willingness to help are appreciated." },
+                    { q: "A good follow-up question shows:", opts: ["You weren't listening", "Genuine interest", "You want to dominate conversation"], a: 1, why: "Follow-up questions demonstrate active listening." },
+                    { q: "Answering 'Maybe' to everything:", opts: ["Shows flexibility", "Appears indecisive", "Is always appropriate"], a: 1, why: "Be decisive when possible, especially professionally." },
+                    { q: "When asking personal questions:", opts: ["Just ask directly", "Consider privacy and context", "Everyone likes personal questions"], a: 1, why: "Respect boundaries and appropriateness." }
+                ]
+            },
+            {
+                id: 'office_conversations',
+                title: 'Office Conversations',
+                icon: 'fa-briefcase',
+                color: 'purple',
+                locked: true,
+                entry: {
+                    title: "Office & Workplace Dialogues",
+                    desc: "Master professional communication in workplace settings!",
+                    btn: "Learn Office Talk ▶"
+                },
+                steps: [
+                    { 
+                        title: "Professional Communication", 
+                        icon: "fa-users-cog",
+                        content: `
+                            <div class="bg-purple-100 p-4 rounded-xl border-2 border-purple-200 mb-3">
+                                <h4 class="font-bold text-purple-700 mb-2">Workplace Etiquette & Language</h4>
+                                <p class="text-slate-600">Formal and informal office conversations</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Morning Greetings:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-purple-600 font-bold">Good morning, team. How was your weekend?</span>"</p>
+                                    <p class="text-xs text-slate-400">(Professional yet friendly)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Requesting Help:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-purple-600 font-bold">Could you please review this report when you have a moment?</span>"</p>
+                                    <p class="text-xs text-slate-400">(Polite and specific)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">In Meetings:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-purple-600 font-bold">I'd like to add to that point...</span>"</p>
+                                    <p class="text-xs text-slate-400">(Professional contribution)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Email Follow-up:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-purple-600 font-bold">Following up on our conversation yesterday...</span>"</p>
+                                    <p class="text-xs text-slate-400">(Clear and professional)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Common Office Scenarios", 
+                        icon: "fa-comments-dollar",
+                        content: `
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-bold text-blue-700">MEETINGS</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• "Could you clarify that point?"</li>
+                                        <li>• "I agree with your suggestion."</li>
+                                        <li>• "Let's circle back to that later."</li>
+                                        <li>• "What's the action item?"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                    <h4 class="font-bold text-green-700">COLLABORATION</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• "When would be a good time to sync?"</li>
+                                        <li>• "I'll take ownership of that task."</li>
+                                        <li>• "Let me know if you need support."</li>
+                                        <li>• "Great work on the presentation!"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-bold text-yellow-700">PROBLEM-SOLVING</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• "I've identified an issue with..."</li>
+                                        <li>• "What are our options here?"</li>
+                                        <li>• "Let's brainstorm solutions."</li>
+                                        <li>• "I need your input on this challenge."</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-bold text-red-700">FEEDBACK</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• "Could I give you some feedback?"</li>
+                                        <li>• "I appreciate your perspective."</li>
+                                        <li>• "How can I improve this?"</li>
+                                        <li>• "Thank you for the constructive input."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200 mt-3">
+                                <p class="text-sm text-slate-600"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> <b>Remember:</b> Professional communication is clear, respectful, and goal-oriented.</p>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Office Scenario Responses",
+                        rounds: [
+                            { 
+                                q: "Your boss gives you extra work. You're busy.", 
+                                opts: [
+                                    { label: "I'm too busy, ask someone else.", icon: "fa-times", correct: false },
+                                    { label: "I have several priorities currently. Could we discuss timeline?", icon: "fa-calendar", correct: true },
+                                    { label: "Okay (while stressed)", icon: "fa-smile", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Colleague takes credit for your idea in meeting.", 
+                                opts: [
+                                    { label: "Actually, that was my idea!", icon: "fa-angry", correct: false },
+                                    { label: "I'm glad you brought that up. I had similar thoughts earlier.", icon: "fa-lightbulb", correct: true },
+                                    { label: "Say nothing, stay angry", icon: "fa-frown", correct: false }
+                                ] 
+                            }
+                        ]
+                    },
+                    {
+                        type: 'fixer',
+                        title: "Fix Unprofessional Phrases",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>I want this done now.</span>", opts: ["Could we prioritize this for today?", "This needs to be done immediately.", "Please do this right away."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>Your report sucks.</span>", opts: ["I have some suggestions for improving the report.", "This report needs work.", "The report isn't good."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>I don't know how to do this.</span>", opts: ["I'll need some guidance on this task.", "Can you show me how to do this?", "This is new to me, could you explain?"], correct: 0 }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Email to senior manager should start with:", opts: ["Hey", "Dear Mr./Ms. [Last Name]", "Hi there"], a: 1, why: "Use formal titles and surnames with superiors." },
+                    { q: "When disagreeing in meeting:", opts: ["Interrupt immediately", "Wait your turn, then present alternative", "Stay silent"], a: 1, why: "Respectful disagreement with constructive alternatives." },
+                    { q: "Asking for deadline extension:", opts: ["Miss deadline silently", "Request extension with reason and new timeline", "Blame others"], a: 1, why: "Communicate proactively with solutions." },
+                    { q: "Receiving criticism:", opts: ["Get defensive", "Listen, thank them, ask for specifics", "Criticize them back"], a: 1, why: "Professional response to feedback." },
+                    { q: "End of workday leaving:", opts: ["Run out silently", "Inform team if leaving early", "Always stay late"], a: 1, why: "Communicate your availability." }
+                ]
+            },
+            {
+                id: 'college_conversations',
+                title: 'College Conversations',
+                icon: 'fa-graduation-cap',
+                color: 'green',
+                locked: true,
+                entry: {
+                    title: "College & Academic Dialogues",
+                    desc: "Master conversations with professors, classmates, and campus interactions!",
+                    btn: "Learn Campus Talk ▶"
+                },
+                steps: [
+                    { 
+                        title: "Academic Communication", 
+                        icon: "fa-chalkboard-teacher",
+                        content: `
+                            <div class="bg-green-100 p-4 rounded-xl border-2 border-green-200 mb-3">
+                                <h4 class="font-bold text-green-700 mb-2">Talking with Professors & Peers</h4>
+                                <p class="text-slate-600">Formal and informal academic conversations</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700 text-sm">Office Hours:</p>
+                                    <p class="text-xs text-slate-600">"Professor, I need clarification on chapter 3."</p>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700 text-sm">Group Projects:</p>
+                                    <p class="text-xs text-slate-600">"Let's divide the research topics evenly."</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <p class="text-sm font-bold text-slate-700">Key Scenarios:</p>
+                                <p class="text-sm text-slate-600">• Asking for deadline extension: "Could I have one more day for the assignment?"</p>
+                                <p class="text-sm text-slate-600">• Class participation: "I'd like to add to the discussion about..."</p>
+                                <p class="text-sm text-slate-600">• Library assistance: "Could you help me find resources on this topic?"</p>
+                            </div>
+                            <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                                <p class="text-sm text-slate-600"><i class="fas fa-info-circle text-blue-500 mr-1"></i> Use titles (Professor, Dr.) and formal language with faculty.</p>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Social Campus Life", 
+                        icon: "fa-user-graduate",
+                        content: `
+                            <div class="space-y-3">
+                                <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                                    <p class="font-bold text-yellow-700">Making Friends:</p>
+                                    <p class="text-sm text-slate-600">"Hi, I'm new here. What's your major?"</p>
+                                    <p class="text-sm text-slate-600">"Are you in Professor Lee's class too?"</p>
+                                    <p class="text-sm text-slate-600">"Want to study together for the exam?"</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg border border-purple-200">
+                                    <p class="font-bold text-purple-700">Campus Activities:</p>
+                                    <p class="text-sm text-slate-600">"Are you going to the career fair tomorrow?"</p>
+                                    <p class="text-sm text-slate-600">"Which clubs are you interested in?"</p>
+                                    <p class="text-sm text-slate-600">"The basketball game is tonight, want to go?"</p>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                                    <p class="font-bold text-pink-700">Shared Experiences:</p>
+                                    <p class="text-sm text-slate-600">"How are you handling the workload?"</p>
+                                    <p class="text-sm text-slate-600">"The cafeteria food is better today!"</p>
+                                    <p class="text-sm text-slate-600">"Did you understand that lecture?"</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 p-3 bg-green-50 rounded-lg">
+                                <p class="text-sm text-slate-600"><i class="fas fa-users text-green-500 mr-1"></i> College is about balancing academic and social conversations!</p>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'fixer',
+                        title: "Fix Student Phrases",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>Hey teach, I need more time.</span>", opts: ["Professor, could I request an extension?", "Teacher, give me more time.", "Sir/Ma'am, I need extension."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>Your class is boring.</span>", opts: ["I'm finding some concepts challenging.", "Class is not interesting.", "This subject is hard for me."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>Group project? I'll do everything.</span>", opts: ["Let's discuss how to divide the work.", "I can take the lead if you want.", "Should we assign roles?"], correct: 0 }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        title: "Build Campus Conversations",
+                        rounds: [
+                            { q: "Build question to professor:", parts: ["Could", "you", "explain", "the", "grading", "criteria", "again?"] },
+                            { q: "Build invitation to classmate:", parts: ["Want", "to", "study", "together", "for", "the", "physics", "exam?"] },
+                            { q: "Build library request:", parts: ["Excuse", "me,", "could", "you", "help", "me", "find", "this", "book?"] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Emailing professor about missed class:", opts: ["Text style: 'missed class'", "Formal email with explanation", "Don't contact them"], a: 1, why: "Use formal communication with faculty." },
+                    { q: "Group member not contributing:", opts: ["Do their work silently", "Complain to professor immediately", "Address them politely first"], a: 2, why: "Try to resolve peer issues directly first." },
+                    { q: "Asking for recommendation letter:", opts: ["Demand it", "Request politely with advance notice", "Ask day before deadline"], a: 1, why: "Professors need time and information." },
+                    { q: "Class discussion contribution:", opts: ["Dominate conversation", "Listen and add valuable points", "Never speak"], a: 1, why: "Balanced participation is ideal." },
+                    { q: "Cafeteria conversation starter:", opts: ["Complain about food", "Ask about major/courses", "Talk loudly on phone"], a: 1, why: "Positive, engaging topics work best." }
+                ]
+            },
+            {
+                id: 'travel_conversations',
+                title: 'Travel Conversations',
+                icon: 'fa-plane',
+                color: 'orange',
+                locked: true,
+                entry: {
+                    title: "Travel & Transportation Dialogues",
+                    desc: "Master conversations for airports, hotels, directions, and tourist interactions!",
+                    btn: "Learn Travel Talk ▶"
+                },
+                steps: [],
+                games: [
+                    {
+                        type: 'match',
+                        title: "Match Travel Situation to Phrase",
+                        rounds: [
+                            { 
+                                q: "Match Travel Scenario to Appropriate Dialogue",
+                                pairs: [
+                                    { left: "Checking into hotel", right: "I have a reservation under Sharma." },
+                                    { left: "Asking for directions", right: "Could you tell me how to get to the museum?" },
+                                    { left: "At airport security", right: "Here's my boarding pass and passport." },
+                                    { left: "Ordering in restaurant abroad", right: "What do you recommend for local cuisine?" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Travel Scenario Responses",
+                        rounds: [
+                            { 
+                                q: "Flight attendant asks: 'What would you like to drink?'", 
+                                opts: [
+                                    { label: "Coke", icon: "fa-glass", correct: false },
+                                    { label: "Could I have a Coke, please?", icon: "fa-cocktail", correct: true },
+                                    { label: "Gimme Coke", icon: "fa-wine-bottle", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Lost in foreign city. Ask for help:", 
+                                opts: [
+                                    { label: "Where am I?", icon: "fa-map", correct: false },
+                                    { label: "Excuse me, I'm lost. Could you help me find this address?", icon: "fa-compass", correct: true },
+                                    { label: "I need to go here. (point)", icon: "fa-location-arrow", correct: false }
+                                ] 
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "At immigration counter, you should:", opts: ["Joke with officer", "Provide documents politely", "Use phone while talking"], a: 1, why: "Be respectful and prepared with documents." },
+                    { q: "Hotel room has problem. You say:", opts: ["This hotel sucks!", "Excuse me, there's an issue with my room.", "I want another room now!"], a: 1, why: "Politely report issues to staff." },
+                    { q: "Asking for vegetarian food:", opts: ["I don't eat meat.", "Do you have vegetarian options?", "No meat for me."], a: 1, why: "Clear, polite requests get best results." },
+                    { q: "Taxi driver taking long route:", opts: ["Yell at driver", "Politely mention you know a shorter way", "Say nothing, pay extra"], a: 1, why: "Communicate concerns respectfully." },
+                    { q: "Making hotel reservation:", opts: ["I want room.", "I'd like to book a double room for two nights.", "Room for tomorrow."], a: 1, why: "Provide specific details for reservations." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            currentModule: 0,
+            currentQuestion: 0,
+            xp: 0,
+            maxXp: 400,
+            matchSelection: { left: null, right: null, leftVal: null },
+            quizScore: 0,
+            gameProgress: {}
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            renderNavigation();
+            switchTab('introductions');
+        }
+
+        function goBack() {
+            console.log("Back to main menu");
+        }
+
+        // --- NAVIGATION & RENDERING ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            desktopNav.innerHTML = modules.map(createNavItem).join('');
+            mobileNav.innerHTML = modules.map(createNavItemMobile).join('');
+        }
+
+        function createNavItem(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <div id="d-btn-${mod.id}" 
+                     class="sidebar-item w-full text-left px-4 py-3 text-sm text-slate-500 flex items-center ${mod.locked ? 'locked' : ''}" 
+                     ${clickAction}>
+                    <div class="w-8 h-8 rounded-lg bg-${mod.color}-100 flex items-center justify-center mr-3 text-${mod.color}-500">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    ${mod.title}
+                    ${mod.locked ? '<i class="fas fa-lock ml-auto text-slate-300"></i>' : ''}
+                </div>
+            `;
+        }
+
+        function createNavItemMobile(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <button id="m-btn-${mod.id}" 
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border-2 border-slate-200 bg-white text-slate-500 mr-2 flex items-center ${mod.locked ? 'locked opacity-50' : ''}" 
+                        ${clickAction}>
+                    <i class="fas ${mod.icon} mr-2"></i> ${mod.title}
+                </button>
+            `;
+        }
+
+        function switchTab(moduleId) {
+            const modIndex = modules.findIndex(m => m.id === moduleId);
+            if (modules[modIndex].locked) return;
+
+            state.currentModule = modIndex;
+            updateNavigation(moduleId);
+            renderModule(modules[modIndex]);
+        }
+
+        function updateNavigation(activeId) {
+            modules.forEach(mod => {
+                const dBtn = document.getElementById(`d-btn-${mod.id}`);
+                const mBtn = document.getElementById(`m-btn-${mod.id}`);
+                
+                if (mod.id === activeId) {
+                    dBtn?.classList.add('active');
+                    mBtn?.classList.add('border-candy-blue', 'text-candy-blue');
+                } else {
+                    dBtn?.classList.remove('active');
+                    mBtn?.classList.remove('border-candy-blue', 'text-candy-blue');
+                }
+            });
+        }
+
+        function renderModule(module) {
+            const container = document.getElementById('main-content');
+            const stepsHTML = module.steps.length > 0 ? createStepsHTML(module) : '';
+            
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    <!-- ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-${module.color}-50">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-${module.color}-500"></div>
+                        <h2 class="text-4xl md:text-5xl font-black text-slate-800 mb-4 brand-font tracking-tight mt-4">${module.entry.title}</h2>
+                        <p class="text-xl text-slate-600 mb-8 leading-relaxed font-bold">${module.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow')" 
+                                class="bg-${module.color}-500 hover:bg-${module.color}-600 text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition animate-bounce border-b-4 border-${module.color}-700 active:border-b-0 active:translate-y-1">
+                            ${module.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow" class="hidden space-y-12 slide-up">
+                        ${stepsHTML}
+
+                        <!-- GAME ZONE -->
+                        <div class="bg-slate-900 rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12">
+                                <i class="fas fa-gamepad text-9xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center">
+                                <span class="bg-${module.color}-500 w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                ${renderGames(module.games, module.color, module.id)}
+                            </div>
+                        </div>
+
+                        <!-- QUIZ -->
+                        <div class="text-center">
+                            <p class="text-slate-400 font-bold mb-2">Ready to master this topic?</p>
+                            <button onclick="startQuiz('${module.id}', '${module.color}')" 
+                                    class="bg-white text-slate-800 border-4 border-slate-200 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-slate-50 transition">
+                                Start Quiz <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-${module.color}-100 p-8 shadow-2xl relative mt-8">
+                                <div id="question-container"></div>
+                            </section>
+                        </div>
+                        <div class="h-20"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createStepsHTML(module) {
+            return `
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    ${module.steps.map((step, index) => `
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-${module.color}-100 hover:border-${module.color}-300 transition group cursor-pointer" 
+                             onclick="revealStepContent(this)">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-${module.color}-100 flex items-center justify-center text-${module.color}-600 text-xl shadow-sm">
+                                    <i class="fas ${step.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-700">${step.title}</h3>
+                            </div>
+                            <div class="tap-hint text-center py-8 text-slate-400 font-bold animate-pulse">
+                                <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                            </div>
+                            <div class="content-reveal hidden fade-in">
+                                ${step.content}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+        function renderGames(games, color, moduleId) {
+            return games.map((game, index) => `
+                <div id="game-container-${index}" class="bg-slate-800 p-6 rounded-2xl border-2 border-slate-700 shadow-lg relative transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                        <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (index + 1)}</h4>
+                        <span id="game-progress-${index}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                            Round 1/${game.rounds.length}
+                        </span>
+                    </div>
+                    ${getGameContent(game, index, color, moduleId)}
+                </div>
+            `).join('');
+        }
+
+        function getGameContent(game, index, color, moduleId) {
+            const gameKey = `${moduleId}-${index}`;
+            const currentRoundIdx = state.gameProgress[gameKey] || 0;
+            
+            if (currentRoundIdx >= game.rounds.length) {
+                return `
+                    <div class="text-center py-8 animate-pop">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Game Complete!</h4>
+                        <p class="text-slate-400">Great practice!</p>
+                        <button onclick="resetGame('${gameKey}', ${index}, '${color}', '${moduleId}')" class="mt-4 text-sm text-slate-500 hover:text-white underline">Play Again</button>
+                    </div>
+                `;
+            }
+
+            const roundData = game.rounds[currentRoundIdx];
+            const roundHTML = generateRoundHTML(game.type, roundData, index, color, gameKey, game.rounds.length);
+            
+            return `
+                <div id="round-content-${gameKey}" class="fade-in">
+                    ${roundHTML}
+                </div>
+            `;
+        }
+
+        function generateRoundHTML(type, data, index, color, gameKey, totalRounds) {
+             if(type === 'picker') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-6 text-lg">${data.q}</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${data.opts.map(opt => `
+                                <button onclick="checkPicker(this, ${opt.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}', '${state.currentModule}')" 
+                                        class="bg-slate-700 p-4 rounded-xl hover:bg-slate-600 transition group relative flex flex-col items-center gap-2 border-2 border-slate-600">
+                                    <i class="fas ${opt.icon} text-3xl text-slate-400 group-hover:text-white transition"></i>
+                                    <span class="text-sm font-bold text-slate-300 group-hover:text-white">${opt.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="picker-feedback mt-4 h-6 text-lg font-bold"></div>
+                    </div>`;
+            } else if (type === 'match') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4 text-lg">${data.q}</p>
+                        <div class="flex justify-between gap-4">
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${data.pairs.map((pair, idx) => `
+                                    <button onclick="handleMatch(this, 'left', ${idx}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn left w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-sm border-2 border-transparent">${pair.left}</button>
+                                `).join('')}
+                            </div>
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${[...data.pairs].sort(() => Math.random() - 0.5).map(pair => `
+                                    <button onclick="handleMatch(this, 'right', '${pair.right}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn right w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-sm border-2 border-transparent" data-val="${pair.right}">${pair.right}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="match-feedback mt-4 font-bold text-green-400 h-8"></div>
+                    </div>`;
+            } else if (type === 'yesno') {
+                return `
+                    <div class="text-center">
+                        <p class="text-2xl font-black text-white mb-6">"${data.q}"</p>
+                        <div class="flex justify-center gap-6">
+                            <button onclick="checkYesNo(this, true, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="yes-btn bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-green-700 active:border-b-0 active:translate-y-1">
+                                YES
+                            </button>
+                            <button onclick="checkYesNo(this, false, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="no-btn bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-red-700 active:border-b-0 active:translate-y-1">
+                                NO
+                            </button>
+                        </div>
+                        <div class="yn-feedback mt-4 h-auto text-lg font-bold text-yellow-300"></div>
+                    </div>`;
+            } else if (type === 'builder') {
+                const shuffled = [...data.parts].sort(() => Math.random() - 0.5);
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4">${data.q}</p>
+                        <div id="build-zone-${index}" class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl p-4 min-h-[60px] flex gap-2 mb-4 flex-wrap justify-center"></div>
+                        <div class="flex gap-2 justify-center flex-wrap">
+                            ${shuffled.map(part => `<button onclick="moveWord(this, 'build-zone-${index}', '${data.parts.join(' ')}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-white text-slate-800 px-4 py-2 rounded-lg font-bold shadow hover:bg-purple-100 transition">${part}</button>`).join('')}
+                        </div>
+                        <div id="build-feedback-build-zone-${index}" class="mt-3 font-bold text-green-400 hidden"></div>
+                    </div>`;
+            } else if (type === 'fixer') {
+                 return `
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-slate-300 mb-4">${data.q}</p>
+                        <div class="flex flex-col gap-3">
+                            ${data.opts.map((opt, idx) => `
+                                <button onclick="checkFixer(this, ${idx}, ${data.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-lg border-2 border-slate-600">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div class="fixer-feedback mt-4 h-8 text-xl font-bold"></div>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function nextRound(gameKey, gameIndex, color, moduleId) {
+            if (!state.gameProgress[gameKey]) state.gameProgress[gameKey] = 0;
+            state.gameProgress[gameKey]++;
+            
+            const module = modules.find(m => m.id === moduleId) || modules[state.currentModule];
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+            const progressEl = document.getElementById(`game-progress-${gameIndex}`);
+            if(progressEl) {
+                const nextR = Math.min(state.gameProgress[gameKey] + 1, game.rounds.length);
+                if (state.gameProgress[gameKey] < game.rounds.length) {
+                    progressEl.textContent = `Round ${nextR}/${game.rounds.length}`;
+                } else {
+                    progressEl.textContent = "Complete";
+                    progressEl.classList.replace('text-slate-400', 'text-green-400');
+                }
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold ${state.gameProgress[gameKey] >= game.rounds.length ? 'text-green-400' : 'text-slate-400'} bg-slate-900 px-2 py-1 rounded-lg">
+                        ${state.gameProgress[gameKey] >= game.rounds.length ? 'Complete' : `Round ${state.gameProgress[gameKey] + 1}/${game.rounds.length}`}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, module.id)}
+            `;
+        }
+
+        function resetGame(gameKey, gameIndex, color, moduleId) {
+            state.gameProgress[gameKey] = 0;
+            const module = modules.find(m => m.id === moduleId);
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+             container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                        Round 1/${game.rounds.length}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, moduleId)}
+            `;
+        }
+
+
+        // --- INTERACTION HANDLERS ---
+        function revealSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden');
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+
+        function revealStepContent(element) {
+            element.querySelector('.content-reveal').classList.remove('hidden');
+            element.querySelector('.tap-hint').classList.add('hidden');
+        }
+
+        function addXP(amount) {
+            state.xp = Math.min(state.xp + amount, state.maxXp);
+            document.getElementById('xp-bar').style.width = `${(state.xp / state.maxXp) * 100}%`;
+            document.getElementById('xp-text').textContent = `${state.xp} XP`;
+        }
+
+        // --- GAME HANDLERS ---
+        function checkPicker(btn, correct, gameKey, total, idx, color, modId) {
+            const feedback = btn.parentElement.nextElementSibling;
+            if (correct) {
+                btn.classList.add('ring-4', 'ring-green-500', 'bg-green-900');
+                feedback.innerHTML = "<span class='text-green-400'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, modId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-900', 'border-red-500');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                feedback.innerHTML = "<span class='text-red-400'>Try again!</span>";
+            }
+        }
+
+        // FIXED Yes/No function
+        function checkYesNo(btn, choice, correct, txt, gameKey, total, idx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            
+            // Disable both buttons
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.style.pointerEvents = 'none';
+            });
+            
+            // Check if correct
+            if (choice === correct) {
+                btn.classList.remove('bg-green-500', 'bg-red-500');
+                btn.classList.add('bg-green-600');
+                feedback.innerHTML = `<span class='text-green-400'>Correct! <i class='fas fa-check'></i> +10 XP</span>`;
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-600');
+                feedback.innerHTML = `<span class='text-red-400'>${txt || 'Try again!'}</span>`;
+                
+                // Show correct answer
+                const correctBtn = correct ? buttons[0] : buttons[1];
+                correctBtn.classList.add('bg-green-600', 'border-green-300');
+            }
+        }
+
+        function moveWord(btn, zoneId, correctPhrase, gameKey, total, idx, color) {
+            const zone = document.getElementById(zoneId);
+            const feedback = document.getElementById(`build-feedback-${zoneId}`);
+            const moduleId = modules[state.currentModule].id;
+            
+            zone.appendChild(btn);
+            
+            const currentPhrase = Array.from(zone.children).map(c => c.textContent).join(' ');
+            
+            if (currentPhrase === correctPhrase) {
+                feedback.textContent = "Perfect! ✓";
+                feedback.classList.remove('hidden');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else if (currentPhrase.length >= correctPhrase.length) {
+                setTimeout(() => {
+                    Array.from(zone.children).forEach(child => child.parentElement.parentElement.children[2].appendChild(child));
+                    feedback.classList.add('hidden');
+                }, 1000);
+            }
+        }
+
+        function checkFixer(btn, idx, correctIdx, gameKey, total, gameIdx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if(idx === correctIdx) {
+                btn.classList.replace('bg-slate-700', 'bg-green-500');
+                feedback.innerHTML = "<span class='text-green-400'>Perfect! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-500');
+                setTimeout(() => btn.classList.remove('shake', 'bg-red-500'), 500);
+            }
+        }
+
+        function handleMatch(btn, side, value, gameKey, total, gameIdx, color) {
+            btn.classList.add('bg-blue-600', 'border-blue-300');
+            const container = btn.closest('.text-center');
+            const feedback = container.querySelector('.match-feedback');
+            const moduleIndex = state.currentModule;
+            const moduleId = modules[moduleIndex].id;
+            
+            const roundIdx = state.gameProgress[gameKey] || 0;
+            const currentRoundData = modules[moduleIndex].games[gameIdx].rounds[roundIdx];
+
+            if (side === 'left') {
+                if (state.matchSelection.left) state.matchSelection.left.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.left = btn;
+                state.matchSelection.leftVal = currentRoundData.pairs[value].right;
+            } else {
+                if (state.matchSelection.right) state.matchSelection.right.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.right = btn;
+            }
+
+            if (state.matchSelection.left && state.matchSelection.right) {
+                const isMatch = state.matchSelection.right.dataset.val === state.matchSelection.leftVal;
+                
+                if (isMatch) {
+                    state.matchSelection.left.classList.add('opacity-0', 'pointer-events-none');
+                    state.matchSelection.right.classList.add('opacity-0', 'pointer-events-none');
+                    feedback.textContent = "Match!";
+                    addXP(10);
+                    state.matchSelection = { left: null, right: null, leftVal: null };
+                    
+                    const hiddenBtns = container.querySelectorAll('.opacity-0').length;
+                    if(hiddenBtns >= currentRoundData.pairs.length * 2) {
+                        setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+                    }
+                } else {
+                    state.matchSelection.left.classList.add('shake', 'bg-red-500');
+                    state.matchSelection.right.classList.add('shake', 'bg-red-500');
+                    setTimeout(() => {
+                        [state.matchSelection.left, state.matchSelection.right].forEach(b => b?.classList.remove('shake', 'bg-red-500', 'bg-blue-600', 'border-blue-300'));
+                        state.matchSelection = { left: null, right: null, leftVal: null };
+                    }, 500);
+                }
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(moduleId, color) {
+            state.currentQuestion = 0;
+            state.quizScore = 0;
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(moduleId, color);
+        }
+
+        function showQuestion(moduleId, color) {
+            const module = modules.find(m => m.id === moduleId);
+            const question = module.quiz[state.currentQuestion];
+            const container = document.getElementById('question-container');
+            const progress = (state.currentQuestion / 5) * 100;
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Question ${state.currentQuestion + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-${color}-500" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-slate-800 mb-8 leading-snug">${question.q}</p>
+                    <div class="grid gap-4">
+                        ${question.opts.map((option, index) => `
+                            <button onclick="handleAnswer('${moduleId}', ${index}, ${question.a}, '${color}')" 
+                                    class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-100 text-slate-600 font-bold text-lg hover:bg-${color}-50 hover:border-${color}-300 hover:text-${color}-700 transition quiz-opt-btn group">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-200 text-slate-500 text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-${color}-500">${String.fromCharCode(65 + index)}</span>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn" onclick="nextQuestion('${moduleId}', '${color}')" class="hidden mt-8 w-full bg-slate-800 text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(moduleId, selected, correct, color) {
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-quiz-btn');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const module = modules.find(m => m.id === moduleId);
+
+            buttons.forEach(btn => btn.classList.add('pointer-events-none', 'opacity-50'));
+            buttons[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                state.quizScore++;
+                buttons[selected].classList.replace('border-slate-100', 'border-green-500');
+                buttons[selected].classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<div class="p-5 bg-green-50 text-green-800 rounded-2xl border-2 border-green-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-green-500"></i><div>Correct!<br><span class="text-sm font-normal text-green-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                buttons[selected].classList.replace('border-slate-100', 'border-red-500');
+                buttons[selected].classList.add('bg-red-100', 'text-red-800', 'shake');
+                buttons[correct].classList.remove('opacity-50');
+                buttons[correct].classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                feedback.innerHTML = `<div class="p-5 bg-red-50 text-red-800 rounded-2xl border-2 border-red-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-red-500"></i><div>Oops!<br><span class="text-sm font-normal text-red-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (state.currentQuestion === 4) {
+                nextButton.innerHTML = `Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextButton.onclick = checkQuizResults;
+            }
+        }
+
+        function nextQuestion(moduleId, color) {
+            state.currentQuestion++;
+            showQuestion(moduleId, color);
+        }
+
+        function checkQuizResults() {
+            if (state.quizScore >= 3) {
+                document.getElementById('completion-modal').classList.remove('hidden');
+                triggerConfetti();
+                if (state.currentModule < modules.length - 1) {
+                    modules[state.currentModule + 1].locked = false;
+                    renderNavigation();
+                }
+            } else {
+                document.getElementById('quiz-score-display').textContent = state.quizScore;
+                document.getElementById('quiz-failed-modal').classList.remove('hidden');
+            }
+        }
+
+        function retryQuiz() {
+            document.getElementById('quiz-failed-modal').classList.add('hidden');
+            startQuiz(modules[state.currentModule].id, modules[state.currentModule].color);
+        }
+
+        function nextModule() {
+            document.getElementById('completion-modal').classList.add('hidden');
+            if (state.currentModule < modules.length - 1) {
+                switchTab(modules[state.currentModule + 1].id);
+            }
+        }
+
+        // --- VISUAL FX ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = Array.from({ length: 100 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10,
+                r: Math.random() * 6 + 4,
+                c: ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 2
+            }));
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

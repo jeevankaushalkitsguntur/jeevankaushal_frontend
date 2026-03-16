@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Mastery Test</title>
+    <!-- Import playful, bold fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== SPACE ADVENTURE THEME VARIABLES ===== */
+        :root {
+            /* Cosmic Palette */
+            --gadget-blue: #00d2ff;      /* Neon Cyan */
+            --gadget-pink: #ff0099;      /* Nebula Pink */
+            --gadget-yellow: #ffe53b;    /* Star Gold */
+            --gadget-teal: #00f260;      /* Alien Green */
+            --gadget-purple: #6c5ce7;    /* Deep Cosmic Purple */
+            --gadget-dark: #2d3436;      /* Tech Black */
+            --gadget-white: #ffffff;
+            
+            /* Space Background Colors */
+            --space-bg-1: #0f0c29;
+            --space-bg-2: #302b63;
+            --space-bg-3: #24243e;
+            
+            --font-main: 'Fredoka', 'Nunito', sans-serif;
+            --border-thick: 4px solid var(--gadget-dark);
+            --radius-round: 25px;
+            --radius-pill: 50px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            /* Deep Space Background with Stars */
+            background: linear-gradient(135deg, var(--space-bg-1) 0%, var(--space-bg-2) 50%, var(--space-bg-3) 100%);
+            color: var(--gadget-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* CSS Stars Effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(white 2px, transparent 2px);
+            background-size: 50px 50px, 120px 120px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== CONTAINER & CARD ===== */
+        .main-card {
+            background: var(--gadget-white);
+            width: 100%;
+            max-width: 900px;
+            border-radius: var(--radius-round);
+            border: var(--border-thick);
+            /* Glowing Spaceship Console Shadow */
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.4), 10px 10px 0px rgba(0,0,0,0.5); 
+            overflow: hidden;
+            position: relative;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        /* Unique Header */
+        .header-bar {
+            background: linear-gradient(90deg, var(--gadget-purple), var(--gadget-blue));
+            padding: 20px;
+            border-bottom: var(--border-thick);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gadget-white);
+        }
+
+        /* Back Button Style */
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--gadget-white);
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            /* display: none; Removed so it defaults to flex/block via JS or CSS if needed, but handled in JS */
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .back-btn:hover {
+            background: var(--gadget-pink);
+            border-color: var(--gadget-white);
+            transform: scale(1.1);
+        }
+
+        .bell-icon {
+            font-size: 2.2rem;
+            color: var(--gadget-yellow);
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.3));
+            animation: ring 3s infinite ease-in-out;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0); }
+            5%, 15% { transform: rotate(15deg); }
+            10%, 20% { transform: rotate(-15deg); }
+            25% { transform: rotate(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gadget-dark);
+            margin: 0;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none;
+            padding: 40px;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== TEXT & TYPOGRAPHY ===== */
+        p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: #636e72;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .highlight {
+            color: var(--gadget-pink);
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-decoration: underline wavy var(--gadget-blue);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            font-family: var(--font-main);
+            font-weight: 900;
+            font-size: 1.4rem;
+            padding: 15px 35px;
+            border-radius: var(--radius-pill);
+            border: 3px solid var(--gadget-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px var(--gadget-dark);
+            margin: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+
+        .btn:active {
+            top: 4px;
+            left: 4px;
+            box-shadow: 0px 0px 0px var(--gadget-dark);
+        }
+
+        .btn-primary {
+            background: var(--gadget-blue);
+            color: var(--gadget-dark);
+        }
+
+        .btn-danger {
+            background: var(--gadget-pink);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--gadget-yellow);
+            color: var(--gadget-dark);
+        }
+
+        .btn:disabled {
+            background: #b2bec3;
+            color: #636e72;
+            cursor: not-allowed;
+            box-shadow: none;
+            top: 4px; left: 4px;
+        }
+
+        /* ===== QUIZ ELEMENTS ===== */
+        .question-box {
+            background: #fff;
+            border: 3px solid var(--gadget-purple);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 8px 8px 0px rgba(108, 92, 231, 0.2);
+        }
+
+        .question-label {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--gadget-teal);
+            color: var(--gadget-dark);
+            padding: 5px 15px;
+            border: 3px solid var(--gadget-dark);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .option-card {
+            background: white;
+            border: 3px solid #dfe6e9;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #2d3436;
+        }
+
+        .option-card:hover {
+            border-color: var(--gadget-blue);
+            background: #e0faff;
+            transform: scale(1.02);
+        }
+
+        .option-card.selected {
+            background: var(--gadget-blue);
+            color: var(--gadget-dark);
+            border-color: var(--gadget-dark);
+            box-shadow: 3px 3px 0px var(--gadget-dark);
+        }
+
+        .option-circle {
+            width: 35px;
+            height: 35px;
+            background: #dfe6e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            border: 2px solid #b2bec3;
+            font-size: 1rem;
+        }
+
+        .option-card.selected .option-circle {
+            background: var(--gadget-yellow);
+            color: var(--gadget-dark);
+            border-color: var(--gadget-dark);
+        }
+
+        /* ===== TIMER & PROGRESS ===== */
+        .gadget-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 25px;
+            background: var(--gadget-dark);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .timer-badge {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--gadget-yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 15px;
+            background: #dfe6e9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+            border: 2px solid var(--gadget-dark);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gadget-teal), var(--gadget-blue));
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ===== RESULTS & CERTIFICATE ===== */
+        .score-huge {
+            font-size: 5rem;
+            color: var(--gadget-purple);
+            text-shadow: 3px 3px 0px var(--gadget-teal);
+            margin: 10px 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .cert-frame {
+            border: 8px solid var(--gadget-yellow);
+            outline: 4px solid var(--gadget-dark);
+            background: #fff;
+            padding: 40px;
+            position: relative;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.1);
+        }
+
+        .cert-ribbon {
+            background: var(--gadget-pink);
+            color: white;
+            padding: 10px 30px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: inline-block;
+            transform: rotate(-2deg);
+            border: 3px solid var(--gadget-dark);
+            margin-bottom: 20px;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8rem; }
+            .score-huge { font-size: 3.5rem; }
+            .main-card { min-height: 100vh; border-radius: 0; border: none; box-shadow: none; }
+            body { padding: 0; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <!-- HEADER -->
+        <div class="header-bar">
+            <div style="display: flex; align-items: center;">
+                <!-- BACK BUTTON -->
+                <button id="global-back-btn" class="back-btn" onclick="app.handleBack()" title="Go Back">
+                   <a href="../index.html"><i class="fas fa-arrow-left"></i></a>
+                </button>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-rocket bell-icon"></i>
+                    <div>
+                        <div style="font-weight:900; font-size: 1.1rem; line-height: 1;">GRAND TEST</div>
+                        <div style="font-size: 0.8rem; opacity: 0.9;">SPACE MISSION</div>
+                    </div>
+                </div>
+            </div>
+            <div style="font-weight: 900; font-size: 1.2rem; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px;">
+                Hello folks!
+            </div>
+        </div>
+
+        <!-- SCREEN 1: LANDING -->
+        <div id="screen-landing" class="screen active">
+            <div style="font-size: 4rem; margin-bottom: 10px; animation: bounce 2s infinite;">🪐</div>
+            <h1 style="color: var(--gadget-blue);">Ready for Liftoff?</h1>
+            <p>Master English from Foundation to Fluency!<br>50 Questions in Bank - 25 Random Selection.</p>
+            
+            <div style="display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; justify-content: center;">
+                <div style="background:var(--gadget-blue); padding: 15px 25px; border-radius: 15px; color: var(--gadget-dark); border:3px solid var(--gadget-dark); text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: 900;">25</div>
+                    <div style="font-size: 0.8rem;">Questions</div>
+                </div>
+                <div style="background:var(--gadget-pink); padding: 15px 25px; border-radius: 15px; color: white; border:3px solid var(--gadget-dark); text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: 900;">20</div>
+                    <div style="font-size: 0.8rem;">Minutes</div>
+                </div>
+                <div style="background:var(--gadget-yellow); padding: 15px 25px; border-radius: 15px; color: var(--gadget-dark); border:3px solid var(--gadget-dark); text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: 900;">75%</div>
+                    <div style="font-size: 0.8rem;">Pass Mark</div>
+                </div>
+            </div>
+
+            <p style="font-size: 1rem;">From Parts of Speech to Advanced Communication.</p>
+
+            <button class="btn btn-primary" onclick="app.startTest()">
+                Start Test <i class="fas fa-play"></i>
+            </button>
+        </div>
+
+        <!-- SCREEN 2: QUIZ -->
+        <div id="screen-quiz" class="screen">
+            <div class="gadget-panel">
+                <div>Question <span id="q-current" style="color: var(--gadget-teal); font-weight: 900;">1</span> / <span id="q-total">25</span></div>
+                <div class="timer-badge">
+                    <i class="fas fa-hourglass-half"></i> <span id="timer-display">20:00</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="question-box">
+                <div id="q-category" class="question-label">Category</div>
+                <p id="question-text" style="font-size: 1.5rem; margin: 0; color: #2d3436; text-align: left;">Loading question...</p>
+            </div>
+
+            <div id="options-container" class="options-grid">
+                <!-- Options injected via JS -->
+            </div>
+
+            <div style="margin-top: auto; width: 100%; display: flex; justify-content: space-between; padding-top: 20px;">
+                <button id="btn-prev" class="btn" style="background: #dfe6e9; color: #636e72; border-color: #b2bec3;" onclick="app.prevQuestion()" disabled>
+                    <i class="fas fa-chevron-left"></i> Prev
+                </button>
+                <button id="btn-next" class="btn btn-primary" onclick="app.nextQuestion()">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULTS -->
+        <div id="screen-results" class="screen">
+            <h1 id="result-title">Mission Complete!</h1>
+            <div id="score-display" class="score-huge">0%</div>
+            <p id="result-msg">Analyzing your grammar power...</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; width: 100%;">
+                <button class="btn btn-warning" onclick="app.showReview()">
+                    <i class="fas fa-list"></i> Review
+                </button>
+                <button id="btn-cert" class="btn btn-primary" style="display:none;" onclick="app.showCertificate()">
+                    <i class="fas fa-award"></i> Certificate
+                </button>
+                <button class="btn btn-danger" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: REVIEW -->
+        <div id="screen-review" class="screen" style="justify-content: flex-start; overflow-y: auto;">
+            <h1 style="color: var(--gadget-blue);">Answer Key</h1>
+            <p>Let's check your mastery of the modules!</p>
+            <div id="review-list" style="width: 100%; text-align: left;"></div>
+            <button class="btn btn-primary" style="margin-top: 20px;" onclick="app.showScreen('screen-results')">Back to Results</button>
+        </div>
+
+        <!-- SCREEN 5: CERTIFICATE -->
+        <div id="screen-cert" class="screen">
+            <div class="cert-frame">
+                <div class="cert-ribbon">CERTIFICATE OF MASTERY</div>
+                <h2 style="color: var(--gadget-blue); margin-bottom: 10px;">Grand English Test</h2>
+                <p>This certifies that</p>
+                <h1 style="font-size: 3.5rem; color: var(--gadget-purple); text-transform: uppercase; margin: 10px 0;">SAM</h1>
+                <p>Has successfully cleared the comprehensive assessment covering<br>Modules 1 to 11.</p>
+                
+                <hr style="border: 2px dashed #b2bec3; margin: 25px 0;">
+                
+                <div style="display: flex; justify-content: space-around; font-weight: bold; font-size: 1.2rem;">
+                    <div>Score: <span id="cert-score" style="color: var(--gadget-pink);">100%</span></div>
+                    <div>Date: <span id="cert-date">--/--/----</span></div>
+                </div>
+                <div style="margin-top: 30px; font-size: 4rem; color: var(--gadget-yellow);">
+                    <i class="fas fa-medal"></i>
+                </div>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="window.print()">Print</button>
+                <button class="btn btn-danger" onclick="app.showScreen('screen-results')">Close</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT LOGIC ===== -->
+    <script>
+        const app = {
+            // Syllabus: Modules 1-11 (50 Question Bank)
+            allQuestions: [
+                // === Module 1 & 2: Parts of Speech & Basics ===
+                { id: 1, category: "Parts of Speech", text: "Identify the **Adverb**: 'She sang beautifully.'", options: ["She", "Sang", "Beautifully", "Song"], answer: 2 },
+                { id: 2, category: "Pronouns", text: "I hurt _____ while playing.", options: ["me", "myself", "mine", "I"], answer: 1 },
+                { id: 3, category: "Nouns", text: "Identify the **Noun**: 'The happiness was real.'", options: ["The", "Happiness", "Was", "Real"], answer: 1 },
+                { id: 4, category: "Adjectives", text: "He is a _____ boy.", options: ["smart", "smartly", "smartness", "smarter"], answer: 0 },
+                { id: 5, category: "Prepositions", text: "The cat is _____ the table.", options: ["on", "in", "at", "to"], answer: 0 },
+                { id: 6, category: "Conjunctions", text: "I wanted to go, _____ it rained.", options: ["so", "but", "because", "or"], answer: 1 },
+
+                // === Module 2: Core Grammar (Be/Have) ===
+                { id: 7, category: "Verb 'Be'", text: "They _____ happy yesterday.", options: ["are", "was", "were", "is"], answer: 2 },
+                { id: 8, category: "Verb 'Have'", text: "He _____ a new car now.", options: ["have", "has", "had", "having"], answer: 1 },
+                { id: 9, category: "Verb 'Be'", text: "I _____ a student.", options: ["is", "are", "am", "be"], answer: 2 },
+                { id: 10, category: "Verb 'Have'", text: "We _____ lunch at 1 PM daily.", options: ["has", "have", "had", "having"], answer: 1 },
+
+                // === Module 3: Basic Tenses ===
+                { id: 11, category: "Simple Present", text: "The sun _____ in the east.", options: ["rise", "rising", "rises", "rose"], answer: 2 },
+                { id: 12, category: "Simple Past", text: "I _____ him yesterday.", options: ["see", "seen", "saw", "seeing"], answer: 2 },
+                { id: 13, category: "Simple Future", text: "I _____ call you tomorrow.", options: ["will", "did", "have", "am"], answer: 0 },
+                { id: 14, category: "Simple Present", text: "She _____ coffee every morning.", options: ["drink", "drinks", "drinking", "drank"], answer: 1 },
+                { id: 15, category: "Simple Past", text: "We _____ to the park last Sunday.", options: ["go", "went", "gone", "going"], answer: 1 },
+
+                // === Module 4: Intermediate Tenses ===
+                { id: 16, category: "Present Continuous", text: "Look! It _____ outside.", options: ["rain", "rains", "is raining", "rained"], answer: 2 },
+                { id: 17, category: "Past Continuous", text: "I _____ when the phone rang.", options: ["slept", "was sleeping", "sleep", "am sleeping"], answer: 1 },
+                { id: 18, category: "Present Perfect", text: "I _____ never been to London.", options: ["has", "have", "did", "was"], answer: 1 },
+                { id: 19, category: "Present Continuous", text: "They _____ football right now.", options: ["play", "plays", "are playing", "played"], answer: 2 },
+                { id: 20, category: "Past Continuous", text: "We _____ watching TV all evening.", options: ["was", "were", "are", "is"], answer: 1 },
+
+                // === Module 5: Advanced Tenses ===
+                { id: 21, category: "Past Perfect", text: "The train _____ before we reached.", options: ["left", "has left", "had left", "leave"], answer: 2 },
+                { id: 22, category: "Future Perfect", text: "By next year, I _____ finished my degree.", options: ["will have", "will has", "would have", "had"], answer: 0 },
+                { id: 23, category: "Past Perfect Cont.", text: "She _____ been working for 2 hours when he arrived.", options: ["has", "had", "have", "is"], answer: 1 },
+                { id: 24, category: "Future Perfect", text: "We _____ have arrived by noon.", options: ["will", "shall", "would", "did"], answer: 0 },
+
+                // === Module 6: Modals ===
+                { id: 25, category: "Modals (Ability)", text: "I _____ swim when I was five.", options: ["can", "could", "may", "should"], answer: 1 },
+                { id: 26, category: "Modals (Obligation)", text: "You _____ wear a seatbelt.", options: ["must", "might", "can", "would"], answer: 0 },
+                { id: 27, category: "Polite Request", text: "_____ you please pass the salt?", options: ["Should", "Must", "Could", "Might"], answer: 2 },
+                { id: 28, category: "Permission", text: "_____ I come in, sir?", options: ["Will", "May", "Should", "Would"], answer: 1 },
+                { id: 29, category: "Suggestion", text: "You _____ see a doctor.", options: ["should", "would", "might", "can"], answer: 0 },
+
+                // === Module 7: Sentence Formation ===
+                { id: 30, category: "Interrogative", text: "_____ do you live?", options: ["What", "Where", "Who", "When"], answer: 1 },
+                { id: 31, category: "Tag Questions", text: "She is a doctor, _____?", options: ["isn't she", "is she", "does she", "doesn't she"], answer: 0 },
+                { id: 32, category: "Negative", text: "He _____ like coffee.", options: ["doesn't", "don't", "isn't", "not"], answer: 0 },
+                { id: 33, category: "Interrogative", text: "_____ time is it?", options: ["Who", "What", "When", "How"], answer: 1 },
+                { id: 34, category: "Tag Questions", text: "You didn't go, _____?", options: ["did you", "didn't you", "do you", "don't you"], answer: 0 },
+
+                // === Module 8: Verbals ===
+                { id: 35, category: "Gerund", text: "She enjoys _____ books.", options: ["read", "to read", "reading", "reads"], answer: 2 },
+                { id: 36, category: "Introductory 'It'", text: "_____ is easy to learn English.", options: ["This", "That", "It", "There"], answer: 2 },
+                { id: 37, category: "Infinitive", text: "I want _____ go home.", options: ["to", "for", "at", "in"], answer: 0 },
+                { id: 38, category: "Gerund", text: "Swimming _____ good exercise.", options: ["is", "are", "am", "be"], answer: 0 },
+
+                // === Module 9: Spoken English ===
+                { id: 39, category: "Daily Life", text: "Reply: 'How do you do?'", options: ["I am fine.", "How do you do?", "Nice to meet you.", "Thank you."], answer: 1 },
+                { id: 40, category: "Situational", text: "At a station: 'Is this seat _____?'", options: ["empty", "taken", "open", "vacant"], answer: 1 },
+                { id: 41, category: "Greeting", text: "Good morning! How _____ you?", options: ["is", "am", "are", "be"], answer: 2 },
+                { id: 42, category: "Farewell", text: "See you _____!", options: ["late", "later", "lately", "latest"], answer: 1 },
+
+                // === Module 10 & 11: Advanced Skills ===
+                { id: 43, category: "Voice", text: "Passive: 'She eats an apple.'", options: ["An apple is eaten by her.", "An apple was eaten by her.", "She is eating an apple.", "An apple eats her."], answer: 0 },
+                { id: 44, category: "Possibility", text: "If it rains, I _____ stay home.", options: ["would", "will", "did", "had"], answer: 1 },
+                { id: 45, category: "Conditionals", text: "I would have come if you _____ me.", options: ["invited", "have invited", "had invited", "invite"], answer: 2 },
+                { id: 46, category: "Voice", text: "Active: 'The book was read by him.'", options: ["He reads the book.", "He read the book.", "He is reading.", "He has read."], answer: 1 },
+                { id: 47, category: "Conditionals", text: "If I were a bird, I _____ fly.", options: ["will", "can", "would", "shall"], answer: 2 },
+                { id: 48, category: "Cause & Effect", text: "He failed _____ he didn't study.", options: ["so", "because", "but", "and"], answer: 1 },
+                { id: 49, category: "Opinion", text: "In my _____, this is correct.", options: ["mind", "opinion", "thought", "idea"], answer: 1 },
+                { id: 50, category: "Modals", text: "It _____ rain today (50% chance).", options: ["must", "will", "might", "can"], answer: 2 }
+            ],
+            
+            // State now holds 'activeQuestions' which is the subset of 25
+            state: {
+                currentIdx: 0,
+                activeQuestions: [], 
+                answers: [], // Will be resized to 25
+                timeLeft: 1200,
+                timer: null,
+                currentScreen: 'screen-landing'
+            },
+            
+            startTest: function() {
+                // 1. Shuffle allQuestions
+                const shuffled = [...this.allQuestions].sort(() => 0.5 - Math.random());
+                
+                // 2. Select first 25
+                this.state.activeQuestions = shuffled.slice(0, 25);
+                
+                // 3. Reset State
+                this.state.currentIdx = 0;
+                this.state.answers = new Array(25).fill(null);
+                this.state.timeLeft = 1200; // 20 mins
+                
+                this.showScreen('screen-quiz');
+                this.renderQuestion();
+                this.startTimer();
+                document.getElementById('q-total').innerText = 25;
+            },
+
+            showScreen: function(id) {
+                this.state.currentScreen = id;
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById(id).classList.add('active');
+                
+                // Show back button everywhere
+                document.getElementById('global-back-btn').style.display = 'flex';
+            },
+
+            handleBack: function() {
+                const current = this.state.currentScreen;
+                
+                if (current === 'screen-landing') {
+                    // USER: Replace the URL below with your desired link
+                    window.location.href = "https://www.google.com"; 
+                } else if (current === 'screen-quiz') {
+                    if(confirm("Are you sure you want to quit the mission? Progress will be lost.")) {
+                        clearInterval(this.state.timer);
+                        this.showScreen('screen-landing');
+                    }
+                } else if (current === 'screen-results') {
+                    this.showScreen('screen-landing');
+                } else if (current === 'screen-review' || current === 'screen-cert') {
+                    this.showScreen('screen-results');
+                }
+            },
+
+            startTimer: function() {
+                this.state.timer = setInterval(() => {
+                    this.state.timeLeft--;
+                    let m = Math.floor(this.state.timeLeft / 60);
+                    let s = this.state.timeLeft % 60;
+                    document.getElementById('timer-display').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+                    if(this.state.timeLeft <= 0) this.finishTest();
+                }, 1000);
+            },
+
+            renderQuestion: function() {
+                // Use activeQuestions instead of allQuestions
+                const q = this.state.activeQuestions[this.state.currentIdx];
+                document.getElementById('q-current').innerText = this.state.currentIdx + 1;
+                document.getElementById('question-text').innerText = q.text;
+                
+                const catLabel = document.getElementById('q-category');
+                if(q.category) {
+                    catLabel.style.display = 'block';
+                    catLabel.innerText = q.category;
+                } else {
+                    catLabel.style.display = 'none';
+                }
+                
+                const pct = ((this.state.currentIdx + 1) / 25) * 100;
+                document.getElementById('progress-fill').style.width = pct + '%';
+
+                const container = document.getElementById('options-container');
+                container.innerHTML = '';
+
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'option-card';
+                    if(this.state.answers[this.state.currentIdx] === idx) btn.classList.add('selected');
+                    
+                    btn.innerHTML = `<div class="option-circle">${String.fromCharCode(65+idx)}</div> <span>${opt}</span>`;
+                    btn.onclick = () => {
+                        this.state.answers[this.state.currentIdx] = idx;
+                        this.renderQuestion();
+                    };
+                    container.appendChild(btn);
+                });
+
+                document.getElementById('btn-prev').disabled = this.state.currentIdx === 0;
+                document.getElementById('btn-next').innerHTML = this.state.currentIdx === 24 ? 'Finish <i class="fas fa-flag-checkered"></i>' : 'Next <i class="fas fa-chevron-right"></i>';
+            },
+
+            nextQuestion: function() {
+                if(this.state.currentIdx < 24) {
+                    this.state.currentIdx++;
+                    this.renderQuestion();
+                } else {
+                    this.finishTest();
+                }
+            },
+
+            prevQuestion: function() {
+                if(this.state.currentIdx > 0) {
+                    this.state.currentIdx--;
+                    this.renderQuestion();
+                }
+            },
+
+            finishTest: function() {
+                clearInterval(this.state.timer);
+                let score = 0;
+                // Calculate score against activeQuestions
+                this.state.activeQuestions.forEach((q, i) => {
+                    if(this.state.answers[i] === q.answer) score++;
+                });
+
+                const pct = Math.round((score / 25) * 100);
+                const passed = pct >= 75;
+
+                document.getElementById('score-display').innerText = pct + '%';
+                
+                const title = document.getElementById('result-title');
+                const msg = document.getElementById('result-msg');
+                const certBtn = document.getElementById('btn-cert');
+
+                if(passed) {
+                    title.innerText = "Fantastic, Sam!";
+                    title.style.color = "var(--gadget-blue)";
+                    msg.innerHTML = "You have mastered the modules!<br>Your certificate is ready.";
+                    certBtn.style.display = "inline-flex";
+                    
+                    const today = new Date();
+                    document.getElementById('cert-date').innerText = today.toLocaleDateString();
+                    document.getElementById('cert-score').innerText = pct + '%';
+                } else {
+                    title.innerText = "Keep Trying!";
+                    title.style.color = "var(--gadget-pink)";
+                    msg.innerHTML = "You need 75% to pass.<br>Review the modules and try again!";
+                    certBtn.style.display = "none";
+                }
+
+                this.showScreen('screen-results');
+            },
+
+            showReview: function() {
+                const list = document.getElementById('review-list');
+                list.innerHTML = '';
+                // Review activeQuestions
+                this.state.activeQuestions.forEach((q, i) => {
+                    const ans = this.state.answers[i];
+                    const isCorrect = ans === q.answer;
+                    const item = document.createElement('div');
+                    item.style.padding = "15px";
+                    item.style.marginBottom = "10px";
+                    item.style.border = "2px solid #dfe6e9";
+                    item.style.borderRadius = "10px";
+                    item.style.background = isCorrect ? "#e3fcef" : "#fff0f6"; 
+                    
+                    item.innerHTML = `
+                        <div style="font-size:0.8rem; font-weight:900; color:#b2bec3; margin-bottom:5px;">${q.category || 'General'}</div>
+                        <div style="font-weight:bold; margin-bottom:8px; color:var(--gadget-dark);">${i+1}. ${q.text}</div>
+                        <div style="color:${isCorrect ? '#00b894' : '#d63031'}; font-weight:bold;">
+                            Your answer: ${ans !== null ? q.options[ans] : 'Skipped'} ${isCorrect ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>'}
+                        </div>
+                        ${!isCorrect ? `<div style="color:var(--gadget-blue); font-size:0.95em; margin-top:5px;">Correct: ${q.options[q.answer]}</div>` : ''}
+                    `;
+                    list.appendChild(item);
+                });
+                this.showScreen('screen-review');
+            },
+
+            showCertificate: function() {
+                this.showScreen('screen-cert');
+            }
+        };
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

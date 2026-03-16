@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Core Grammar Structure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../js/api-glue.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                            'teal': '#14b8a6', 'teal-dark': '#0f766e',
+                            'pink': '#ec4899', 'pink-dark': '#be185d',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'yellow': '#eab308', 'yellow-dark': '#854d0e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                            'indigo': '#6366f1', 'indigo-dark': '#4f46e5',
+                        }
+                    },
+                    animation: {
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #1e293b;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fed7aa 100%); /* Orange Theme for Module 2 */
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-3d {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-3d:active {
+            transform: scale(0.98);
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-orange selection:text-white">
+
+    <!-- Header -->
+    <header class="h-20 bg-white/90 backdrop-blur-md border-b-4 border-candy-orange/20 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-4">
+            <button onclick="handleBack()" class="w-12 h-12 rounded-2xl bg-white hover:bg-orange-50 flex items-center justify-center text-slate-600 border-2 border-slate-200 shadow-sm active:translate-y-1 transition-all group">
+                <a href="../index.html"><i class="fas fa-arrow-left text-xl group-hover:scale-110 transition-transform"></i></a>
+            </button>
+            
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-candy-orange to-candy-red flex items-center justify-center text-white font-bold shadow-lg animate-float">
+                    <i class="fas fa-layer-group text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-slate-800 text-xl tracking-wide brand-font leading-none">
+                        MODULE <span class="text-candy-orange">TWO</span>
+                    </h1>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Core Grammar</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-3 bg-white px-4 py-2 rounded-2xl border-2 border-slate-100 shadow-sm">
+            <div class="text-right hidden sm:block">
+                <p class="text-xs text-slate-400 font-black uppercase tracking-wider">Student</p>
+                <p class="text-sm font-black text-slate-800">User</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-candy-orange to-candy-yellow text-white flex items-center justify-center font-black text-lg shadow-md border-2 border-white">U</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow overflow-y-auto relative scroll-smooth p-4 md:p-8">
+        <div class="max-w-4xl mx-auto min-h-full pb-20">
+            
+            <!-- HOME SCREEN -->
+            <div id="home-screen" class="animate-pop space-y-10">
+                
+                <!-- Welcome Banner -->
+                <div class="relative bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl border-4 border-white overflow-hidden text-center group">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-candy-orange/10 to-candy-red/10"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block py-2 px-6 rounded-full bg-candy-orange text-white text-sm font-black uppercase tracking-widest mb-6 shadow-lg transform -rotate-2">Topics 4 & 5</span>
+                        <h2 class="text-5xl md:text-6xl font-black text-slate-800 mb-6 brand-font tracking-tight">
+                            Verbs <span class="text-transparent bg-clip-text bg-gradient-to-r from-candy-orange to-candy-red">"Be" & "Have"</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto font-bold leading-relaxed">
+                            Master the most important verbs in English: Tenses, Question Formation, and avoiding common errors.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Study Card -->
+                    <div onclick="showStudy()" class="card-3d bg-white p-8 rounded-[2rem] shadow-xl border-4 border-white cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white to-candy-orange/5"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-orange to-candy-yellow text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-slate-800 mb-3 brand-font">Study Rules</h3>
+                            <p class="text-slate-500 font-bold mb-8 text-lg">Detailed notes on Tenses, Forms (Pos/Neg/Q), and Sentence Practice.</p>
+                            <div class="mt-auto flex items-center text-candy-orange font-black text-lg">
+                                Open Notes <i class="fas fa-arrow-right ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card -->
+                    <div onclick="startQuiz()" class="card-3d bg-slate-800 p-8 rounded-[2rem] shadow-xl border-4 border-slate-700 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-red to-candy-orange text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-3 brand-font">Quick Quiz</h3>
+                            <p class="text-slate-400 font-bold mb-8 text-lg">10 Questions on Am/Is/Are, Do/Does/Did and more.</p>
+                            <div class="mt-auto flex items-center text-candy-yellow font-black text-lg">
+                                Start Quiz <i class="fas fa-play ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDY SCREEN -->
+            <div id="study-screen" class="hidden animate-pop space-y-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black text-slate-800 brand-font">Grammar Notes</h2>
+                    <p class="text-slate-500 font-bold mt-2">Core Structures: Be & Have</p>
+                </div>
+
+                <!-- Topic 4: Verb BE -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-orange/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-orange text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">4. Verb "Be" Forms</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-8">
+                        <!-- Tenses Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 text-center">
+                                <span class="block text-xs font-black text-orange-400 uppercase tracking-widest mb-2">Present</span>
+                                <p class="text-2xl font-black text-slate-700">am, is, are</p>
+                            </div>
+                            <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 text-center">
+                                <span class="block text-xs font-black text-orange-400 uppercase tracking-widest mb-2">Past</span>
+                                <p class="text-2xl font-black text-slate-700">was, were</p>
+                            </div>
+                            <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 text-center">
+                                <span class="block text-xs font-black text-orange-400 uppercase tracking-widest mb-2">Future</span>
+                                <p class="text-2xl font-black text-slate-700">will be</p>
+                            </div>
+                        </div>
+
+                        <!-- Forms Table -->
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 text-slate-500 font-black uppercase text-xs">
+                                    <tr><th class="p-4">Form</th><th class="p-4">Example</th></tr>
+                                </thead>
+                                <tbody class="text-slate-700 font-bold text-lg">
+                                    <tr class="border-t border-slate-100"><td class="p-4 text-green-600"><i class="fas fa-plus-circle mr-2"></i> Positive</td><td class="p-4">She <span class="text-orange-500">is</span> a doctor.</td></tr>
+                                    <tr class="border-t border-slate-100"><td class="p-4 text-red-500"><i class="fas fa-minus-circle mr-2"></i> Negative</td><td class="p-4">She <span class="text-orange-500">is not</span> a doctor.</td></tr>
+                                    <tr class="border-t border-slate-100"><td class="p-4 text-blue-500"><i class="fas fa-question-circle mr-2"></i> Question</td><td class="p-4"><span class="text-orange-500">Is</span> she a doctor?</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Common Errors -->
+                        <div class="bg-red-50 p-6 rounded-2xl border-l-8 border-red-400">
+                            <h4 class="font-black text-red-800 mb-2">⚠️ Common Errors</h4>
+                            <div class="space-y-2 text-red-900 font-medium">
+                                <p>❌ You was late. → ✅ <span class="font-bold">You were</span> late.</p>
+                                <p>❌ He are happy. → ✅ <span class="font-bold">He is</span> happy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 5: Verb HAVE -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-red/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-red text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">5. Verb "Have" Forms</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-8">
+                        <!-- Have/Has/Had Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                                <h4 class="font-black text-indigo-800 text-lg mb-4">📅 Present Tense</h4>
+                                <ul class="space-y-3 font-bold text-slate-600">
+                                    <li class="flex items-center"><span class="w-16 bg-white px-2 py-1 rounded text-center text-xs font-black text-indigo-500 mr-3 shadow-sm">HAVE</span> I, You, We, They</li>
+                                    <li class="flex items-center"><span class="w-16 bg-white px-2 py-1 rounded text-center text-xs font-black text-indigo-500 mr-3 shadow-sm">HAS</span> He, She, It</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100">
+                                <h4 class="font-black text-purple-800 text-lg mb-4">🔙 Past & Future</h4>
+                                <ul class="space-y-3 font-bold text-slate-600">
+                                    <li class="flex items-center"><span class="w-20 bg-white px-2 py-1 rounded text-center text-xs font-black text-purple-500 mr-3 shadow-sm">HAD</span> All Subjects (Past)</li>
+                                    <li class="flex items-center"><span class="w-20 bg-white px-2 py-1 rounded text-center text-xs font-black text-purple-500 mr-3 shadow-sm">WILL HAVE</span> All Subjects (Future)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Questions -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                            <h4 class="font-black text-slate-800 mb-4 flex items-center"><i class="fas fa-question-circle mr-2 text-candy-orange"></i> Questions with Do / Does / Did</h4>
+                            <p class="text-sm text-slate-500 font-bold mb-4">Rule: After Do/Does/Did, always use the base form "HAVE".</p>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-green-400">
+                                    <p class="font-bold text-slate-700"><span class="text-candy-green">Do</span> you <span class="text-candy-green">have</span> a pen?</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-green-400">
+                                    <p class="font-bold text-slate-700"><span class="text-candy-green">Does</span> she <span class="text-candy-green">have</span> a car? <span class="text-xs text-red-400 ml-2">(Not 'has')</span></p>
+                                </div>
+                                <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-green-400">
+                                    <p class="font-bold text-slate-700"><span class="text-candy-green">Did</span> they <span class="text-candy-green">have</span> lunch? <span class="text-xs text-red-400 ml-2">(Not 'had')</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Practice -->
+                        <div class="bg-green-50 p-6 rounded-2xl border border-green-100">
+                            <h4 class="font-black text-green-800 mb-3">🌱 Real-Life Practice</h4>
+                            <div class="space-y-2 text-slate-700 italic font-medium">
+                                <p>"I <span class="not-italic font-bold">have</span> a meeting at 2 PM."</p>
+                                <p>"She <span class="not-italic font-bold">had</span> a cold yesterday."</p>
+                                <p>"Next year, we <span class="not-italic font-bold">will have</span> a new house."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-10"></div>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quiz-screen" class="hidden w-full mt-4">
+                <!-- Header Info -->
+                <div class="flex justify-between items-end mb-6 bg-white p-4 rounded-2xl shadow-sm border-2 border-orange-100">
+                    <div>
+                        <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Question</span>
+                        <p class="text-3xl font-black text-candy-orange"><span id="q-current">1</span><span class="text-lg text-slate-300 font-bold">/10</span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Score</div>
+                        <div class="bg-orange-50 px-4 py-2 rounded-xl font-black text-candy-orange text-xl" id="score-display">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white h-4 rounded-full mb-8 overflow-hidden shadow-inner border border-white">
+                    <div id="progress-bar" class="bg-gradient-to-r from-candy-orange to-candy-red h-full rounded-full transition-all duration-500 relative" style="width: 10%">
+                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative min-h-[450px] flex flex-col animate-pop">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <span id="q-category" class="inline-block py-2 px-4 rounded-xl bg-orange-50 text-orange-400 text-xs font-black uppercase tracking-wider mb-6">Module 2</span>
+                        <h3 id="q-text" class="text-2xl md:text-3xl font-black text-slate-800 leading-snug mb-8">Question loading...</h3>
+
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback Area -->
+                    <div id="feedback-area" class="hidden p-6 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between animate-slideUp">
+                        <p class="font-bold text-slate-600 pl-2">Answer selected.</p>
+                        <button onclick="nextQuestion()" class="bg-slate-800 text-white px-8 py-3 rounded-2xl font-black hover:bg-black transition shadow-lg active:scale-95">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="result-screen" class="hidden w-full text-center pt-10 animate-pop">
+                <div id="result-icon" class="w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2 id="result-title" class="text-4xl font-black text-slate-800 mb-2 brand-font">Quiz Completed!</h2>
+                <p id="result-message" class="text-lg text-slate-500 font-bold mb-10">Here is your result.</p>
+
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border-4 border-white mb-10 relative overflow-hidden max-w-sm mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-candy-orange to-candy-red"></div>
+                    <div class="text-sm text-slate-400 font-black uppercase tracking-widest mb-2">Your Score</div>
+                    <div class="text-7xl font-black text-slate-800 mb-6 tracking-tight"><span id="final-score">0</span><span class="text-3xl text-slate-300">/10</span></div>
+                    <div id="pass-fail-badge" class="inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30">PASSED</div>
+                </div>
+
+                <div class="flex gap-4 max-w-sm mx-auto">
+                    <button onclick="goHome()" class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black border-2 border-slate-200 hover:bg-slate-50 transition text-lg shadow-sm">Home</button>
+                    <button id="result-action-btn" onclick="startQuiz()" class="flex-1 bg-gradient-to-r from-candy-orange to-candy-red text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-orange/30 hover:scale-105 transition text-lg">Try Again</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WRONG ANSWER MODAL -->
+    <div id="wrong-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl animate-pop border-8 border-candy-red/10 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-candy-red/10 rounded-full blur-2xl"></div>
+            <div class="w-20 h-20 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-4xl mx-auto mb-6 relative z-10 animate-bounce">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3 class="text-3xl font-black text-center text-slate-800 mb-3 brand-font relative z-10">Not Quite!</h3>
+            <p class="text-center text-slate-500 mb-8 font-bold text-lg relative z-10">Here is why the correct answer is right:</p>
+            <div class="bg-indigo-50 p-6 rounded-3xl border-2 border-indigo-100 mb-8 relative z-10">
+                <p id="explanation-text" class="text-indigo-900 font-bold leading-relaxed text-lg"></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 rounded-2xl bg-slate-800 text-white font-black text-lg hover:bg-black transition shadow-xl relative z-10 active:scale-95">Got it, continue</button>
+        </div>
+    </div>
+
+    <script>
+        // --- MODULE 2 QUESTIONS ---
+        const questions = [
+            { 
+                q: "My brother and I ___ excited about the trip.", 
+                options: ["am", "is", "are", "be"], 
+                correct: 2, 
+                explanation: "The subject 'My brother and I' is plural (equivalent to 'We'), so we use the plural verb 'are'. (We are excited)." 
+            },
+            { 
+                q: "Yesterday, the weather ___ beautiful, but today it is raining.", 
+                options: ["were", "was", "is", "been"], 
+                correct: 1, 
+                explanation: "'Weather' is singular (It) and the sentence starts with 'Yesterday' (Past Tense), so we use 'was'." 
+            },
+            { 
+                q: "Which option correctly forms a question using the verb 'to be'?", 
+                options: ["Are she at home?", "Is she at home?", "Does she be at home?", "Be she at home?"], 
+                correct: 1, 
+                explanation: "To form a question with 'Be', swap the subject and verb. 'She is' becomes 'Is she'." 
+            },
+            { 
+                q: "Don't worry, I promise I ___ careful with your laptop.", 
+                options: ["am", "will be", "will is", "was"], 
+                correct: 1, 
+                explanation: "Future tense uses 'will' + the base form 'be'. (I will be careful)." 
+            },
+            { 
+                q: "Identify the common error: Which sentence is INCORRECT?", 
+                options: ["You was late.", "They were happy.", "I am not ready.", "She is busy."], 
+                correct: 0, 
+                explanation: "'You' always takes the plural form 'were' in the past tense, never 'was'. (You were late)." 
+            },
+            { 
+                q: "She ___ a very busy schedule this week.", 
+                options: ["have", "having", "has", "had"], 
+                correct: 2, 
+                explanation: "In the present tense, third-person singular subjects (He, She, It) use 'has'." 
+            },
+            { 
+                q: "___ your parents have a big house?", 
+                options: ["Does", "Do", "Has", "Are"], 
+                correct: 1, 
+                explanation: "'Parents' is plural (They). Questions with 'have' as a main verb use the helper 'Do' for plurals." 
+            },
+            { 
+                q: "We ___ a great time at the park yesterday.", 
+                options: ["has", "have", "had", "having"], 
+                correct: 2, 
+                explanation: "The sentence is in the past ('yesterday'). The past tense of have is 'had' for all subjects." 
+            },
+            { 
+                q: "Did she ___ a meeting yesterday?", 
+                options: ["had", "has", "have", "do"], 
+                correct: 2, 
+                explanation: "When using 'Did' to ask a question, the main verb stays in the base form 'have'. (Did she have?)" 
+            },
+            { 
+                q: "Next year, I ___ a new job.", 
+                options: ["will have", "have", "has", "had"], 
+                correct: 0, 
+                explanation: "This describes a future plan ('Next year'), so we use 'will have'." 
+            }
+        ];
+
+        // --- GAME STATE ---
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let score = 0;
+        const PASS_SCORE = 7;
+        const EXTERNAL_HOME_LINK = "https://www.google.com"; 
+
+        // --- LOGIC ---
+        function handleBack() {
+            if (!document.getElementById('home-screen').classList.contains('hidden')) {
+                window.location.href = EXTERNAL_HOME_LINK;
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            hideAll();
+            document.getElementById('home-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStudy() {
+            hideAll();
+            document.getElementById('study-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            hideAll();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Randomize
+            currentQuiz = [...questions].sort(() => 0.5 - Math.random());
+            
+            currentIndex = 0;
+            score = 0;
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function hideAll() {
+            ['home-screen', 'study-screen', 'quiz-screen', 'result-screen'].forEach(id => 
+                document.getElementById(id).classList.add('hidden')
+            );
+        }
+
+        function loadQuestion() {
+            const qData = currentQuiz[currentIndex];
+            
+            document.getElementById('q-current').innerText = currentIndex + 1;
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('progress-bar').style.width = `${((currentIndex) / 10) * 100}%`;
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-6 rounded-2xl border-2 border-slate-100 font-bold text-slate-600 hover:bg-orange-50 hover:border-orange-200 transition-all active:scale-[0.98] group flex items-center text-lg shadow-sm";
+                btn.onclick = () => checkAnswer(idx);
+                
+                const letter = String.fromCharCode(65 + idx);
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mr-5 group-hover:bg-candy-orange group-hover:text-white transition-colors font-black shadow-inner">${letter}</span>
+                    <span class="flex-grow">${opt}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx) {
+            const qData = currentQuiz[currentIndex];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.onclick = null;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            if (selectedIdx === qData.correct) {
+                score++;
+                updateScoreUI();
+                styleButton(buttons[selectedIdx], 'green');
+                showFeedback('Correct!', 'green');
+            } else {
+                styleButton(buttons[selectedIdx], 'red');
+                styleButton(buttons[qData.correct], 'green');
+                showWrongModal(qData.explanation);
+                showFeedback('Wrong Answer', 'red');
+            }
+        }
+
+        function styleButton(btn, color) {
+            btn.classList.remove('opacity-50', 'border-slate-100');
+            const colors = color === 'green' ? ['bg-green-50', 'border-green-400', 'text-green-800', 'bg-green-500'] : ['bg-red-50', 'border-red-400', 'text-red-800', 'bg-red-500'];
+            btn.classList.add(colors[0], colors[1], colors[2]);
+            btn.querySelector('span:first-child').classList.replace('bg-slate-100', colors[3]);
+            btn.querySelector('span:first-child').classList.replace('text-slate-500', 'text-white');
+        }
+
+        function showFeedback(msg, color) {
+            const feedback = document.getElementById('feedback-area');
+            feedback.classList.remove('hidden');
+            const icon = color === 'green' ? 'check-circle' : 'times-circle';
+            feedback.querySelector('p').innerHTML = `<span class="text-${color}-600 text-xl flex items-center"><i class="fas fa-${icon} mr-2"></i> ${msg}</span>`;
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('final-score');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+            const badge = document.getElementById('pass-fail-badge');
+            const icon = document.getElementById('result-icon');
+            const actionBtn = document.getElementById('result-action-btn');
+
+            let tempScore = 0;
+            const interval = setInterval(() => {
+                scoreDisplay.innerText = tempScore;
+                if (tempScore >= score) clearInterval(interval);
+                tempScore++;
+            }, 100);
+
+            if (score >= PASS_SCORE) {
+                title.innerText = "Excellent Work!";
+                title.className = "text-4xl font-black text-candy-green mb-2 brand-font";
+                msg.innerText = "You have mastered Module 2!";
+                badge.innerText = "PASSED";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30 animate-pulse";
+                icon.className = "w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white animate-bounce";
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                
+                // Change button to "Next Module"
+                actionBtn.innerHTML = 'Next Module <i class="fas fa-arrow-right ml-2"></i>';
+                actionBtn.classList.replace('from-candy-orange', 'from-candy-blue');
+                actionBtn.classList.replace('to-candy-red', 'to-candy-indigo');
+                actionBtn.classList.replace('shadow-candy-orange/30', 'shadow-candy-blue/30');
+                actionBtn.onclick = () => {
+                    alert("Congratulations Sam! You've completed Module 2. Module 3 is coming soon.");
+                    goHome();
+                };
+            } else {
+                title.innerText = "Keep Practicing";
+                title.className = "text-4xl font-black text-slate-800 mb-2 brand-font";
+                msg.innerText = "Review Verb forms and try again.";
+                badge.innerText = "NEEDS PRACTICE";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-red text-white shadow-lg shadow-candy-red/30";
+                icon.className = "w-32 h-32 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white";
+                icon.innerHTML = '<i class="fas fa-book-reader"></i>';
+                
+                // Ensure button is "Try Again"
+                actionBtn.innerHTML = 'Try Again';
+                // Reset styling just in case
+                actionBtn.className = "flex-1 bg-gradient-to-r from-candy-orange to-candy-red text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-orange/30 hover:scale-105 transition text-lg";
+                actionBtn.onclick = () => startQuiz();
+            }
+        }
+        function finishModule() {
+    triggerConfetti();
+
+    // 8.3% for Module 1. 
+    // For Module 2, you would send 16.6%, and so on.
+    syncProgress(10.0); 
+
+    setTimeout(() => { 
+        window.location.href = '../index.html'; 
+    }, 2500);
+}
+
+        function updateScoreUI() {
+            document.getElementById('score-display').innerText = score;
+        }
+
+        function showWrongModal(text) {
+            document.getElementById('explanation-text').innerText = text;
+            document.getElementById('wrong-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('wrong-modal').classList.add('hidden');
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

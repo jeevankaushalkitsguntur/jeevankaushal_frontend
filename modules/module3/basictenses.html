@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Basic Tenses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy-blue': '#3b82f6', 'candy-blue-dark': '#1d4ed8',
+                        'candy-teal': '#14b8a6', 'candy-teal-dark': '#0f766e',
+                        'candy-pink': '#ec4899', 'candy-pink-dark': '#be185d',
+                        'candy-orange': '#f97316', 'candy-orange-dark': '#c2410c',
+                        'candy-yellow': '#eab308', 'candy-yellow-dark': '#854d0e',
+                        'candy-purple': '#a855f7', 'candy-purple-dark': '#7e22ce',
+                        'candy-green': '#22c55e', 'candy-green-dark': '#15803d',
+                        'candy-red': '#ef4444', 'candy-red-dark': '#b91c1c',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'bounce-short': 'bounce-short 0.5s ease-in-out 1',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        body { font-family: 'Nunito', sans-serif; color: #1e293b; }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+
+        /* UI Components */
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 4px solid rgba(255, 255, 255, 0.5); border-radius: 1.5rem; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
+        .sidebar-item { transition: all 0.2s ease; border-radius: 16px; margin-bottom: 8px; border-left: 6px solid transparent; font-weight: 800; }
+        .sidebar-item:hover { transform: translateX(4px); }
+        .sidebar-item.active { background-color: #f1f5f9; border-left-color: #3b82f6; color: #1d4ed8; }
+
+        /* Structure Graph */
+        .struct-box { padding: 10px 20px; border-radius: 12px; font-weight: 900; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .struct-plus { font-size: 1.5rem; color: #cbd5e1; font-weight: 900; }
+
+        /* Game Elements */
+        .game-card { cursor: pointer; transition: all 0.2s; border: 3px solid transparent; }
+        .game-card:hover { transform: scale(1.02); border-color: #cbd5e1; }
+        .game-card.correct { border-color: #22c55e; background-color: #f0fdf4; }
+        .game-card.wrong { border-color: #ef4444; opacity: 0.6; pointer-events: none; }
+
+        .drop-zone { border: 3px dashed #94a3b8; border-radius: 1rem; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #f8fafc; transition: all 0.3s; }
+        .drop-zone.drag-over { background: #e0f2fe; border-color: #3b82f6; }
+
+        /* Scrollbar */
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-yellow selection:text-white bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 animate-gradient-x">
+
+    <!-- Header -->
+    <header class="h-20 bg-white/95 backdrop-blur border-b-4 border-slate-200 flex items-center justify-between px-6 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-candy-yellow to-candy-orange flex items-center justify-center text-white font-bold shadow-lg bounce border-b-4 border-orange-600">
+                <i class="fas fa-calendar-alt text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-800 text-2xl tracking-wide brand-font">ACTION TIME <span class="text-candy-orange text-base ml-2 bg-orange-100 px-2 py-1 rounded-lg">MODULE 3</span></h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-slate-100 px-5 py-2 rounded-full border-2 border-slate-300 shadow-inner">
+            <div class="w-32 h-4 bg-slate-300 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-candy-green to-candy-teal transition-all duration-500 shadow-[0_0_10px_#22c55e]" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-base text-slate-700 font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        
+        <!-- Sidebar -->
+        <aside class="hidden md:flex flex-col w-72 bg-white/90 backdrop-blur border-r border-slate-200 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-sm font-black text-slate-400 uppercase tracking-widest mb-6 pl-2">Time Zones</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Nav -->
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-slate-200 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-3 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <!-- Content Area -->
+        <main class="flex-grow overflow-y-auto relative custom-scrollbar scroll-smooth pt-20 md:pt-0" id="main-content">
+            <!-- Dynamic Content -->
+        </main>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-10 max-w-sm w-full mx-4 shadow-2xl text-center transform transition-all scale-95 opacity-0 border-8 border-green-100" id="modal-content">
+                <div class="w-28 h-28 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-6xl bounce shadow-inner border-4 border-green-200">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="text-4xl font-black text-slate-800 mb-2 brand-font">Time Master!</h3>
+                <p class="text-slate-500 mb-8 font-bold text-lg">You completed this level!</p>
+                <button onclick="nextModule()" class="w-full py-4 rounded-2xl bg-candy-blue hover:bg-candy-blue-dark text-white font-extrabold text-xl shadow-xl transition transform hover:scale-105 active:scale-95 border-b-4 border-blue-800 active:border-b-0 active:translate-y-1">
+                    Next Level <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Confetti -->
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // --- DATA STRUCTURE ---
+        const modules = [
+            {
+                id: '3.6', title: '3.6 Simple Present', icon: 'fa-sun', color: 'candy-orange',
+                entry: {
+                    title: "Everyday English",
+                    desc: "Use this for things that happen <b>again and again</b> (Routines & Habits).",
+                    btn: "Start Level ▶"
+                },
+                steps: [
+                    { 
+                        title: "Tap to Discover", 
+                        icon: "fa-search",
+                        content: `
+                            <p class="text-2xl font-bold mb-4">Simple Present is for:</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-xl shadow-sm text-center border-2 border-orange-100">
+                                    <i class="fas fa-sync text-4xl text-orange-400 mb-2"></i>
+                                    <p class="font-bold text-slate-600">Repeated Actions</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm text-center border-2 border-orange-100">
+                                    <i class="fas fa-globe-americas text-4xl text-blue-400 mb-2"></i>
+                                    <p class="font-bold text-slate-600">Facts</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Brain Logic 🧠",
+                        icon: "fa-brain",
+                        content: `
+                            <p class="text-xl font-medium text-slate-600 leading-relaxed">
+                                If you do it <b>every day</b> or <b>usually</b>, use the basic verb.<br>
+                                <span class="text-sm text-slate-400">(Warning: If it's He/She/It, add an 'S'!)</span>
+                            </p>
+                        `
+                    }
+                ],
+                structure: {
+                    title: "Sentence Blueprint",
+                    formula: [
+                        { type: "subject", text: "Subject", icon: "fa-user", color: "blue" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "verb", text: "Action Verb (+s)", icon: "fa-running", color: "orange" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "object", text: "Details", icon: "fa-info-circle", color: "green" }
+                    ],
+                    examples: [
+                        { s: "I", v: "play", o: "soccer." },
+                        { s: "She", v: "reads", o: "books." },
+                        { s: "We", v: "eat", o: "lunch." }
+                    ]
+                },
+                gameType: 'sorter',
+                gameData: [
+                    { q: "Which is a Routine?", opts: [{txt:"I slept.", ok:false}, {txt:"I wake up at 7.", ok:true}, {txt:"I will eat.", ok:false}], feedback: "Correct! 'Wake up at 7' happens daily." },
+                    { q: "Which shows a Fact?", opts: [{txt:"Birds fly.", ok:true}, {txt:"Birds flew.", ok:false}, {txt:"Birds will fly.", ok:false}], feedback: "Yes! Birds flying is always true." },
+                    { q: "Select the Habit:", opts: [{txt:"He played.", ok:false}, {txt:"He is playing.", ok:false}, {txt:"He plays piano.", ok:true}], feedback: "Right! 'Plays' shows he does it often." },
+                    { q: "Which sentence needs an 'S'?", opts: [{txt:"They run.", ok:false}, {txt:"She runs.", ok:true}, {txt:"I run.", ok:false}], feedback: "Perfect! 'She' needs the 'S' (Runs)." }
+                ],
+                quiz: [
+                    { q: "We use Simple Present for...", opts: ["Yesterday", "Routines", "Tomorrow"], a: 1, why: "It describes things we do again and again." },
+                    { q: "He ___ breakfast every day.", opts: ["eat", "eats", "eating"], a: 1, why: "He/She/It needs an 's' on the verb." },
+                    { q: "The sun ___ in the East.", opts: ["rising", "rises", "rose"], a: 1, why: "General truths use Simple Present." },
+                    { q: "I ___ to school by bus.", opts: ["go", "goes", "went"], a: 0, why: "'I' uses the base verb 'go'." },
+                    { q: "They ___ soccer.", opts: ["play", "plays", "playing"], a: 0, why: "Plural subject (They) does not use 's'." }
+                ]
+            },
+            {
+                id: '3.7', title: '3.7 Simple Past', icon: 'fa-history', color: 'candy-blue',
+                entry: {
+                    title: "Finished Actions",
+                    desc: "This tense talks about things that are <b>completely over</b>.",
+                    btn: "Start Level ▶"
+                },
+                steps: [
+                    { 
+                        title: "Tap to Discover", 
+                        icon: "fa-search",
+                        content: `
+                            <p class="text-2xl font-bold mb-4">Simple Past is for:</p>
+                            <div class="bg-blue-50 p-6 rounded-2xl text-center border-2 border-blue-200">
+                                <span class="text-5xl font-black text-blue-500">CLOSED</span>
+                                <p class="text-slate-600 mt-2 font-bold">The action is FINISHED.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Brain Logic 🧠",
+                        icon: "fa-brain",
+                        content: `
+                            <p class="text-xl font-medium text-slate-600 leading-relaxed">
+                                English needs a way to <b>close the door</b> on an action.<br>
+                                We usually add <b>-ed</b> to the verb. (Walk -> Walked)
+                            </p>
+                        `
+                    }
+                ],
+                structure: {
+                    title: "Sentence Blueprint",
+                    formula: [
+                        { type: "subject", text: "Subject", icon: "fa-user", color: "blue" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "verb", text: "Verb + ED", icon: "fa-check-circle", color: "purple" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "object", text: "Time (Yesterday)", icon: "fa-clock", color: "orange" }
+                    ],
+                    examples: [
+                        { s: "I", v: "played", o: "yesterday." },
+                        { s: "She", v: "cooked", o: "last night." },
+                        { s: "They", v: "walked", o: "home." }
+                    ]
+                },
+                gameType: 'timeTravel',
+                gameData: [
+                    { q: "Change to Past: 'I play.'", opts: ["I playing.", "I will play.", "I played."], correct: 2, feedback: "Correct! -ed makes it past." },
+                    { q: "Change to Past: 'She cooks.'", opts: ["She cooked.", "She cooking.", "She cook."], correct: 0, feedback: "Yes! Cook -> Cooked." },
+                    { q: "Change to Past: 'We watch TV.'", opts: ["We watch.", "We watched TV.", "We watching."], correct: 1, feedback: "Nice! Watch -> Watched." },
+                    { q: "Change to Past: 'It jumps.'", opts: ["It jumping.", "It jump.", "It jumped."], correct: 2, feedback: "Great! Jump -> Jumped." }
+                ],
+                quiz: [
+                    { q: "Simple Past talks about...", opts: ["Tomorrow", "Things that are over", "Now"], a: 1, why: "It is for finished actions." },
+                    { q: "Yesterday, I ___ soccer.", opts: ["play", "played", "playing"], a: 1, why: "Regular past verbs end in -ed." },
+                    { q: "He ___ dinner last night.", opts: ["cook", "cooks", "cooked"], a: 2, why: "Last night = Past." },
+                    { q: "We ___ to the park.", opts: ["walked", "walk", "walking"], a: 0, why: "Walked is the past form." },
+                    { q: "___ you play yesterday?", opts: ["Do", "Did", "Does"], a: 1, why: "Use 'Did' for past questions." }
+                ]
+            },
+            {
+                id: '3.8', title: '3.8 Simple Future', icon: 'fa-rocket', color: 'candy-purple',
+                entry: {
+                    title: "Talking About Tomorrow",
+                    desc: "This tense talks about what <b>will happen</b> later.",
+                    btn: "Start Level ▶"
+                },
+                steps: [
+                    { 
+                        title: "Tap to Discover", 
+                        icon: "fa-search",
+                        content: `
+                            <p class="text-2xl font-bold mb-4">Simple Future uses:</p>
+                            <div class="bg-purple-100 p-6 rounded-2xl text-center border-2 border-purple-300">
+                                <span class="text-5xl font-black text-purple-600">WILL</span>
+                                <p class="text-slate-600 mt-2 font-bold">Arrow pointing forward ➡</p>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Brain Logic 🧠",
+                        icon: "fa-brain",
+                        content: `
+                            <p class="text-xl font-medium text-slate-600 leading-relaxed">
+                                Our brain likes to <b>plan ahead</b>.<br>
+                                Just add the magic word <b>WILL</b> before the action.
+                            </p>
+                        `
+                    }
+                ],
+                structure: {
+                    title: "Sentence Blueprint",
+                    formula: [
+                        { type: "subject", text: "Subject", icon: "fa-user", color: "blue" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "verb", text: "WILL + Verb", icon: "fa-magic", color: "purple" },
+                        { type: "plus", text: "+", color: "slate" },
+                        { type: "object", text: "Time (Tomorrow)", icon: "fa-clock", color: "orange" }
+                    ],
+                    examples: [
+                        { s: "I", v: "will go", o: "tomorrow." },
+                        { s: "He", v: "will eat", o: "soon." },
+                        { s: "It", v: "will rain", o: "later." }
+                    ]
+                },
+                gameType: 'builder',
+                gameData: [
+                    { parts: ["I", "will", "go", "tomorrow."] },
+                    { parts: ["She", "will", "play", "soon."] },
+                    { parts: ["We", "will", "eat", "pizza."] },
+                    { parts: ["It", "will", "snow", "later."] }
+                ],
+                quiz: [
+                    { q: "We use 'Will' for...", opts: ["Yesterday", "The Future", "Now"], a: 1, why: "'Will' points forward in time." },
+                    { q: "Tomorrow, I ___ help you.", opts: ["will", "did", "am"], a: 0, why: "Tomorrow needs 'will'." },
+                    { q: "It ___ rain.", opts: ["is", "was", "will"], a: 2, why: "Predictions use 'will'." },
+                    { q: "I promise I ___ call you.", opts: ["will", "am", "do"], a: 0, why: "Promises use 'will'." },
+                    { q: "Next year, I ___ travel.", opts: ["will", "have", "did"], a: 0, why: "Future plans use 'will'." }
+                ]
+            }
+        ];
+
+        let currentModuleIndex = 0;
+        let currentQuestionIndex = 0;
+        let gameStep = 0;
+        let xp = 0;
+        const maxXp = 3000;
+
+        function init() {
+            renderNav();
+            switchTab('3.6');
+        }
+
+        function renderNav() {
+            const dNav = document.getElementById('desktop-nav');
+            const mNav = document.getElementById('mobile-nav');
+            
+            modules.forEach((mod, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `d-btn-${mod.id}`;
+                btn.className = `sidebar-item w-full text-left px-4 py-4 text-sm font-extrabold text-slate-500 hover:bg-${mod.color.split('-')[1]}-50 flex items-center group transition-all`;
+                btn.onclick = () => switchTab(mod.id);
+                btn.innerHTML = `<i class="fas ${mod.icon} w-8 text-center mr-3 text-${mod.color} text-xl group-hover:scale-110 transition"></i> ${mod.title}`;
+                dNav.appendChild(btn);
+
+                const mBtn = document.createElement('button');
+                mBtn.id = `m-btn-${mod.id}`;
+                mBtn.className = `whitespace-nowrap px-5 py-3 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-500 mr-2 hover:bg-slate-50`;
+                mBtn.onclick = () => switchTab(mod.id);
+                mBtn.innerHTML = `<i class="fas ${mod.icon} mr-1 text-${mod.color}"></i> ${mod.id}`;
+                mNav.appendChild(mBtn);
+            });
+        }
+
+        function switchTab(id) {
+            currentModuleIndex = modules.findIndex(m => m.id === id);
+            
+            // Highlight Nav
+            modules.forEach(m => {
+                const dBtn = document.getElementById(`d-btn-${m.id}`);
+                const mBtn = document.getElementById(`m-btn-${m.id}`);
+                
+                if(m.id === id) {
+                    dBtn.classList.add('active', `border-l-${m.color}`, `text-${m.color.split('-')[1]}-700`, 'bg-slate-50');
+                    dBtn.style.borderLeftColor = `var(--color-${m.color})`;
+                    mBtn.className = `whitespace-nowrap px-5 py-3 rounded-full text-sm font-black border-4 border-${m.color} bg-${m.color} text-white shadow-lg transition-all scale-105`;
+                } else {
+                    dBtn.classList.remove('active', `border-l-${m.color}`, `text-${m.color.split('-')[1]}-700`, 'bg-slate-50');
+                    dBtn.style.borderLeftColor = 'transparent';
+                    mBtn.className = `whitespace-nowrap px-5 py-3 rounded-full text-sm font-bold border-2 border-slate-200 bg-white text-slate-500 hover:border-${m.color} transition-all`;
+                }
+            });
+
+            renderModule(document.getElementById('main-content'), modules[currentModuleIndex]);
+        }
+
+        function renderModule(container, data) {
+            const baseColor = data.color.split('-')[1]; 
+            
+            // Structure HTML
+            let structureHTML = '';
+            if (data.structure) {
+                structureHTML = `
+                    <div class="bg-white/90 p-6 rounded-3xl border-2 border-${baseColor}-100 shadow-lg mt-8">
+                        <h4 class="font-black text-${baseColor}-600 mb-6 text-lg uppercase flex items-center tracking-wider"><i class="fas fa-hammer mr-2 text-yellow-500 text-2xl"></i> ${data.structure.title}</h4>
+                        
+                        <div class="flex flex-wrap justify-center items-center gap-3 mb-8">
+                            ${data.structure.formula.map(p => `
+                                ${p.type === 'plus' 
+                                    ? `<div class="text-slate-300 font-black text-3xl">+</div>`
+                                    : `<div class="struct-box bg-${p.color}-50 text-${p.color}-700 border-2 border-${p.color}-200 flex flex-col items-center min-w-[80px]">
+                                         <i class="fas ${p.icon} mb-1 opacity-80 text-xl"></i>
+                                         <span class="text-xs uppercase font-bold">${p.text}</span>
+                                       </div>`
+                                }
+                            `).join('')}
+                        </div>
+
+                        <div class="space-y-3">
+                            ${data.structure.examples.map(ex => `
+                                <div class="flex justify-center items-center gap-2 text-xl font-bold text-slate-700 bg-slate-50 p-4 rounded-2xl shadow-sm border border-slate-100">
+                                    <span class="text-blue-600">${ex.s}</span>
+                                    <span class="text-purple-600">${ex.v}</span>
+                                    <span class="text-green-600">${ex.o}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Render Game HTML first
+            const gameHTML = renderGame(data.gameType, data.gameData, data.id, baseColor);
+
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    
+                    <!-- 1. ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-${baseColor}-50">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-${baseColor}-500"></div>
+                        <h2 class="text-6xl font-black text-slate-800 mb-4 brand-font tracking-tight drop-shadow-sm mt-4">${data.entry.title}</h2>
+                        <p class="text-2xl text-slate-600 mb-8 leading-relaxed font-bold">${data.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow-${data.id}')" class="bg-${baseColor}-500 hover:bg-${baseColor}-600 text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition transform hover:scale-105 animate-bounce border-b-4 border-${baseColor}-700 active:border-b-0 active:translate-y-1">
+                            ${data.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow-${data.id}" class="hidden space-y-12 slide-up">
+                        
+                        <!-- 2. STEPS & STRUCTURE -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            ${data.steps.map((step, i) => `
+                                <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-${baseColor}-100 hover:border-${baseColor}-300 transition group cursor-pointer" onclick="this.querySelector('.content-reveal').classList.remove('hidden'); this.querySelector('.tap-hint').classList.add('hidden')">
+                                    <div class="flex items-center space-x-3 mb-4">
+                                        <div class="w-10 h-10 rounded-full bg-${baseColor}-100 flex items-center justify-center text-${baseColor}-600 text-xl shadow-sm"><i class="fas ${step.icon}"></i></div>
+                                        <h3 class="text-xl font-black text-slate-700">${step.title}</h3>
+                                    </div>
+                                    <div class="tap-hint text-center py-8 text-slate-400 font-bold animate-pulse">
+                                        <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                                    </div>
+                                    <div class="content-reveal hidden fade-in">
+                                        ${step.content}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        ${structureHTML}
+
+                        <!-- 4. GAME ZONE -->
+                        <div class="bg-slate-900 rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12"><i class="fas fa-gamepad text-9xl"></i></div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center"><span class="bg-${baseColor}-500 w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE</h3>
+                            
+                            <div class="space-y-8 relative z-10">
+                                ${gameHTML}
+                            </div>
+                        </div>
+
+                        <!-- 5. QUIZ -->
+                        <div class="text-center">
+                            <button onclick="startQuiz('${data.id}', '${baseColor}')" class="bg-white text-slate-800 border-4 border-slate-200 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-slate-50 transition transform hover:scale-105">
+                                Start Quiz <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area-${data.id}" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-${baseColor}-100 p-8 shadow-2xl relative mt-8">
+                                <div id="question-container-${data.id}"></div>
+                            </section>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+            
+            // Init Games manually here
+            if (data.gameType === 'sorter') {
+                gameStep = 0;
+                renderSorterRound(data.id);
+            } else if (data.gameType === 'timeTravel') {
+                gameStep = 0;
+                renderTimeTravelRound(data.id);
+            } else if (data.gameType === 'builder') {
+                gameStep = 0;
+                initBuilder(data.id);
+            }
+        }
+
+        // --- GAME RENDERERS ---
+        function renderGame(type, data, modId, color) {
+            let content = '';
+            
+            if (type === 'sorter') {
+                content = `
+                    <div class="text-center">
+                        <div id="sorter-area-${modId}" class="h-64 flex flex-col items-center justify-center">
+                            <!-- Question injected here -->
+                        </div>
+                        <div id="sorter-feedback-${modId}" class="mt-4 text-xl font-bold h-8 text-green-400 hidden"></div>
+                    </div>
+                `;
+            } else if (type === 'timeTravel') {
+                content = `
+                    <div class="text-center">
+                        <div id="timetravel-area-${modId}" class="flex flex-col items-center justify-center">
+                            <!-- Question injected here -->
+                        </div>
+                        <div id="timetravel-feedback-${modId}" class="mt-4 text-xl font-bold h-8 text-green-400 hidden"></div>
+                    </div>
+                `;
+            } else if (type === 'builder') {
+                content = `
+                    <div class="text-center">
+                        <div id="builder-area-${modId}">
+                            <!-- Builder injected here -->
+                        </div>
+                        <div id="builder-feedback-${modId}" class="mt-4 text-xl font-bold h-8 text-green-400 hidden"></div>
+                    </div>
+                `;
+            }
+            return content;
+        }
+
+        // --- GAME LOGIC IMPLEMENTATIONS ---
+
+        // 3.6 Sorter Game
+        function renderSorterRound(id) {
+            const mod = modules.find(m => m.id === id);
+            const container = document.getElementById(`sorter-area-${id}`);
+            
+            if (gameStep >= mod.gameData.length) {
+                container.innerHTML = `<div class='text-green-400 font-black text-3xl'>All Sorted! Great Job!</div>`;
+                return;
+            }
+
+            const item = mod.gameData[gameStep];
+            
+            container.innerHTML = `
+                <p class="text-2xl font-bold text-slate-300 mb-6">${item.q} <span class="text-sm text-slate-500 block mt-2">(Round ${gameStep + 1}/${mod.gameData.length})</span></p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+                    ${item.opts.map((opt, i) => `
+                        <button onclick="checkSorter('${id}', ${i})" class="bg-white text-slate-700 p-6 rounded-2xl font-black text-xl shadow-lg border-b-4 border-slate-200 hover:border-blue-400 hover:-translate-y-1 transition active:border-b-0 active:translate-y-1 sorter-btn">${opt.txt}</button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkSorter(id, idx) {
+            const mod = modules.find(m => m.id === id);
+            const item = mod.gameData[gameStep];
+            const feedback = document.getElementById(`sorter-feedback-${id}`);
+            const btns = document.querySelectorAll('.sorter-btn');
+
+            if (item.opts[idx].ok) {
+                btns[idx].classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                feedback.innerHTML = `<i class="fas fa-check-circle"></i> ${item.feedback}`;
+                feedback.classList.remove('hidden');
+                addXP(10);
+                setTimeout(() => {
+                    gameStep++;
+                    feedback.classList.add('hidden');
+                    renderSorterRound(id);
+                }, 1500);
+            } else {
+                btns[idx].classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'shake');
+                setTimeout(() => btns[idx].classList.remove('bg-red-100', 'border-red-500', 'text-red-800', 'shake'), 500);
+            }
+        }
+
+        // 3.7 Time Travel Game
+        function renderTimeTravelRound(id) {
+            const mod = modules.find(m => m.id === id);
+            const container = document.getElementById(`timetravel-area-${id}`);
+            
+            if (gameStep >= mod.gameData.length) {
+                container.innerHTML = `<div class='text-green-400 font-black text-3xl'>Time Travel Complete!</div>`;
+                return;
+            }
+
+            const item = mod.gameData[gameStep];
+            
+            container.innerHTML = `
+                <p class="text-2xl font-bold text-slate-300 mb-6">${item.q} <span class="text-sm text-slate-500 block mt-2">(Round ${gameStep + 1}/${mod.gameData.length})</span></p>
+                <div class="flex flex-col gap-3 w-full max-w-md">
+                    ${item.opts.map((opt, i) => `
+                        <button onclick="checkTimeTravel('${id}', ${i})" class="bg-slate-700 text-white p-4 rounded-xl font-bold text-lg hover:bg-slate-600 transition text-left px-6 border-l-4 border-transparent hover:border-blue-400 tt-btn">${opt}</button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkTimeTravel(id, idx) {
+            const mod = modules.find(m => m.id === id);
+            const item = mod.gameData[gameStep];
+            const feedback = document.getElementById(`timetravel-feedback-${id}`);
+            const btns = document.querySelectorAll('.tt-btn');
+
+            if (idx === item.correct) {
+                btns[idx].classList.remove('bg-slate-700');
+                btns[idx].classList.add('bg-green-500', 'border-green-300');
+                feedback.innerHTML = `<i class="fas fa-check-circle"></i> ${item.feedback}`;
+                feedback.classList.remove('hidden');
+                addXP(10);
+                setTimeout(() => {
+                    gameStep++;
+                    feedback.classList.add('hidden');
+                    renderTimeTravelRound(id);
+                }, 1500);
+            } else {
+                btns[idx].classList.add('bg-red-500', 'shake');
+                setTimeout(() => btns[idx].classList.remove('bg-red-500', 'shake'), 500);
+            }
+        }
+
+        // 3.8 Builder Game
+        function initBuilder(id) {
+            const mod = modules.find(m => m.id === id);
+            if (gameStep >= mod.gameData.length) return;
+            renderBuilderRound(id);
+        }
+
+        function renderBuilderRound(id) {
+            const mod = modules.find(m => m.id === id);
+            const container = document.getElementById(`builder-area-${id}`);
+            
+            if (gameStep >= mod.gameData.length) {
+                container.innerHTML = `<div class='text-green-400 font-black text-3xl'>All Sentences Built!</div>`;
+                return;
+            }
+
+            const item = mod.gameData[gameStep];
+            const shuffled = [...item.parts].sort(() => Math.random() - 0.5);
+
+            container.innerHTML = `
+                <p class="text-2xl font-bold text-slate-300 mb-6">Tap to Build: "${item.parts.join(' ')}" <span class="text-sm text-slate-500 block mt-2">(Round ${gameStep + 1}/${mod.gameData.length})</span></p>
+                <div id="build-zone-${id}" class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl p-4 min-h-[80px] flex gap-2 mb-6 flex-wrap justify-center items-center"></div>
+                <div class="flex gap-2 justify-center flex-wrap" id="word-bank-${id}">
+                    ${shuffled.map(p => `
+                        <button onclick="addToBuild(this, '${id}', '${item.parts.join(' ')}')" class="bg-white text-slate-800 px-6 py-3 rounded-lg font-bold shadow hover:bg-purple-100 transition transform hover:-translate-y-1 block-btn">${p}</button>
+                    `).join('')}
+                </div>
+                <button onclick="resetBuild('${id}')" class="mt-4 text-slate-400 underline hover:text-white">Reset</button>
+            `;
+        }
+
+        function addToBuild(btn, id, correctSent) {
+            const zone = document.getElementById(`build-zone-${id}`);
+            const feedback = document.getElementById(`builder-feedback-${id}`);
+            zone.appendChild(btn);
+            
+            const currentParts = Array.from(zone.children).map(c => c.innerText);
+            const mod = modules.find(m => m.id === id);
+            
+            // Check if length matches first
+            if (currentParts.length === mod.gameData[gameStep].parts.length) {
+                const currentStr = currentParts.join(' ');
+                
+                if (currentStr === correctSent) {
+                    // Success case
+                    feedback.innerHTML = "Perfect! <i class='fas fa-check'></i>";
+                    feedback.className = "mt-4 text-xl font-bold h-8 text-green-400";
+                    feedback.classList.remove('hidden');
+                    addXP(20);
+                    setTimeout(() => {
+                        gameStep++;
+                        feedback.classList.add('hidden');
+                        renderBuilderRound(id);
+                    }, 1000);
+                } else {
+                    // Wrong case
+                    feedback.innerHTML = `Wrong! Correct: "${correctSent}"`;
+                    feedback.className = "mt-4 text-xl font-bold h-8 text-red-400 shake";
+                    feedback.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        feedback.classList.add('hidden');
+                        resetBuild(id); // Clear and try again
+                    }, 2500); // Give user time to read correction
+                }
+            }
+        }
+
+        function resetBuild(id) {
+            const mod = modules.find(m => m.id === id);
+            renderBuilderRound(id); 
+        }
+
+        // --- INTERACTION LOGIC ---
+        function revealSection(id) {
+            document.getElementById(id).classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(modId, color) {
+            currentQuestionIndex = 0;
+            const quizArea = document.getElementById(`quiz-area-${modId}`);
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(modId, color);
+        }
+
+        function showQuestion(modId, color) {
+            const mod = modules.find(m => m.id === modId);
+            const qData = mod.quiz[currentQuestionIndex];
+            const container = document.getElementById(`question-container-${modId}`);
+            
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Question ${currentQuestionIndex + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-${color}-500" style="width: ${(currentQuestionIndex / 5) * 100}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-slate-800 mb-8 leading-snug">${qData.q}</p>
+                    <div class="grid gap-4">
+                        ${qData.opts.map((opt, i) => `
+                            <button onclick="handleAnswer('${modId}', ${i}, ${qData.a}, '${color}')" class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-100 text-slate-600 font-bold text-lg hover:bg-${color}-50 hover:border-${color}-300 hover:text-${color}-700 transition shadow-sm quiz-opt-btn group relative">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-200 text-slate-500 text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-${color}-500">${String.fromCharCode(65+i)}</span>
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback-${modId}" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn-${modId}" onclick="nextQuestion('${modId}', '${color}')" class="hidden mt-8 w-full bg-slate-800 text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl transform hover:scale-[1.02]">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(modId, selected, correct, color) {
+            const feedback = document.getElementById(`quiz-feedback-${modId}`);
+            const nextBtn = document.getElementById(`next-quiz-btn-${modId}`);
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            const mod = modules.find(m => m.id === modId);
+
+            btns.forEach(b => b.classList.add('pointer-events-none', 'opacity-50'));
+            btns[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                btns[selected].classList.remove('border-slate-100', 'text-slate-600');
+                btns[selected].classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'ring-4', 'ring-green-200');
+                feedback.innerHTML = `<div class="p-5 bg-green-50 text-green-800 rounded-2xl border-2 border-green-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-green-500"></i> <div>Correct!<br><span class="text-sm font-normal text-green-700">${mod.quiz[currentQuestionIndex].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                btns[selected].classList.remove('border-slate-100');
+                btns[selected].classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'shake');
+                if(btns[correct]) {
+                    btns[correct].classList.remove('opacity-50');
+                    btns[correct].classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                }
+                feedback.innerHTML = `<div class="p-5 bg-red-50 text-red-800 rounded-2xl border-2 border-red-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-red-500"></i> <div>Oops!<br><span class="text-sm font-normal text-red-700">${mod.quiz[currentQuestionIndex].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            
+            if (currentQuestionIndex === 4) {
+                nextBtn.innerHTML = `Finish Level <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextBtn.onclick = checkModuleComplete;
+            }
+        }
+
+        function nextQuestion(modId, color) {
+            currentQuestionIndex++;
+            showQuestion(modId, color);
+        }
+
+        function checkModuleComplete() {
+            const modal = document.getElementById('completion-modal');
+            modal.classList.remove('hidden');
+            triggerConfetti(100);
+        }
+
+        function nextModule() {
+            const modal = document.getElementById('completion-modal');
+            modal.classList.add('hidden');
+            
+            if(currentModuleIndex < modules.length - 1) {
+                switchTab(modules[currentModuleIndex + 1].id);
+            } else {
+                alert("CONGRATULATIONS! You finished Module 3!");
+            }
+        }
+
+        function addXP(amount) {
+            xp = Math.min(xp + amount, maxXp);
+            document.getElementById('xp-bar').style.width = (xp/maxXp*100) + '%';
+            document.getElementById('xp-text').innerText = xp + ' XP';
+        }
+
+        function triggerConfetti(amount = 50) {
+            const c = document.getElementById('confetti'); const ctx = c.getContext('2d');
+            c.width=window.innerWidth; c.height=window.innerHeight;
+            let p=[]; for(let i=0;i<amount;i++) p.push({x:Math.random()*c.width,y:-10,r:Math.random()*6+4,c:[`#ef4444`,`#3b82f6`,`#22c55e`,`#f59e0b`][Math.floor(Math.random()*4)],vx:Math.random()*4-2,vy:Math.random()*4+2});
+            function draw(){ctx.clearRect(0,0,c.width,c.height);p.forEach((a, i)=>{a.x+=a.vx;a.y+=a.vy;ctx.fillStyle=a.c;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();if(a.y>c.height)p.splice(i,1)});if(p.length>0)requestAnimationFrame(draw);}
+            draw();
+        }
+
+        init();
+function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

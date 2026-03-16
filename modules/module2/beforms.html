@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verb "Be" Master Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // User's Custom Palette
+                        'lavender-blue': '#8c9eff',
+                        'periwinkle': '#b39ddb',
+                        'indigo': '#3f51b5',
+                        'royal-purple': '#673ab7',
+                        'blue-violet': '#8a2be2',
+                        'grape': '#4a148c',
+                        'coral-red': '#ff5252',
+                        'salmon': '#ff8a80',
+                        'rose': '#e91e63',
+                        'teal': '#009688',
+                        'sea-green': '#2e8b57',
+                        'jade': '#00a86b',
+                        'emerald-green': '#50c878',
+                        'kelly-green': '#4cbb17',
+                        'leaf-green': '#6b8e23',
+                        'amber': '#ffc107',
+                        'burnt-orange': '#cc5500',
+                        'tangerine': '#ff9800',
+                        'apricot': '#fbceb1',
+                        'peach': '#ffe57f',
+                        'off-white': '#f5f5f5',
+                        'cloud-white': '#f8f9fa',
+                        'cool-gray': '#90a4ae',
+                        'slate-gray': '#78909c',
+                        'charcoal-gray': '#37474f',
+                        'sky-blue': '#03a9f4',
+
+                        // Mapping to Game Logic (Candy System)
+                        'candy': {
+                            'blue': '#03a9f4',        // Sky Blue
+                            'blue-dark': '#3f51b5',   // Indigo
+                            'teal': '#009688',        // Teal
+                            'teal-dark': '#2e8b57',   // Sea Green
+                            'pink': '#ff8a80',        // Salmon
+                            'pink-dark': '#e91e63',   // Rose
+                            'orange': '#ff9800',      // Tangerine
+                            'orange-dark': '#cc5500', // Burnt Orange
+                            'yellow': '#ffc107',      // Amber
+                            'yellow-dark': '#ff8f00', // Darker Amber for contrast
+                            'purple': '#673ab7',      // Royal Purple
+                            'purple-dark': '#4a148c', // Grape
+                            'green': '#50c878',       // Emerald Green
+                            'green-dark': '#4cbb17',  // Kelly Green
+                            'red': '#ff5252',         // Coral Red
+                            'red-dark': '#d32f2f',    // Darker Red
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        :root {
+            --transition: 0.2s ease;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+        
+        body { font-family: 'Nunito', sans-serif; color: #37474f; /* Charcoal Gray */ }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        /* Animation Utilities */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 
+            20%, 80% { transform: translate3d(2px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+            40%, 60% { transform: translate3d(4px, 0, 0); } 
+        }
+
+        /* UI Components */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border: 4px solid rgba(255, 255, 255, 0.5); 
+            border-radius: 1.5rem; 
+            box-shadow: var(--shadow); 
+        }
+        
+        .sidebar-item { 
+            transition: all var(--transition); 
+            border-radius: 12px; 
+            margin-bottom: 8px; 
+            border-left: 5px solid transparent; 
+            font-weight: 800; 
+            cursor: pointer; 
+        }
+        .sidebar-item:hover:not(.locked) { 
+            transform: translateX(4px); 
+            background-color: #f8f9fa; /* Cloud White */
+        }
+        .sidebar-item.active { 
+            background-color: #e3f2fd; 
+            border-left-color: #03a9f4; /* Sky Blue */
+            color: #3f51b5; /* Indigo */
+        }
+        .sidebar-item.locked { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            filter: grayscale(100%); 
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #90a4ae, #78909c); /* Cool Gray to Slate Gray */
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-track { background: #f5f5f5; /* Off-White */ }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-amber selection:text-white bg-gradient-to-br from-off-white via-cloud-white to-cool-gray/20">
+
+    <!-- Header -->
+    <header class="h-16 bg-white/95 backdrop-blur border-b-4 border-slate-gray/20 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-3">
+            <button onclick="goBack()" class="w-10 h-10 rounded-xl bg-off-white hover:bg-cloud-white flex items-center justify-center text-slate-gray transition shadow-sm border-2 border-cool-gray/30 active:scale-95 mr-2">
+                <a href="../../index.html"><i class="fas fa-arrow-left"></i> </button></a>
+            </button>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-blue to-teal flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fas fa-cube text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-charcoal-gray text-lg tracking-wide brand-font">
+                    VERB "BE" <span class="text-sky-blue text-xs ml-1 bg-sky-blue/10 px-2 py-1 rounded-lg">MASTER CLASS</span>
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-off-white px-4 py-2 rounded-full border-2 border-cool-gray/30 shadow-inner">
+            <span class="text-sm text-slate-gray font-bold hidden sm:inline mr-2">Welcome, folks!</span>
+            <div class="w-24 h-3 bg-cool-gray/30 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-amber to-tangerine transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-sm text-charcoal-gray font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        
+        <!-- Sidebar -->
+        <aside class="hidden md:flex flex-col w-64 bg-white/90 backdrop-blur border-r border-slate-gray/20 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-xs font-black text-slate-gray uppercase tracking-widest mb-4 pl-1">Modules</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Nav -->
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-slate-gray/20 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-2 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <!-- Content Area -->
+        <main class="flex-grow overflow-y-auto relative scroll-smooth pt-16 md:pt-0" id="main-content"></main>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-emerald-green/20 animate-pop">
+                <div class="w-24 h-24 bg-emerald-green/20 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-green text-5xl bounce-slow shadow-inner border-4 border-emerald-green/30">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 id="completion-title" class="text-3xl font-black text-charcoal-gray mb-2 brand-font">Module Complete!</h3>
+                <p id="completion-msg" class="text-slate-gray mb-8 font-bold text-lg">Great job, folks! You've unlocked the next level.</p>
+                <button id="completion-btn" onclick="nextModule()" 
+                        class="w-full py-4 rounded-2xl bg-emerald-green hover:bg-kelly-green text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">
+                    Next Module <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Failed Modal -->
+        <div id="quiz-failed-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-coral-red/20 animate-pop">
+                <div class="w-24 h-24 bg-coral-red/20 rounded-full flex items-center justify-center mx-auto mb-6 text-coral-red text-5xl bounce-slow shadow-inner border-4 border-coral-red/30">
+                    <i class="fas fa-heart-crack"></i>
+                </div>
+                <h3 class="text-3xl font-black text-charcoal-gray mb-2 brand-font">Not Quite...</h3>
+                <p class="text-slate-gray mb-4 font-bold text-lg">You got <span id="quiz-score-display">0</span>/5</p>
+                <p class="text-slate-gray mb-8 font-bold text-sm">You need 3/5 to pass. Don't give up!</p>
+                <button onclick="retryQuiz()" 
+                        class="w-full py-4 rounded-2xl bg-coral-red hover:bg-rose text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 mb-3">
+                    Try Again <i class="fas fa-redo ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        function goBack() {
+             switchTab('present_be');
+             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- DATA STRUCTURE: Verb "BE" ---
+        const modules = [
+            {
+                id: 'present_be',
+                title: 'Am, Is, Are',
+                icon: 'fa-bullseye',
+                color: 'blue',
+                locked: false,
+                entry: {
+                    title: "Present Tense: Identity",
+                    desc: "Master the basics: Who is? Who am? Who are?",
+                    btn: "Start Learning ▶"
+                },
+                steps: [
+                    { 
+                        title: "The 3 Forms", 
+                        icon: "fa-users",
+                        content: `
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-candy-blue/20 p-3 rounded-xl border-2 border-candy-blue/30">
+                                    <h4 class="font-black text-candy-blue text-lg mb-1">AM</h4>
+                                    <p class="text-charcoal-gray font-bold text-sm">I</p>
+                                </div>
+                                <div class="bg-candy-pink/20 p-3 rounded-xl border-2 border-candy-pink/30">
+                                    <h4 class="font-black text-candy-pink text-lg mb-1">IS</h4>
+                                    <p class="text-charcoal-gray font-bold text-sm">He, She, It</p>
+                                </div>
+                                <div class="bg-candy-teal/20 p-3 rounded-xl border-2 border-candy-teal/30">
+                                    <h4 class="font-black text-candy-teal text-lg mb-1">ARE</h4>
+                                    <p class="text-charcoal-gray font-bold text-sm">You, We, They</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-center text-slate-gray font-medium text-sm">Think: "Be" connects the subject to information.</p>
+                        `
+                    },
+                    { 
+                        title: "Meaning: = Equals", 
+                        icon: "fa-equals",
+                        content: `
+                            <div class="bg-white p-4 rounded-xl border-2 border-off-white shadow-sm mb-3 text-center">
+                                <p class="text-slate-gray mb-2">Use "Be" to describe things.</p>
+                                <div class="text-xl font-bold text-charcoal-gray">
+                                    She <span class="text-candy-blue mx-1">=</span> Happy
+                                </div>
+                                <div class="text-md font-bold text-slate-gray mt-1">
+                                    She <span class="bg-candy-blue/20 px-2 py-1 rounded text-candy-blue">is</span> happy.
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Pick the Correct Form",
+                        rounds: [
+                            { q: "I ___ happy today.", opts: [{ label: "Am", icon: "fa-smile", correct: true }, { label: "Is", icon: "fa-times", correct: false }] },
+                            { q: "They ___ at home.", opts: [{ label: "Are", icon: "fa-home", correct: true }, { label: "Am", icon: "fa-times", correct: false }] },
+                            { q: "The dog ___ fast.", opts: [{ label: "Are", icon: "fa-times", correct: false }, { label: "Is", icon: "fa-dog", correct: true }] }
+                        ]
+                    },
+                    {
+                        type: 'match',
+                        title: "Connect Subject to Verb",
+                        rounds: [
+                            { 
+                                q: "Match Subject to Verb (Round 1)",
+                                pairs: [
+                                    { left: "I", right: "Am" },
+                                    { left: "She", right: "Is" },
+                                    { left: "We", right: "Are" },
+                                    { left: "Sam", right: "Is" }
+                                ]
+                            },
+                            {
+                                q: "Match Subject to Verb (Round 2)",
+                                pairs: [
+                                    { left: "They", right: "Are" },
+                                    { left: "It", right: "Is" },
+                                    { left: "You", right: "Are" },
+                                    { left: "Cats", right: "Are" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "My brother ___ tall.", opts: ["am", "is", "are"], a: 1, why: "'Brother' is He, so use Is." },
+                    { q: "You ___ my best friend.", opts: ["is", "are", "am"], a: 1, why: "'You' always takes Are." },
+                    { q: "I ___ hungry.", opts: ["am", "is", "are"], a: 0, why: "'I' always takes Am." },
+                    { q: "The cars ___ fast.", opts: ["is", "am", "are"], a: 2, why: "'Cars' is plural (They), so use Are." },
+                    { q: "It ___ a sunny day.", opts: ["are", "am", "is"], a: 2, why: "'It' takes Is." }
+                ]
+            },
+            {
+                id: 'past_future_be',
+                title: 'Was, Were & Will Be',
+                icon: 'fa-history',
+                color: 'purple',
+                locked: true,
+                entry: {
+                    title: "Time Travel",
+                    desc: "Describing things in the Past and Future.",
+                    btn: "Time Travel ▶"
+                },
+                steps: [
+                    { 
+                        title: "Past: Was vs. Were", 
+                        icon: "fa-backward",
+                        content: `
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div class="bg-candy-orange/20 p-4 rounded-xl border-2 border-candy-orange/30">
+                                    <h4 class="font-black text-candy-orange text-xl mb-2">WAS</h4>
+                                    <p class="text-xs text-slate-gray font-bold uppercase">Singular</p>
+                                    <p class="text-charcoal-gray font-bold mt-1">I, He, She, It</p>
+                                </div>
+                                <div class="bg-candy-purple/20 p-4 rounded-xl border-2 border-candy-purple/30">
+                                    <h4 class="font-black text-candy-purple text-xl mb-2">WERE</h4>
+                                    <p class="text-xs text-slate-gray font-bold uppercase">Plural + You</p>
+                                    <p class="text-charcoal-gray font-bold mt-1">We, They, You</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Future: Will Be", 
+                        icon: "fa-forward",
+                        content: `
+                            <p class="text-lg text-slate-gray mb-4">The future is easy! <b>Everyone uses WILL BE.</b></p>
+                            <div class="bg-indigo/20 p-6 rounded-2xl border-2 border-indigo/30 text-center">
+                                <span class="text-3xl font-black text-indigo">WILL + BE</span>
+                                <p class="mt-3 bg-white/50 rounded-lg p-2">"Tomorrow, I <span class="text-indigo font-bold">will be</span> ready."</p>
+                                <p class="text-xs text-coral-red mt-2 font-bold">⚠️ Never say 'will am' or 'will is'!</p>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Past or Future?",
+                        rounds: [
+                            { q: "Yesterday, I ___ tired.", opts: [{ label: "Am", icon: "fa-sun", correct: false }, { label: "Was", icon: "fa-moon", correct: true }] },
+                            { q: "Next year, she ___ a doctor.", opts: [{ label: "Will be", icon: "fa-user-md", correct: true }, { label: "Was", icon: "fa-history", correct: false }] },
+                            { q: "Last night, they ___ here.", opts: [{ label: "Were", icon: "fa-users", correct: true }, { label: "Are", icon: "fa-clock", correct: false }] }
+                        ]
+                    },
+                    {
+                        type: 'fixer',
+                        title: "Grammar Repair Shop",
+                        rounds: [
+                            { q: "Fix: <span class='text-coral-red'>She will is happy.</span>", opts: ["She will be happy.", "She will are happy.", "She be happy."], correct: 0 },
+                            { q: "Fix: <span class='text-coral-red'>We was tired.</span>", opts: ["We is tired.", "We were tired.", "We am tired."], correct: 1 },
+                            { q: "Fix: <span class='text-coral-red'>I were sad yesterday.</span>", opts: ["I was sad yesterday.", "I is sad yesterday.", "I be sad yesterday."], correct: 0 }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Yesterday, it ___ rainy.", opts: ["is", "were", "was"], a: 2, why: "Past singular (It) = Was." },
+                    { q: "Tomorrow, we ___ at school.", opts: ["will be", "will are", "were"], a: 0, why: "Future always uses 'will be'." },
+                    { q: "They ___ busy last week.", opts: ["was", "were", "are"], a: 1, why: "Past plural (They) = Were." },
+                    { q: "You ___ late yesterday!", opts: ["was", "were", "is"], a: 1, why: "'You' always pairs with 'Were' in the past." },
+                    { q: "I ___ a baby in 2010.", opts: ["was", "were", "am"], a: 0, why: "Past singular (I) = Was." }
+                ]
+            },
+            {
+                id: 'questions_negatives_be',
+                title: 'Questions & Negatives',
+                icon: 'fa-question-circle',
+                color: 'orange',
+                locked: true,
+                entry: {
+                    title: "Swaps & Nots",
+                    desc: "How to ask questions and say 'No' with the Verb Be.",
+                    btn: "Master the Rule ▶"
+                },
+                steps: [
+                    { 
+                        title: "Questions: The Swap", 
+                        icon: "fa-exchange-alt",
+                        content: `
+                            <div class="space-y-4 text-center">
+                                <div class="bg-white p-3 rounded-lg border shadow-sm">
+                                    <p class="text-xs text-slate-gray font-bold uppercase">Statement</p>
+                                    <p class="text-lg"><b>She is</b> happy.</p>
+                                </div>
+                                <i class="fas fa-arrow-down text-candy-orange text-2xl animate-bounce"></i>
+                                <div class="bg-candy-orange/20 p-3 rounded-lg border border-candy-orange/30">
+                                    <p class="text-xs text-candy-orange-dark font-bold uppercase">Question</p>
+                                    <p class="text-lg"><b>Is she</b> happy?</p>
+                                </div>
+                                <p class="text-slate-gray text-sm">Just swap the Subject and the Verb!</p>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Negatives: Add NOT", 
+                        icon: "fa-minus-circle",
+                        content: `
+                            <p class="mb-4 text-slate-gray text-center">To say NO, just add <b>NOT</b> after the verb.</p>
+                            <div class="grid grid-cols-1 gap-2">
+                                <div class="bg-white p-3 rounded-lg border border-cool-gray/30 shadow-sm">
+                                    I am <b class="text-coral-red">not</b> sad.
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-cool-gray/30 shadow-sm">
+                                    She is <b class="text-coral-red">not</b> ready.
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-cool-gray/30 shadow-sm">
+                                    They are <b class="text-coral-red">not</b> here.
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'yesno',
+                        title: "Yes or No?",
+                        rounds: [
+                            { q: "Is this correct? 'You are happy?'", ans: false, feedback: "No! Swap it: 'Are you happy?'" },
+                            { q: "Is this correct? 'Is he a teacher?'", ans: true, feedback: "Yes! 'Is' comes first." },
+                            { q: "Is this correct? 'I no am hungry.'", ans: false, feedback: "No! Say: 'I am NOT hungry.'" }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        title: "Sentence Builder",
+                        rounds: [
+                            { q: "Build the question:", parts: ["Are", "you", "ready?"] },
+                            { q: "Build the negative:", parts: ["She", "is", "not", "sad."] },
+                            { q: "Build the question:", parts: ["Is", "it", "cold?"] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "___ she your sister?", opts: ["Is", "Am", "Are"], a: 0, why: "Question form: Is + She." },
+                    { q: "They ___ not coming.", opts: ["is", "am", "are"], a: 2, why: "They + are." },
+                    { q: "___ you tired?", opts: ["Is", "Am", "Are"], a: 2, why: "Question form: Are + You." },
+                    { q: "I ___ not a doctor.", opts: ["is", "are", "am"], a: 2, why: "I + am." },
+                    { q: "Why ___ they late?", opts: ["is", "am", "are"], a: 2, why: "They needs Are." }
+                ]
+            },
+            {
+                id: 'practice_be',
+                title: 'Real Life Practice',
+                icon: 'fa-star',
+                color: 'green',
+                locked: true,
+                entry: {
+                    title: "Put it to Work",
+                    desc: "Let's practice real sentences you will use every day.",
+                    btn: "Let's Go! ▶"
+                },
+                steps: [],
+                games: [
+                    {
+                        type: 'match',
+                        title: "Complete the Phrase",
+                        rounds: [
+                            {
+                                q: "Complete the sentences (Round 1)",
+                                pairs: [
+                                    { left: "How", right: "are you?" },
+                                    { left: "I", right: "am fine." }
+                                ]
+                            },
+                            {
+                                q: "Complete the sentences (Round 2)",
+                                pairs: [
+                                    { left: "Where", right: "is the bathroom?" },
+                                    { left: "It", right: "is over there." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Situations",
+                        rounds: [
+                            { q: "Introduction: Name", opts: [{ label: "I am Sam.", icon: "fa-user", correct: true }, { label: "I is Sam.", icon: "fa-times", correct: false }] },
+                            { q: "Weather: Sunny", opts: [{ label: "It is hot.", icon: "fa-sun", correct: true }, { label: "It are hot.", icon: "fa-times", correct: false }] },
+                            { q: "Feeling: Tired", opts: [{ label: "We is tired.", icon: "fa-times", correct: false }, { label: "We are tired.", icon: "fa-bed", correct: true }] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Hello, I ___ Sam.", opts: ["is", "are", "am"], a: 2, why: "Intro: I am." },
+                    { q: "How ___ you?", opts: ["is", "am", "are"], a: 2, why: "How are you." },
+                    { q: "Where ___ the station?", opts: ["is", "are", "am"], a: 0, why: "Station is singular (It) -> Is." },
+                    { q: "We ___ from London.", opts: ["is", "am", "are"], a: 2, why: "We are." },
+                    { q: "It ___ nice to meet you.", opts: ["are", "am", "is"], a: 2, why: "It is." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            currentModule: 0,
+            currentQuestion: 0,
+            xp: 0,
+            maxXp: 400,
+            matchSelection: { left: null, right: null, leftVal: null },
+            quizScore: 0,
+            gameProgress: {} // Track round for each game: "moduleId-gameIndex": roundIndex
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            renderNavigation();
+            switchTab('present_be');
+        }
+
+        // --- NAVIGATION & RENDERING ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            desktopNav.innerHTML = modules.map(createNavItem).join('');
+            mobileNav.innerHTML = modules.map(createNavItemMobile).join('');
+        }
+
+        function createNavItem(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            // Using candy colors in sidebar
+            const iconBg = `bg-candy-${mod.color}/10`;
+            const iconText = `text-candy-${mod.color}`;
+            
+            return `
+                <div id="d-btn-${mod.id}" 
+                     class="sidebar-item w-full text-left px-4 py-3 text-sm text-slate-gray flex items-center ${mod.locked ? 'locked' : ''}" 
+                     ${clickAction}>
+                    <div class="w-8 h-8 rounded-lg ${iconBg} flex items-center justify-center mr-3 ${iconText}">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    ${mod.title}
+                    ${mod.locked ? '<i class="fas fa-lock ml-auto text-cool-gray"></i>' : ''}
+                </div>
+            `;
+        }
+
+        function createNavItemMobile(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <button id="m-btn-${mod.id}" 
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border-2 border-slate-gray/20 bg-white text-slate-gray mr-2 flex items-center ${mod.locked ? 'locked opacity-50' : ''}" 
+                        ${clickAction}>
+                    <i class="fas ${mod.icon} mr-2"></i> ${mod.title}
+                </button>
+            `;
+        }
+
+        function switchTab(moduleId) {
+            const modIndex = modules.findIndex(m => m.id === moduleId);
+            if (modules[modIndex].locked) return;
+
+            state.currentModule = modIndex;
+            updateNavigation(moduleId);
+            renderModule(modules[modIndex]);
+        }
+
+        function updateNavigation(activeId) {
+            modules.forEach(mod => {
+                const dBtn = document.getElementById(`d-btn-${mod.id}`);
+                const mBtn = document.getElementById(`m-btn-${mod.id}`);
+                
+                if (mod.id === activeId) {
+                    dBtn?.classList.add('active');
+                    mBtn?.classList.add('border-sky-blue', 'text-sky-blue');
+                } else {
+                    dBtn?.classList.remove('active');
+                    mBtn?.classList.remove('border-sky-blue', 'text-sky-blue');
+                }
+            });
+        }
+
+        function renderModule(module) {
+            const container = document.getElementById('main-content');
+            const stepsHTML = module.steps.length > 0 ? createStepsHTML(module) : '';
+            
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    <!-- ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-candy-${module.color}/10">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-candy-${module.color}"></div>
+                        <h2 class="text-4xl md:text-5xl font-black text-charcoal-gray mb-4 brand-font tracking-tight mt-4">${module.entry.title}</h2>
+                        <p class="text-xl text-slate-gray mb-8 leading-relaxed font-bold">${module.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow')" 
+                                class="bg-candy-${module.color} hover:bg-candy-${module.color}-dark text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition animate-bounce border-b-4 border-candy-${module.color}-dark active:border-b-0 active:translate-y-1">
+                            ${module.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow" class="hidden space-y-12 slide-up">
+                        ${stepsHTML}
+
+                        <!-- GAME ZONE -->
+                        <div class="bg-charcoal-gray rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12">
+                                <i class="fas fa-gamepad text-9xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center">
+                                <span class="bg-candy-${module.color} w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                ${renderGames(module.games, module.color, module.id)}
+                            </div>
+                        </div>
+
+                        <!-- QUIZ -->
+                        <div class="text-center">
+                            <p class="text-slate-gray font-bold mb-2">Ready to master this level?</p>
+                            <button onclick="startQuiz('${module.id}', '${module.color}')" 
+                                    class="bg-white text-charcoal-gray border-4 border-slate-gray/20 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-off-white transition">
+                                Start Quiz <i class="fas fa-star text-amber ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-candy-${module.color}/20 p-8 shadow-2xl relative mt-8">
+                                <div id="question-container"></div>
+                            </section>
+                        </div>
+                        <div class="h-20"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createStepsHTML(module) {
+            return `
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    ${module.steps.map((step, index) => `
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-candy-${module.color}/20 hover:border-candy-${module.color}-dark transition group cursor-pointer" 
+                             onclick="revealStepContent(this)">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-candy-${module.color}/20 flex items-center justify-center text-candy-${module.color} text-xl shadow-sm">
+                                    <i class="fas ${step.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-charcoal-gray">${step.title}</h3>
+                            </div>
+                            <div class="tap-hint text-center py-8 text-slate-gray font-bold animate-pulse">
+                                <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                            </div>
+                            <div class="content-reveal hidden fade-in">
+                                ${step.content}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+        function renderGames(games, color, moduleId) {
+            return games.map((game, index) => `
+                <div id="game-container-${index}" class="bg-slate-gray/10 p-6 rounded-2xl border-2 border-slate-gray/20 shadow-lg relative transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-gray/20 pb-2">
+                        <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (index + 1)}</h4>
+                        <span id="game-progress-${index}" class="text-xs font-bold text-cool-gray bg-charcoal-gray px-2 py-1 rounded-lg">
+                            Round 1/${game.rounds.length}
+                        </span>
+                    </div>
+                    ${getGameContent(game, index, color, moduleId)}
+                </div>
+            `).join('');
+        }
+
+        function getGameContent(game, index, color, moduleId) {
+            const gameKey = `${moduleId}-${index}`;
+            const currentRoundIdx = state.gameProgress[gameKey] || 0;
+            
+            // Check if game is complete
+            if (currentRoundIdx >= game.rounds.length) {
+                return `
+                    <div class="text-center py-8 animate-pop">
+                        <div class="w-16 h-16 bg-emerald-green rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Game Complete!</h4>
+                        <p class="text-cool-gray">Great practice!</p>
+                        <button onclick="resetGame('${gameKey}', ${index}, '${color}', '${moduleId}')" class="mt-4 text-sm text-cool-gray hover:text-white underline">Play Again</button>
+                    </div>
+                `;
+            }
+
+            const roundData = game.rounds[currentRoundIdx];
+            const roundHTML = generateRoundHTML(game.type, roundData, index, color, gameKey, game.rounds.length);
+            
+            return `
+                <div id="round-content-${gameKey}" class="fade-in">
+                    ${roundHTML}
+                </div>
+            `;
+        }
+
+        function generateRoundHTML(type, data, index, color, gameKey, totalRounds) {
+             if(type === 'picker') {
+                return `
+                    <div class="text-center">
+                        <p class="text-off-white font-bold mb-6 text-lg">${data.q}</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${data.opts.map(opt => `
+                                <button onclick="checkPicker(this, ${opt.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}', '${state.currentModule}')" 
+                                        class="bg-charcoal-gray p-4 rounded-xl hover:bg-slate-gray transition group relative flex flex-col items-center gap-2 border-2 border-slate-gray">
+                                    <i class="fas ${opt.icon} text-3xl text-cool-gray group-hover:text-white transition"></i>
+                                    <span class="text-sm font-bold text-cool-gray group-hover:text-white">${opt.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="picker-feedback mt-4 h-6 text-lg font-bold"></div>
+                    </div>`;
+            } else if (type === 'match') {
+                return `
+                    <div class="text-center">
+                        <p class="text-off-white font-bold mb-4 text-lg">${data.q}</p>
+                        <div class="flex justify-between gap-4">
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${data.pairs.map((pair, idx) => `
+                                    <button onclick="handleMatch(this, 'left', ${idx}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn left w-full bg-charcoal-gray text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-sm border-2 border-transparent">${pair.left}</button>
+                                `).join('')}
+                            </div>
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${[...data.pairs].sort(() => Math.random() - 0.5).map(pair => `
+                                    <button onclick="handleMatch(this, 'right', '${pair.right}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn right w-full bg-charcoal-gray text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-sm border-2 border-transparent" data-val="${pair.right}">${pair.right}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="match-feedback mt-4 font-bold text-emerald-green h-8"></div>
+                    </div>`;
+            } else if (type === 'yesno') {
+                return `
+                    <div class="text-center">
+                        <p class="text-2xl font-black text-white mb-6">"${data.q}"</p>
+                        <div class="flex justify-center gap-6">
+                            <button onclick="checkYesNo(this, true, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-emerald-green hover:bg-kelly-green text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-green-800 active:border-b-0 active:translate-y-1">YES</button>
+                            <button onclick="checkYesNo(this, false, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-coral-red hover:bg-rose text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-red-800 active:border-b-0 active:translate-y-1">NO</button>
+                        </div>
+                        <div class="yn-feedback mt-4 h-auto text-lg font-bold text-amber"></div>
+                    </div>`;
+            } else if (type === 'builder') {
+                const shuffled = [...data.parts].sort(() => Math.random() - 0.5);
+                return `
+                    <div class="text-center">
+                        <p class="text-off-white font-bold mb-4">${data.q}</p>
+                        <div id="build-zone-${index}" class="bg-charcoal-gray border-2 border-dashed border-slate-gray rounded-xl p-4 min-h-[60px] flex gap-2 mb-4 flex-wrap justify-center"></div>
+                        <div class="flex gap-2 justify-center flex-wrap">
+                            ${shuffled.map(part => `<button onclick="moveWord(this, 'build-zone-${index}', '${data.parts.join(' ')}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-white text-charcoal-gray px-4 py-2 rounded-lg font-bold shadow hover:bg-candy-purple transition">${part}</button>`).join('')}
+                        </div>
+                        <div id="build-feedback-build-zone-${index}" class="mt-3 font-bold text-emerald-green hidden"></div>
+                    </div>`;
+            } else if (type === 'fixer') {
+                 return `
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-off-white mb-4">${data.q}</p>
+                        <div class="flex flex-col gap-3">
+                            ${data.opts.map((opt, idx) => `
+                                <button onclick="checkFixer(this, ${idx}, ${data.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-charcoal-gray text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-lg border-2 border-slate-gray">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div class="fixer-feedback mt-4 h-8 text-xl font-bold"></div>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function nextRound(gameKey, gameIndex, color, moduleId) {
+            if (!state.gameProgress[gameKey]) state.gameProgress[gameKey] = 0;
+            state.gameProgress[gameKey]++;
+            
+            const module = modules.find(m => m.id === moduleId) || modules[state.currentModule];
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+            const progressEl = document.getElementById(`game-progress-${gameIndex}`);
+            if(progressEl) {
+                const nextR = Math.min(state.gameProgress[gameKey] + 1, game.rounds.length);
+                if (state.gameProgress[gameKey] < game.rounds.length) {
+                    progressEl.textContent = `Round ${nextR}/${game.rounds.length}`;
+                } else {
+                    progressEl.textContent = "Complete";
+                    progressEl.classList.replace('text-slate-gray', 'text-emerald-green');
+                }
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-gray/20 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold ${state.gameProgress[gameKey] >= game.rounds.length ? 'text-emerald-green' : 'text-cool-gray'} bg-charcoal-gray px-2 py-1 rounded-lg">
+                        ${state.gameProgress[gameKey] >= game.rounds.length ? 'Complete' : `Round ${state.gameProgress[gameKey] + 1}/${game.rounds.length}`}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, module.id)}
+            `;
+        }
+
+        function resetGame(gameKey, gameIndex, color, moduleId) {
+            state.gameProgress[gameKey] = 0;
+            const module = modules.find(m => m.id === moduleId);
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+             container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-gray/20 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold text-cool-gray bg-charcoal-gray px-2 py-1 rounded-lg">
+                        Round 1/${game.rounds.length}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, moduleId)}
+            `;
+        }
+
+
+        // --- INTERACTION HANDLERS ---
+        function revealSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden');
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+
+        function revealStepContent(element) {
+            element.querySelector('.content-reveal').classList.remove('hidden');
+            element.querySelector('.tap-hint').classList.add('hidden');
+        }
+
+        function addXP(amount) {
+            state.xp = Math.min(state.xp + amount, state.maxXp);
+            document.getElementById('xp-bar').style.width = `${(state.xp / state.maxXp) * 100}%`;
+            document.getElementById('xp-text').textContent = `${state.xp} XP`;
+        }
+
+        // --- GAME HANDLERS ---
+        function checkPicker(btn, correct, gameKey, total, idx, color, modId) {
+            const feedback = btn.parentElement.nextElementSibling;
+            if (correct) {
+                btn.classList.add('ring-4', 'ring-emerald-green', 'bg-green-900');
+                feedback.innerHTML = "<span class='text-emerald-green'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, modId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-900', 'border-coral-red');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                feedback.innerHTML = "<span class='text-coral-red'>Try again!</span>";
+            }
+        }
+
+        function checkYesNo(btn, choice, correct, txt, gameKey, total, idx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if (choice === correct) {
+                feedback.innerHTML = "<span class='text-emerald-green'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else {
+                feedback.innerHTML = `<span class='text-coral-red'>${txt}</span>`;
+            }
+        }
+
+        function moveWord(btn, zoneId, correctPhrase, gameKey, total, idx, color) {
+            const zone = document.getElementById(zoneId);
+            const feedback = document.getElementById(`build-feedback-${zoneId}`);
+            const moduleId = modules[state.currentModule].id;
+            
+            zone.appendChild(btn);
+            
+            const currentPhrase = Array.from(zone.children).map(c => c.textContent).join(' ');
+            
+            if (currentPhrase === correctPhrase) {
+                feedback.textContent = "Perfect! ✓";
+                feedback.classList.remove('hidden');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else if (currentPhrase.length >= correctPhrase.length) {
+                setTimeout(() => {
+                    Array.from(zone.children).forEach(child => child.parentElement.parentElement.children[2].appendChild(child));
+                    feedback.classList.add('hidden');
+                }, 1000);
+            }
+        }
+
+        function checkFixer(btn, idx, correctIdx, gameKey, total, gameIdx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if(idx === correctIdx) {
+                btn.classList.replace('bg-charcoal-gray', 'bg-emerald-green');
+                feedback.innerHTML = "<span class='text-emerald-green'>Perfect! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-coral-red');
+                setTimeout(() => btn.classList.remove('shake', 'bg-coral-red'), 500);
+            }
+        }
+
+        function handleMatch(btn, side, value, gameKey, total, gameIdx, color) {
+            btn.classList.add('bg-candy-blue', 'border-indigo');
+            const container = btn.closest('.text-center');
+            const feedback = container.querySelector('.match-feedback');
+            const moduleIndex = state.currentModule;
+            const moduleId = modules[moduleIndex].id;
+            
+            const roundIdx = state.gameProgress[gameKey] || 0;
+            const currentRoundData = modules[moduleIndex].games[gameIdx].rounds[roundIdx];
+
+            if (side === 'left') {
+                if (state.matchSelection.left) state.matchSelection.left.classList.remove('bg-candy-blue', 'border-indigo');
+                state.matchSelection.left = btn;
+                state.matchSelection.leftVal = currentRoundData.pairs[value].right;
+            } else {
+                if (state.matchSelection.right) state.matchSelection.right.classList.remove('bg-candy-blue', 'border-indigo');
+                state.matchSelection.right = btn;
+            }
+
+            if (state.matchSelection.left && state.matchSelection.right) {
+                const isMatch = state.matchSelection.right.dataset.val === state.matchSelection.leftVal;
+                
+                if (isMatch) {
+                    state.matchSelection.left.classList.add('opacity-0', 'pointer-events-none');
+                    state.matchSelection.right.classList.add('opacity-0', 'pointer-events-none');
+                    feedback.textContent = "Match!";
+                    addXP(10);
+                    state.matchSelection = { left: null, right: null, leftVal: null };
+                    
+                    const hiddenBtns = container.querySelectorAll('.opacity-0').length;
+                    if(hiddenBtns >= currentRoundData.pairs.length * 2) {
+                        setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+                    }
+                } else {
+                    state.matchSelection.left.classList.add('shake', 'bg-coral-red');
+                    state.matchSelection.right.classList.add('shake', 'bg-coral-red');
+                    setTimeout(() => {
+                        [state.matchSelection.left, state.matchSelection.right].forEach(b => b?.classList.remove('shake', 'bg-coral-red', 'bg-candy-blue', 'border-indigo'));
+                        state.matchSelection = { left: null, right: null, leftVal: null };
+                    }, 500);
+                }
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(moduleId, color) {
+            state.currentQuestion = 0;
+            state.quizScore = 0;
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(moduleId, color);
+        }
+
+        function showQuestion(moduleId, color) {
+            const module = modules.find(m => m.id === moduleId);
+            const question = module.quiz[state.currentQuestion];
+            const container = document.getElementById('question-container');
+            const progress = (state.currentQuestion / 5) * 100;
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-gray uppercase tracking-widest">
+                        <span>Question ${state.currentQuestion + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-gray/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-candy-${color}" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-charcoal-gray mb-8 leading-snug">${question.q}</p>
+                    <div class="grid gap-4">
+                        ${question.opts.map((option, index) => `
+                            <button onclick="handleAnswer('${moduleId}', ${index}, ${question.a}, '${color}')" 
+                                    class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-gray/20 text-slate-gray font-bold text-lg hover:bg-candy-${color}/10 hover:border-candy-${color}-dark hover:text-candy-${color}-dark transition quiz-opt-btn group">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-gray/10 text-slate-gray text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-candy-${color}-dark">${String.fromCharCode(65 + index)}</span>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn" onclick="nextQuestion('${moduleId}', '${color}')" class="hidden mt-8 w-full bg-charcoal-gray text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(moduleId, selected, correct, color) {
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-quiz-btn');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const module = modules.find(m => m.id === moduleId);
+
+            buttons.forEach(btn => btn.classList.add('pointer-events-none', 'opacity-50'));
+            buttons[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                state.quizScore++;
+                buttons[selected].classList.replace('border-slate-gray/20', 'border-emerald-green');
+                buttons[selected].classList.add('bg-emerald-green/20', 'text-emerald-green');
+                feedback.innerHTML = `<div class="p-5 bg-emerald-green/10 text-emerald-green rounded-2xl border-2 border-emerald-green/30 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-emerald-green"></i><div>Correct!<br><span class="text-sm font-normal text-emerald-green">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                buttons[selected].classList.replace('border-slate-gray/20', 'border-coral-red');
+                buttons[selected].classList.add('bg-coral-red/20', 'text-coral-red', 'shake');
+                buttons[correct].classList.remove('opacity-50');
+                buttons[correct].classList.add('bg-emerald-green/20', 'border-emerald-green', 'text-emerald-green');
+                feedback.innerHTML = `<div class="p-5 bg-coral-red/10 text-coral-red rounded-2xl border-2 border-coral-red/30 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-coral-red"></i><div>Oops!<br><span class="text-sm font-normal text-coral-red">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (state.currentQuestion === 4) {
+                nextButton.innerHTML = `Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextButton.onclick = checkQuizResults;
+            }
+        }
+
+        function nextQuestion(moduleId, color) {
+            state.currentQuestion++;
+            showQuestion(moduleId, color);
+        }
+
+        function checkQuizResults() {
+            if (state.quizScore >= 3) {
+                const modal = document.getElementById('completion-modal');
+                const title = document.getElementById('completion-title');
+                const msg = document.getElementById('completion-msg');
+                const btn = document.getElementById('completion-btn');
+
+                modal.classList.remove('hidden');
+                triggerConfetti();
+                
+                if (state.currentModule < modules.length - 1) {
+                    modules[state.currentModule + 1].locked = false;
+                    renderNavigation();
+                    
+                    title.textContent = "Module Complete!";
+                    msg.textContent = "Great job, Sam! You've unlocked the next level.";
+                    btn.innerHTML = 'Next Module <i class="fas fa-arrow-right ml-2"></i>';
+                    btn.onclick = nextModule;
+                } else {
+                    title.textContent = "Course Complete!";
+                    msg.textContent = "You've mastered all the levels! Amazing work, Sam.";
+                    btn.innerHTML = 'Go Back to Home <i class="fas fa-home ml-2"></i>';
+                    btn.onclick = () => {
+                         document.getElementById('completion-modal').classList.add('hidden');
+                         switchTab('present_be');
+                         window.scrollTo({ top: 0, behavior: 'smooth' });
+                    };
+                }
+            } else {
+                document.getElementById('quiz-score-display').textContent = state.quizScore;
+                document.getElementById('quiz-failed-modal').classList.remove('hidden');
+            }
+        }
+
+        function retryQuiz() {
+            document.getElementById('quiz-failed-modal').classList.add('hidden');
+            startQuiz(modules[state.currentModule].id, modules[state.currentModule].color);
+        }
+
+        function nextModule() {
+            document.getElementById('completion-modal').classList.add('hidden');
+            if (state.currentModule < modules.length - 1) {
+                switchTab(modules[state.currentModule + 1].id);
+            }
+        }
+
+        // --- VISUAL FX ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = Array.from({ length: 100 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10,
+                r: Math.random() * 6 + 4,
+                c: ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 2
+            }));
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

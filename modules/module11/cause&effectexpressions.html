@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Communication: Cause & Effect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                            'teal': '#14b8a6', 'teal-dark': '#0f766e',
+                            'pink': '#ec4899', 'pink-dark': '#be185d',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'yellow': '#eab308', 'yellow-dark': '#854d0e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        :root {
+            --transition: 0.2s ease;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+        
+        body { font-family: 'Nunito', sans-serif; color: #1e293b; }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        /* Animation Utilities */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 
+            20%, 80% { transform: translate3d(2px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+            40%, 60% { transform: translate3d(4px, 0, 0); } 
+        }
+
+        /* UI Components */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border: 4px solid rgba(255, 255, 255, 0.5); 
+            border-radius: 1.5rem; 
+            box-shadow: var(--shadow); 
+        }
+        
+        .sidebar-item { 
+            transition: all var(--transition); 
+            border-radius: 12px; 
+            margin-bottom: 8px; 
+            border-left: 5px solid transparent; 
+            font-weight: 800; 
+            cursor: pointer; 
+        }
+        .sidebar-item:hover:not(.locked) { 
+            transform: translateX(4px); 
+            background-color: #f1f5f9; 
+        }
+        .sidebar-item.active { 
+            background-color: #e0f2fe; 
+            border-left-color: #3b82f6; 
+            color: #1d4ed8; 
+        }
+        .sidebar-item.locked { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            filter: grayscale(100%); 
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #94a3b8, #64748b); 
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-yellow selection:text-white bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+
+    <!-- Header -->
+    <header class="h-16 bg-white/95 backdrop-blur border-b-4 border-slate-200 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-3">
+            <button onclick="goBack()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shadow-sm border-2 border-slate-300 active:scale-95 mr-2">
+                <a href="../../index.html"><i class="fas fa-arrow-left"></i> </button></a>
+            </button>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-candy-purple to-candy-pink flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fas fa-comments text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-800 text-lg tracking-wide brand-font">
+                    ADVANCED COMMUNICATION <span class="text-candy-purple text-xs ml-1 bg-purple-100 px-2 py-1 rounded-lg">CAUSE & EFFECT</span>
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-slate-100 px-4 py-2 rounded-full border-2 border-slate-300 shadow-inner">
+            <span class="text-sm text-slate-500 font-bold hidden sm:inline mr-2">Welcome, Communicator!</span>
+            <div class="w-24 h-3 bg-slate-300 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-candy-yellow to-candy-orange transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-sm text-slate-700 font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        
+        <!-- Sidebar -->
+        <aside class="hidden md:flex flex-col w-64 bg-white/90 backdrop-blur border-r border-slate-200 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 pl-1">Modules</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Nav -->
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-slate-200 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-2 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <!-- Content Area -->
+        <main class="flex-grow overflow-y-auto relative scroll-smooth pt-16 md:pt-0" id="main-content"></main>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-green-100 animate-pop">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-5xl bounce-slow shadow-inner border-4 border-green-200">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Module Complete!</h3>
+                <p class="text-slate-500 mb-8 font-bold text-lg">Great job! You've unlocked the next level.</p>
+                <button onclick="nextModule()" 
+                        class="w-full py-4 rounded-2xl bg-candy-green hover:bg-candy-green-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">
+                    Next Module <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Failed Modal -->
+        <div id="quiz-failed-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-red-100 animate-pop">
+                <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500 text-5xl bounce-slow shadow-inner border-4 border-red-200">
+                    <i class="fas fa-heart-crack"></i>
+                </div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Not Quite...</h3>
+                <p class="text-slate-500 mb-4 font-bold text-lg">You got <span id="quiz-score-display">0</span>/5</p>
+                <p class="text-slate-500 mb-8 font-bold text-sm">You need 3/5 to pass. Don't give up!</p>
+                <button onclick="retryQuiz()" 
+                        class="w-full py-4 rounded-2xl bg-candy-red hover:bg-candy-red-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 mb-3">
+                    Try Again <i class="fas fa-redo ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // --- DATA STRUCTURE: Cause & Effect Modules ---
+        const modules = [
+            {
+                id: 'basic_connectors',
+                title: 'Basic Connectors',
+                icon: 'fa-link',
+                color: 'blue',
+                locked: false,
+                entry: {
+                    title: "Basic Cause & Effect Connectors",
+                    desc: "Master the fundamental words that show why things happen and what results they create!",
+                    btn: "Start Learning ▶"
+                },
+                steps: [
+                    { 
+                        title: "What are Cause & Effect Connectors?", 
+                        icon: "fa-brain",
+                        content: `
+                            <div class="bg-blue-100 p-4 rounded-xl border-2 border-blue-200 mb-3">
+                                <h4 class="font-bold text-blue-700 mb-2">Connecting Reasons and Results</h4>
+                                <p class="text-slate-600">Words and phrases that show the relationship between <b>cause</b> (why something happens) and <b>effect</b> (what happens as a result).</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Most Common Connectors:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-blue-600 font-bold">Because</span>", "<span class="text-blue-600 font-bold">So</span>", "<span class="text-blue-600 font-bold">Therefore</span>", "<span class="text-blue-600 font-bold">As a result</span>"</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Sentence Structure:</p>
+                                    <p class="text-sm text-slate-600"><b>Cause connector + reason, effect</b> OR <b>Effect, cause connector + reason</b></p>
+                                    <p class="text-xs text-slate-400">"Because it was raining, I took an umbrella." OR "I took an umbrella because it was raining."</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Using 'Because' vs 'So'", 
+                        icon: "fa-exchange-alt",
+                        content: `
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-red-50 p-2 rounded-lg">
+                                    <p class="font-bold text-red-600 text-sm">BECAUSE</p>
+                                    <p class="text-xs text-slate-600">Shows the <b>reason</b> (cause)</p>
+                                    <p class="text-xs text-slate-600 mt-1">"I'm tired <b>because</b> I stayed up late."</p>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded-lg">
+                                    <p class="font-bold text-green-600 text-sm">SO</p>
+                                    <p class="text-xs text-slate-600">Shows the <b>result</b> (effect)</p>
+                                    <p class="text-xs text-slate-600 mt-1">"I stayed up late, <b>so</b> I'm tired."</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 mt-3">
+                                <p class="text-sm text-slate-600"><i class="fas fa-lightbulb text-blue-500 mr-1"></i> <b>Key Rule:</b> 'Because' explains <b>why</b>. 'So' explains <b>what happens next</b>.</p>
+                            </div>
+                            <div class="space-y-2 mt-3">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><b>Correct:</b> "It was raining, so the game was canceled."</p>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><b>Correct:</b> "The game was canceled because it was raining."</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Choose the Correct Connector",
+                        rounds: [
+                            { 
+                                q: "Complete: ___ I was hungry, I ate a sandwich.", 
+                                opts: [
+                                    { label: "Because", icon: "fa-question", correct: true },
+                                    { label: "So", icon: "fa-arrow-right", correct: false },
+                                    { label: "Therefore", icon: "fa-long-arrow-alt-right", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Complete: She studied hard, ___ she passed the exam.", 
+                                opts: [
+                                    { label: "because", icon: "fa-question", correct: false },
+                                    { label: "so", icon: "fa-check", correct: true },
+                                    { label: "as", icon: "fa-times", correct: false }
+                                ] 
+                            }
+                        ]
+                    },
+                    {
+                        type: 'match',
+                        title: "Match Sentence Parts",
+                        rounds: [
+                            { 
+                                q: "Match the cause with its effect",
+                                pairs: [
+                                    { left: "Because he missed the bus", right: "he was late for work" },
+                                    { left: "It snowed heavily", right: "so schools were closed" },
+                                    { left: "She practiced every day", right: "therefore she improved quickly" },
+                                    { left: "The phone battery died", right: "as a result, I couldn't call you" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "___ the weather was bad, we stayed indoors.", opts: ["So", "Because", "Therefore"], a: 1, why: "'Because' introduces the reason (cause) for staying indoors." },
+                    { q: "I forgot my keys, ___ I couldn't enter the house.", opts: ["because", "so", "as"], a: 1, why: "'So' shows the result (effect) of forgetting the keys." },
+                    { q: "The road was icy; ___, many accidents occurred.", opts: ["because", "so that", "as a result"], a: 2, why: "'As a result' is used to show the consequence of a situation." },
+                    { q: "He was tired ___ he had worked all night.", opts: ["so", "because", "therefore"], a: 1, why: "'Because' explains the reason for being tired." },
+                    { q: "The store was closed, ___ we went home.", opts: ["because", "so", "as"], a: 1, why: "'So' connects the closed store (cause) with going home (effect)." }
+                ]
+            },
+            {
+                id: 'advanced_connectors',
+                title: 'Advanced Connectors',
+                icon: 'fa-bolt',
+                color: 'orange',
+                locked: true,
+                entry: {
+                    title: "Advanced Cause & Effect Expressions",
+                    desc: "Learn sophisticated connectors for formal writing and complex reasoning!",
+                    btn: "Explore Advanced ▶"
+                },
+                steps: [
+                    { 
+                        title: "Formal Connectors", 
+                        icon: "fa-graduation-cap",
+                        content: `
+                            <div class="bg-orange-100 p-4 rounded-xl border-2 border-orange-200 mb-3">
+                                <h4 class="font-bold text-orange-700 mb-2">Academic & Formal Language</h4>
+                                <p class="text-slate-600">Use these in essays, reports, and formal discussions</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Consequently / As a consequence:</p>
+                                    <p class="text-sm text-slate-600">"The evidence was weak. <span class="text-orange-600 font-bold">Consequently</span>, the case was dismissed."</p>
+                                    <p class="text-xs text-slate-400">(Very formal, often in legal/academic writing)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Thus / Hence:</p>
+                                    <p class="text-sm text-slate-600">"All seats were taken; <span class="text-orange-600 font-bold">thus</span>, we had to stand."</p>
+                                    <p class="text-xs text-slate-400">(Formal, indicates logical conclusion)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Due to / Owing to:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-orange-600 font-bold">Due to</span> bad weather, the flight was delayed."</p>
+                                    <p class="text-xs text-slate-400">(Followed by noun phrase, not full clause)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Nuanced Expressions", 
+                        icon: "fa-balance-scale",
+                        content: `
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-bold text-blue-700">LEADS TO / RESULTS IN</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• Shows direct causation</li>
+                                        <li>• "Poor diet <b>leads to</b> health problems."</li>
+                                        <li>• (Verb-based connectors)</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-lg border border-orange-200">
+                                    <h4 class="font-bold text-orange-700">GIVEN THAT / IN VIEW OF</h4>
+                                    <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                                        <li>• Acknowledges a fact as cause</li>
+                                        <li>• "<b>Given that</b> it's late, we should leave."</li>
+                                        <li>• (More formal reasoning)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mt-3">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="font-bold">Sentence Pattern:</span> Cause + <span class="text-orange-600">leads to/results in</span> + Effect</p>
+                                    <p class="text-xs text-slate-400">"Overwork <b>leads to</b> burnout."</p>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-slate-600"><span class="font-bold">Sentence Pattern:</span> <span class="text-orange-600">Given that</span> + Cause, + Effect</p>
+                                    <p class="text-xs text-slate-400">"<b>Given that</b> profits are down, we must cut costs."</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Formal vs Informal",
+                        rounds: [
+                            { 
+                                q: "Which is MOST appropriate for an academic essay?", 
+                                opts: [
+                                    { label: "So the experiment failed.", icon: "fa-book", correct: false },
+                                    { label: "Consequently, the hypothesis was rejected.", icon: "fa-graduation-cap", correct: true },
+                                    { label: "Because it didn't work.", icon: "fa-times", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Complete this formal report: '___ technical difficulties, the launch was postponed.'", 
+                                opts: [
+                                    { label: "Because of", icon: "fa-exclamation", correct: false },
+                                    { label: "Due to", icon: "fa-file-alt", correct: true },
+                                    { label: "So there were", icon: "fa-times", correct: false }
+                                ] 
+                            }
+                        ]
+                    },
+                    {
+                        type: 'yesno',
+                        title: "Correct or Incorrect?",
+                        rounds: [
+                            { q: "Is this correct? 'Owing to he was sick, he missed the meeting.'", ans: false, feedback: "No! 'Owing to' should be followed by a noun phrase: 'Owing to illness, he missed...'" },
+                            { q: "Is this correct? 'The new policy resulted in increased productivity.'", ans: true, feedback: "Yes! 'Resulted in' correctly connects cause (policy) to effect (productivity)." },
+                            { q: "Is this correct? 'Given that the evidence, we must reconsider.'", ans: false, feedback: "No! Should be: 'Given the evidence' OR 'Given that we have this evidence...'" }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "The company expanded rapidly; ___, it needed more staff.", opts: ["so", "hence", "because"], a: 1, why: "'Hence' is a formal connector showing logical consequence." },
+                    { q: "___ the complexity of the issue, we need expert advice.", opts: ["Because", "In view of", "So"], a: 1, why: "'In view of' is formal and means 'considering' or 'because of'." },
+                    { q: "Constant stress can ___ serious health issues.", opts: ["because of", "lead to", "given that"], a: 1, why: "'Lead to' shows direct causation between stress (cause) and health issues (effect)." },
+                    { q: "___ all tickets were sold, no more reservations could be made.", opts: ["So", "Therefore", "Since"], a: 2, why: "'Since' can mean 'because' in formal contexts, introducing the reason." },
+                    { q: "The road construction ___ significant traffic delays.", opts: ["resulted in", "because", "so that"], a: 0, why: "'Resulted in' correctly connects the construction (cause) with delays (effect)." }
+                ]
+            },
+            {
+                id: 'sentence_structures',
+                title: 'Sentence Structures',
+                icon: 'fa-code',
+                color: 'purple',
+                locked: true,
+                entry: {
+                    title: "Logical Sentence Building",
+                    desc: "Learn to construct clear, logical sentences that show precise cause-effect relationships!",
+                    btn: "Build Sentences ▶"
+                },
+                steps: [
+                    { 
+                        title: "Sentence Patterns", 
+                        icon: "fa-project-diagram",
+                        content: `
+                            <div class="bg-purple-100 p-4 rounded-xl border-2 border-purple-200 mb-3">
+                                <h4 class="font-bold text-purple-700 mb-2">Four Basic Patterns</h4>
+                                <p class="text-slate-600">Different ways to arrange cause and effect in sentences</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">1. Cause-first pattern:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-purple-600 font-bold">Because</span> it rained, the picnic was canceled."</p>
+                                    <p class="text-xs text-slate-400">(Reason first, result second)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">2. Effect-first pattern:</p>
+                                    <p class="text-sm text-slate-600">"The picnic was canceled <span class="text-purple-600 font-bold">because</span> it rained."</p>
+                                    <p class="text-xs text-slate-400">(Result first, reason second)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">3. Two-sentence pattern:</p>
+                                    <p class="text-sm text-slate-600">"It rained heavily. <span class="text-purple-600 font-bold">As a result</span>, the picnic was canceled."</p>
+                                    <p class="text-xs text-slate-400">(Separate sentences connected)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">4. Compound sentence:</p>
+                                    <p class="text-sm text-slate-600">"It rained, <span class="text-purple-600 font-bold">so</span> the picnic was canceled."</p>
+                                    <p class="text-xs text-slate-400">(Single sentence with connector)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Avoiding Common Errors", 
+                        icon: "fa-exclamation-triangle",
+                        content: `
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-red-50 p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-bold text-red-700">COMMON ERROR</h4>
+                                    <p class="text-xs text-slate-600 mt-1">"The reason is because..."</p>
+                                    <p class="text-xs text-slate-400">(Redundant - 'reason' and 'because' mean the same)</p>
+                                    <p class="text-xs text-green-600 mt-1"><b>Correct:</b> "The reason is that..." OR "Because..."</p>
+                                </div>
+                                <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-bold text-yellow-700">COMMON ERROR</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Double connectors: "Because... so..."</p>
+                                    <p class="text-xs text-slate-400">(Using two connectors for one relationship)</p>
+                                    <p class="text-xs text-green-600 mt-1"><b>Correct:</b> "Because X, Y" OR "X, so Y"</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mt-3">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-red-600"><b>Incorrect:</b> "Because I was late, so I missed the bus."</p>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <p class="text-sm text-green-600"><b>Correct:</b> "Because I was late, I missed the bus." OR "I was late, so I missed the bus."</p>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200 mt-3">
+                                <p class="text-sm text-slate-600"><i class="fas fa-info-circle text-yellow-500 mr-1"></i> <b>Rule:</b> Use only ONE connector per cause-effect relationship in a sentence.</p>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'match',
+                        title: "Match Pattern to Example",
+                        rounds: [
+                            { 
+                                q: "Match the sentence structure to its example",
+                                pairs: [
+                                    { left: "Cause-first pattern", right: "Because prices rose, sales fell." },
+                                    { left: "Effect-first pattern", right: "Sales fell because prices rose." },
+                                    { left: "Two-sentence pattern", right: "Prices rose. Consequently, sales fell." },
+                                    { left: "Compound sentence", right: "Prices rose, so sales fell." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Fix the Error",
+                        rounds: [
+                            { 
+                                q: "Which sentence is CORRECTLY structured?", 
+                                opts: [
+                                    { label: "Because it was cold, so I wore a jacket.", icon: "fa-times", correct: false },
+                                    { label: "Because it was cold, I wore a jacket.", icon: "fa-check", correct: true },
+                                    { label: "It was cold, because I wore a jacket.", icon: "fa-times", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Fix: 'The reason I'm calling is because I need help.'", 
+                                opts: [
+                                    { label: "I'm calling because I need help.", icon: "fa-phone", correct: true },
+                                    { label: "The reason I'm calling is because of I need help.", icon: "fa-times", correct: false },
+                                    { label: "Because I'm calling, so I need help.", icon: "fa-exchange-alt", correct: false }
+                                ] 
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Which sentence shows correct cause-effect structure?", opts: ["Because she practiced daily, so she improved.", "She practiced daily because she improved.", "Because she practiced daily, she improved."], a: 2, why: "Uses only one connector ('because') correctly connecting cause (practice) to effect (improvement)." },
+                    { q: "Identify the error: 'Since it was raining, therefore we canceled.'", opts: ["No error", "Missing comma", "Double connector error"], a: 2, why: "'Since' and 'therefore' both indicate cause-effect; use only one." },
+                    { q: "The correct revision of 'The reason was because...' is:", opts: ["The reason was that...", "The reason was due to...", "The reason was since..."], a: 0, why: "'The reason is that...' is the grammatically correct structure." },
+                    { q: "Which is a properly formed compound sentence?", opts: ["He was tired. Because he worked late.", "He worked late, so he was tired.", "Because he worked late, so he was tired."], a: 1, why: "Uses 'so' correctly to join two independent clauses showing cause-effect." },
+                    { q: "Choose the correct two-sentence pattern:", opts: ["The power failed. As a result, computers shut down.", "The power failed because computers shut down.", "Because the power failed, computers shut down."], a: 0, why: "Correctly uses 'As a result' to connect two separate sentences showing cause-effect." }
+                ]
+            },
+            {
+                id: 'complex_relationships',
+                title: 'Complex Relationships',
+                icon: 'ba-sitemap',
+                color: 'red',
+                locked: true,
+                entry: {
+                    title: "Multiple Causes & Effects",
+                    desc: "Express complex relationships with multiple causes, chain reactions, and indirect effects!",
+                    btn: "Learn Complexity ▶"
+                },
+                steps: [
+                    { 
+                        title: "Multiple Causes & Effects", 
+                        icon: "fa-network-wired",
+                        content: `
+                            <div class="bg-red-100 p-4 rounded-xl border-2 border-red-200 mb-3">
+                                <h4 class="font-bold text-red-700 mb-2">Real-World Complexity</h4>
+                                <p class="text-slate-600">Most situations have multiple causes and/or multiple effects</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Multiple causes → One effect:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-red-600 font-bold">Due to</span> bad weather, mechanical problems, <span class="text-red-600 font-bold">and</span> crew shortages, the flight was canceled."</p>
+                                    <p class="text-xs text-slate-400">(Use 'and' to list multiple causes)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">One cause → Multiple effects:</p>
+                                    <p class="text-sm text-slate-600">"The economic crisis <span class="text-red-600 font-bold">led to</span> unemployment, business closures, <span class="text-red-600 font-bold">and</span> reduced consumer spending."</p>
+                                    <p class="text-xs text-slate-400">(Use commas and 'and' to list multiple effects)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Chain reactions:</p>
+                                    <p class="text-sm text-slate-600">"Poor management <span class="text-red-600 font-bold">resulted in</span> low morale, which <span class="text-red-600 font-bold">in turn led to</span> high turnover."</p>
+                                    <p class="text-xs text-slate-400">(One effect becomes the cause of another)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    { 
+                        title: "Signal Words for Complexity", 
+                        icon: "fa-signal",
+                        content: `
+                            <div class="bg-blue-100 p-4 rounded-xl border-2 border-blue-200 mb-3">
+                                <h4 class="font-bold text-blue-700 mb-2">Showing Complex Relationships</h4>
+                                <p class="text-slate-600">Special phrases for intricate cause-effect scenarios</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Partly because / Partly due to:</p>
+                                    <p class="text-sm text-slate-600">"Her success was <span class="text-blue-600 font-bold">partly due to</span> talent and <span class="text-blue-600 font-bold">partly due to</span> hard work."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Not only... but also:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-blue-600 font-bold">Not only did</span> the rain cause flooding, <span class="text-blue-600 font-bold">but it also</span> damaged crops."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">Which in turn / This then:</p>
+                                    <p class="text-sm text-slate-600">"The investment boosted production, <span class="text-blue-600 font-bold">which in turn</span> increased profits."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-700">As well as / In addition to:</p>
+                                    <p class="text-sm text-slate-600">"<span class="text-blue-600 font-bold">In addition to</span> cost savings, the new system improved efficiency."</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'fixer',
+                        title: "Fix the Simplistic Statement",
+                        rounds: [
+                            { q: "Fix this oversimplified cause: <span class='text-red-500'>He failed because he didn't study.</span>", opts: ["He failed partly due to poor preparation and partly due to difficult material.", "He failed because he didn't study and because.", "He failed because no study."], correct: 0 },
+                            { q: "Fix this chain reaction: <span class='text-red-500'>Traffic was bad. People were late.</span>", opts: ["Heavy traffic caused delays, which in turn made people late for work.", "Traffic was bad because people were late.", "Bad traffic so late people."], correct: 0 },
+                            { q: "Fix multiple effects: <span class='text-red-500'>The storm damaged houses.</span>", opts: ["The storm not only damaged houses but also knocked out power and flooded streets.", "The storm damaged houses and so.", "Because the storm, houses damaged."], correct: 0 }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        title: "Build Complex Sentences",
+                        rounds: [
+                            { q: "Build a sentence with multiple causes:", parts: ["Due to", "high costs", "and", "low demand", ", the product was discontinued."] },
+                            { q: "Build a chain reaction sentence:", parts: ["New technology", "increased efficiency", ", which in turn", "reduced expenses", "."] },
+                            { q: "Build with 'not only... but also':", parts: ["The policy", "not only", "saved money", "but also", "improved service", "."] }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Which shows multiple causes correctly?", opts: ["Because of rain and wind, the event was canceled.", "The event was canceled because rain.", "Rain canceled the event so wind."], a: 0, why: "Correctly uses 'and' to connect multiple causes (rain and wind)." },
+                    { q: "'The software update not only fixed bugs ___ improved performance.'", opts: ["but also", "and", "because"], a: 0, why: "'Not only... but also' is the correct paired connector for listing multiple effects." },
+                    { q: "Which phrase indicates a chain reaction?", opts: ["because of", "which in turn", "due to"], a: 1, why: "'Which in turn' shows that one effect becomes the cause of another." },
+                    { q: "'Her success was ___ due to skill ___ due to perseverance.'", opts: ["both/and", "partly/partly", "not only/but also"], a: 1, why: "'Partly... partly...' correctly indicates multiple contributing causes." },
+                    { q: "Choose the best complex relationship sentence:", opts: ["The meeting was long. People were tired.", "The lengthy meeting resulted in fatigue, which then affected decision-making.", "Because the meeting was long, people were tired."], a: 1, why: "Shows a chain reaction: long meeting → fatigue → poor decisions." }
+                ]
+            },
+            {
+                id: 'application',
+                title: 'Real Application',
+                icon: 'fa-star',
+                color: 'green',
+                locked: true,
+                entry: {
+                    title: "Real-World Application",
+                    desc: "Apply cause-effect expressions in academic, professional, and everyday contexts!",
+                    btn: "Apply Now ▶"
+                },
+                steps: [],
+                games: [
+                    {
+                        type: 'match',
+                        title: "Match Context to Expression",
+                        rounds: [
+                            { 
+                                q: "Match the situation to the appropriate cause-effect expression",
+                                pairs: [
+                                    { left: "Academic essay", right: "Consequently, the data suggests..." },
+                                    { left: "Business report", right: "As a result of these factors, profits increased." },
+                                    { left: "Everyday conversation", right: "I'm tired because I didn't sleep well." },
+                                    { left: "News report", right: "The accident occurred due to poor visibility." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        type: 'picker',
+                        title: "Choose for Context",
+                        rounds: [
+                            { 
+                                q: "In a formal business email explaining a delay:", 
+                                opts: [
+                                    { label: "Due to unforeseen circumstances, delivery will be delayed.", icon: "fa-briefcase", correct: true },
+                                    { label: "Stuff happened, so it's gonna be late.", icon: "fa-times", correct: false },
+                                    { label: "Because things, the delivery late.", icon: "fa-exclamation", correct: false }
+                                ] 
+                            },
+                            { 
+                                q: "Explaining to a friend why you're late:", 
+                                opts: [
+                                    { label: "Owing to vehicular congestion, my arrival was impeded.", icon: "fa-car", correct: false },
+                                    { label: "Sorry I'm late - there was a lot of traffic!", icon: "fa-clock", correct: true },
+                                    { label: "Traffic congestion resulted in delayed arrival.", icon: "fa-user-tie", correct: false }
+                                ] 
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "In an academic paper, which is most appropriate?", opts: ["So the experiment showed...", "The experiment didn't work because...", "The results indicate that X; therefore, Y can be inferred."], a: 2, why: "Uses formal academic language ('therefore') and shows logical reasoning." },
+                    { q: "For a technical manual explaining a problem: 'Error messages appear ___ incorrect installation.'", opts: ["because", "as a consequence of", "so"], a: 1, why: "'As a consequence of' is appropriately formal for technical documentation." },
+                    { q: "In casual speech: 'I can't go ___ I have work.'", opts: ["due to the fact that", "because", "as a result of"], a: 1, why: "'Because' is natural and appropriate for everyday conversation." },
+                    { q: "A news headline: 'Power Outage ___ Transformer Failure'", opts: ["because", "caused by", "so"], a: 1, why: "'Caused by' is concise and standard for news headlines explaining causes." },
+                    { q: "Which shows the MOST precise cause-effect relationship?", opts: ["Stuff went wrong with the system.", "System failure occurred following a software update.", "The system didn't work because reasons."], a: 1, why: "Clearly identifies the specific cause (software update) and uses formal language appropriate for professional contexts." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            currentModule: 0,
+            currentQuestion: 0,
+            xp: 0,
+            maxXp: 400,
+            matchSelection: { left: null, right: null, leftVal: null },
+            quizScore: 0,
+            gameProgress: {}
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            renderNavigation();
+            switchTab('basic_connectors');
+        }
+
+        function goBack() {
+            console.log("Back to main menu");
+        }
+
+        // --- NAVIGATION & RENDERING ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            desktopNav.innerHTML = modules.map(createNavItem).join('');
+            mobileNav.innerHTML = modules.map(createNavItemMobile).join('');
+        }
+
+        function createNavItem(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <div id="d-btn-${mod.id}" 
+                     class="sidebar-item w-full text-left px-4 py-3 text-sm text-slate-500 flex items-center ${mod.locked ? 'locked' : ''}" 
+                     ${clickAction}>
+                    <div class="w-8 h-8 rounded-lg bg-${mod.color}-100 flex items-center justify-center mr-3 text-${mod.color}-500">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    ${mod.title}
+                    ${mod.locked ? '<i class="fas fa-lock ml-auto text-slate-300"></i>' : ''}
+                </div>
+            `;
+        }
+
+        function createNavItemMobile(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <button id="m-btn-${mod.id}" 
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border-2 border-slate-200 bg-white text-slate-500 mr-2 flex items-center ${mod.locked ? 'locked opacity-50' : ''}" 
+                        ${clickAction}>
+                    <i class="fas ${mod.icon} mr-2"></i> ${mod.title}
+                </button>
+            `;
+        }
+
+        function switchTab(moduleId) {
+            const modIndex = modules.findIndex(m => m.id === moduleId);
+            if (modules[modIndex].locked) return;
+
+            state.currentModule = modIndex;
+            updateNavigation(moduleId);
+            renderModule(modules[modIndex]);
+        }
+
+        function updateNavigation(activeId) {
+            modules.forEach(mod => {
+                const dBtn = document.getElementById(`d-btn-${mod.id}`);
+                const mBtn = document.getElementById(`m-btn-${mod.id}`);
+                
+                if (mod.id === activeId) {
+                    dBtn?.classList.add('active');
+                    mBtn?.classList.add('border-candy-blue', 'text-candy-blue');
+                } else {
+                    dBtn?.classList.remove('active');
+                    mBtn?.classList.remove('border-candy-blue', 'text-candy-blue');
+                }
+            });
+        }
+
+        function renderModule(module) {
+            const container = document.getElementById('main-content');
+            const stepsHTML = module.steps.length > 0 ? createStepsHTML(module) : '';
+            
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    <!-- ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-${module.color}-50">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-${module.color}-500"></div>
+                        <h2 class="text-4xl md:text-5xl font-black text-slate-800 mb-4 brand-font tracking-tight mt-4">${module.entry.title}</h2>
+                        <p class="text-xl text-slate-600 mb-8 leading-relaxed font-bold">${module.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow')" 
+                                class="bg-${module.color}-500 hover:bg-${module.color}-600 text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition animate-bounce border-b-4 border-${module.color}-700 active:border-b-0 active:translate-y-1">
+                            ${module.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow" class="hidden space-y-12 slide-up">
+                        ${stepsHTML}
+
+                        <!-- GAME ZONE -->
+                        <div class="bg-slate-900 rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12">
+                                <i class="fas fa-gamepad text-9xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center">
+                                <span class="bg-${module.color}-500 w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                ${renderGames(module.games, module.color, module.id)}
+                            </div>
+                        </div>
+
+                        <!-- QUIZ -->
+                        <div class="text-center">
+                            <p class="text-slate-400 font-bold mb-2">Ready to master this level?</p>
+                            <button onclick="startQuiz('${module.id}', '${module.color}')" 
+                                    class="bg-white text-slate-800 border-4 border-slate-200 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-slate-50 transition">
+                                Start Quiz <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-${module.color}-100 p-8 shadow-2xl relative mt-8">
+                                <div id="question-container"></div>
+                            </section>
+                        </div>
+                        <div class="h-20"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createStepsHTML(module) {
+            return `
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    ${module.steps.map((step, index) => `
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-${module.color}-100 hover:border-${module.color}-300 transition group cursor-pointer" 
+                             onclick="revealStepContent(this)">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-${module.color}-100 flex items-center justify-center text-${module.color}-600 text-xl shadow-sm">
+                                    <i class="fas ${step.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-700">${step.title}</h3>
+                            </div>
+                            <div class="tap-hint text-center py-8 text-slate-400 font-bold animate-pulse">
+                                <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                            </div>
+                            <div class="content-reveal hidden fade-in">
+                                ${step.content}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+        function renderGames(games, color, moduleId) {
+            return games.map((game, index) => `
+                <div id="game-container-${index}" class="bg-slate-800 p-6 rounded-2xl border-2 border-slate-700 shadow-lg relative transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                        <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (index + 1)}</h4>
+                        <span id="game-progress-${index}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                            Round 1/${game.rounds.length}
+                        </span>
+                    </div>
+                    ${getGameContent(game, index, color, moduleId)}
+                </div>
+            `).join('');
+        }
+
+        function getGameContent(game, index, color, moduleId) {
+            const gameKey = `${moduleId}-${index}`;
+            const currentRoundIdx = state.gameProgress[gameKey] || 0;
+            
+            if (currentRoundIdx >= game.rounds.length) {
+                return `
+                    <div class="text-center py-8 animate-pop">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Game Complete!</h4>
+                        <p class="text-slate-400">Great practice!</p>
+                        <button onclick="resetGame('${gameKey}', ${index}, '${color}', '${moduleId}')" class="mt-4 text-sm text-slate-500 hover:text-white underline">Play Again</button>
+                    </div>
+                `;
+            }
+
+            const roundData = game.rounds[currentRoundIdx];
+            const roundHTML = generateRoundHTML(game.type, roundData, index, color, gameKey, game.rounds.length);
+            
+            return `
+                <div id="round-content-${gameKey}" class="fade-in">
+                    ${roundHTML}
+                </div>
+            `;
+        }
+
+        function generateRoundHTML(type, data, index, color, gameKey, totalRounds) {
+             if(type === 'picker') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-6 text-lg">${data.q}</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${data.opts.map(opt => `
+                                <button onclick="checkPicker(this, ${opt.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}', '${state.currentModule}')" 
+                                        class="bg-slate-700 p-4 rounded-xl hover:bg-slate-600 transition group relative flex flex-col items-center gap-2 border-2 border-slate-600">
+                                    <i class="fas ${opt.icon} text-3xl text-slate-400 group-hover:text-white transition"></i>
+                                    <span class="text-sm font-bold text-slate-300 group-hover:text-white">${opt.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="picker-feedback mt-4 h-6 text-lg font-bold"></div>
+                    </div>`;
+            } else if (type === 'match') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4 text-lg">${data.q}</p>
+                        <div class="flex justify-between gap-4">
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${data.pairs.map((pair, idx) => `
+                                    <button onclick="handleMatch(this, 'left', ${idx}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn left w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-sm border-2 border-transparent">${pair.left}</button>
+                                `).join('')}
+                            </div>
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${[...data.pairs].sort(() => Math.random() - 0.5).map(pair => `
+                                    <button onclick="handleMatch(this, 'right', '${pair.right}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn right w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-sm border-2 border-transparent" data-val="${pair.right}">${pair.right}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="match-feedback mt-4 font-bold text-green-400 h-8"></div>
+                    </div>`;
+            } else if (type === 'yesno') {
+                return `
+                    <div class="text-center">
+                        <p class="text-2xl font-black text-white mb-6">"${data.q}"</p>
+                        <div class="flex justify-center gap-6">
+                            <button onclick="checkYesNo(this, true, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="yes-btn bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-green-700 active:border-b-0 active:translate-y-1">
+                                YES
+                            </button>
+                            <button onclick="checkYesNo(this, false, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="no-btn bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-red-700 active:border-b-0 active:translate-y-1">
+                                NO
+                            </button>
+                        </div>
+                        <div class="yn-feedback mt-4 h-auto text-lg font-bold text-yellow-300"></div>
+                    </div>`;
+            } else if (type === 'builder') {
+                const shuffled = [...data.parts].sort(() => Math.random() - 0.5);
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4">${data.q}</p>
+                        <div id="build-zone-${index}" class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl p-4 min-h-[60px] flex gap-2 mb-4 flex-wrap justify-center"></div>
+                        <div class="flex gap-2 justify-center flex-wrap">
+                            ${shuffled.map(part => `<button onclick="moveWord(this, 'build-zone-${index}', '${data.parts.join(' ')}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-white text-slate-800 px-4 py-2 rounded-lg font-bold shadow hover:bg-purple-100 transition">${part}</button>`).join('')}
+                        </div>
+                        <div id="build-feedback-build-zone-${index}" class="mt-3 font-bold text-green-400 hidden"></div>
+                    </div>`;
+            } else if (type === 'fixer') {
+                 return `
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-slate-300 mb-4">${data.q}</p>
+                        <div class="flex flex-col gap-3">
+                            ${data.opts.map((opt, idx) => `
+                                <button onclick="checkFixer(this, ${idx}, ${data.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-${color}-500 transition text-lg border-2 border-slate-600">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div class="fixer-feedback mt-4 h-8 text-xl font-bold"></div>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function nextRound(gameKey, gameIndex, color, moduleId) {
+            if (!state.gameProgress[gameKey]) state.gameProgress[gameKey] = 0;
+            state.gameProgress[gameKey]++;
+            
+            const module = modules.find(m => m.id === moduleId) || modules[state.currentModule];
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+            const progressEl = document.getElementById(`game-progress-${gameIndex}`);
+            if(progressEl) {
+                const nextR = Math.min(state.gameProgress[gameKey] + 1, game.rounds.length);
+                if (state.gameProgress[gameKey] < game.rounds.length) {
+                    progressEl.textContent = `Round ${nextR}/${game.rounds.length}`;
+                } else {
+                    progressEl.textContent = "Complete";
+                    progressEl.classList.replace('text-slate-400', 'text-green-400');
+                }
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold ${state.gameProgress[gameKey] >= game.rounds.length ? 'text-green-400' : 'text-slate-400'} bg-slate-900 px-2 py-1 rounded-lg">
+                        ${state.gameProgress[gameKey] >= game.rounds.length ? 'Complete' : `Round ${state.gameProgress[gameKey] + 1}/${game.rounds.length}`}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, module.id)}
+            `;
+        }
+
+        function resetGame(gameKey, gameIndex, color, moduleId) {
+            state.gameProgress[gameKey] = 0;
+            const module = modules.find(m => m.id === moduleId);
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+             container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                        Round 1/${game.rounds.length}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, moduleId)}
+            `;
+        }
+
+
+        // --- INTERACTION HANDLERS ---
+        function revealSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden');
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+
+        function revealStepContent(element) {
+            element.querySelector('.content-reveal').classList.remove('hidden');
+            element.querySelector('.tap-hint').classList.add('hidden');
+        }
+
+        function addXP(amount) {
+            state.xp = Math.min(state.xp + amount, state.maxXp);
+            document.getElementById('xp-bar').style.width = `${(state.xp / state.maxXp) * 100}%`;
+            document.getElementById('xp-text').textContent = `${state.xp} XP`;
+        }
+
+        // --- GAME HANDLERS ---
+        function checkPicker(btn, correct, gameKey, total, idx, color, modId) {
+            const feedback = btn.parentElement.nextElementSibling;
+            if (correct) {
+                btn.classList.add('ring-4', 'ring-green-500', 'bg-green-900');
+                feedback.innerHTML = "<span class='text-green-400'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, modId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-900', 'border-red-500');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                feedback.innerHTML = "<span class='text-red-400'>Try again!</span>";
+            }
+        }
+
+        // FIXED Yes/No function
+        function checkYesNo(btn, choice, correct, txt, gameKey, total, idx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            
+            // Disable both buttons
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.style.pointerEvents = 'none';
+            });
+            
+            // Check if correct
+            if (choice === correct) {
+                btn.classList.remove('bg-green-500', 'bg-red-500');
+                btn.classList.add('bg-green-600');
+                feedback.innerHTML = `<span class='text-green-400'>Correct! <i class='fas fa-check'></i> +10 XP</span>`;
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-600');
+                feedback.innerHTML = `<span class='text-red-400'>${txt || 'Try again!'}</span>`;
+                
+                // Show correct answer
+                const correctBtn = correct ? buttons[0] : buttons[1];
+                correctBtn.classList.add('bg-green-600', 'border-green-300');
+            }
+        }
+
+        function moveWord(btn, zoneId, correctPhrase, gameKey, total, idx, color) {
+            const zone = document.getElementById(zoneId);
+            const feedback = document.getElementById(`build-feedback-${zoneId}`);
+            const moduleId = modules[state.currentModule].id;
+            
+            zone.appendChild(btn);
+            
+            const currentPhrase = Array.from(zone.children).map(c => c.textContent).join(' ');
+            
+            if (currentPhrase === correctPhrase) {
+                feedback.textContent = "Perfect! ✓";
+                feedback.classList.remove('hidden');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else if (currentPhrase.length >= correctPhrase.length) {
+                setTimeout(() => {
+                    Array.from(zone.children).forEach(child => child.parentElement.parentElement.children[2].appendChild(child));
+                    feedback.classList.add('hidden');
+                }, 1000);
+            }
+        }
+
+        function checkFixer(btn, idx, correctIdx, gameKey, total, gameIdx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if(idx === correctIdx) {
+                btn.classList.replace('bg-slate-700', 'bg-green-500');
+                feedback.innerHTML = "<span class='text-green-400'>Perfect! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-500');
+                setTimeout(() => btn.classList.remove('shake', 'bg-red-500'), 500);
+            }
+        }
+
+        function handleMatch(btn, side, value, gameKey, total, gameIdx, color) {
+            btn.classList.add('bg-blue-600', 'border-blue-300');
+            const container = btn.closest('.text-center');
+            const feedback = container.querySelector('.match-feedback');
+            const moduleIndex = state.currentModule;
+            const moduleId = modules[moduleIndex].id;
+            
+            const roundIdx = state.gameProgress[gameKey] || 0;
+            const currentRoundData = modules[moduleIndex].games[gameIdx].rounds[roundIdx];
+
+            if (side === 'left') {
+                if (state.matchSelection.left) state.matchSelection.left.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.left = btn;
+                state.matchSelection.leftVal = currentRoundData.pairs[value].right;
+            } else {
+                if (state.matchSelection.right) state.matchSelection.right.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.right = btn;
+            }
+
+            if (state.matchSelection.left && state.matchSelection.right) {
+                const isMatch = state.matchSelection.right.dataset.val === state.matchSelection.leftVal;
+                
+                if (isMatch) {
+                    state.matchSelection.left.classList.add('opacity-0', 'pointer-events-none');
+                    state.matchSelection.right.classList.add('opacity-0', 'pointer-events-none');
+                    feedback.textContent = "Match!";
+                    addXP(10);
+                    state.matchSelection = { left: null, right: null, leftVal: null };
+                    
+                    const hiddenBtns = container.querySelectorAll('.opacity-0').length;
+                    if(hiddenBtns >= currentRoundData.pairs.length * 2) {
+                        setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+                    }
+                } else {
+                    state.matchSelection.left.classList.add('shake', 'bg-red-500');
+                    state.matchSelection.right.classList.add('shake', 'bg-red-500');
+                    setTimeout(() => {
+                        [state.matchSelection.left, state.matchSelection.right].forEach(b => b?.classList.remove('shake', 'bg-red-500', 'bg-blue-600', 'border-blue-300'));
+                        state.matchSelection = { left: null, right: null, leftVal: null };
+                    }, 500);
+                }
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(moduleId, color) {
+            state.currentQuestion = 0;
+            state.quizScore = 0;
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(moduleId, color);
+        }
+
+        function showQuestion(moduleId, color) {
+            const module = modules.find(m => m.id === moduleId);
+            const question = module.quiz[state.currentQuestion];
+            const container = document.getElementById('question-container');
+            const progress = (state.currentQuestion / 5) * 100;
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Question ${state.currentQuestion + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-${color}-500" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-slate-800 mb-8 leading-snug">${question.q}</p>
+                    <div class="grid gap-4">
+                        ${question.opts.map((option, index) => `
+                            <button onclick="handleAnswer('${moduleId}', ${index}, ${question.a}, '${color}')" 
+                                    class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-100 text-slate-600 font-bold text-lg hover:bg-${color}-50 hover:border-${color}-300 hover:text-${color}-700 transition quiz-opt-btn group">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-200 text-slate-500 text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-${color}-500">${String.fromCharCode(65 + index)}</span>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn" onclick="nextQuestion('${moduleId}', '${color}')" class="hidden mt-8 w-full bg-slate-800 text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(moduleId, selected, correct, color) {
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-quiz-btn');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const module = modules.find(m => m.id === moduleId);
+
+            buttons.forEach(btn => btn.classList.add('pointer-events-none', 'opacity-50'));
+            buttons[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                state.quizScore++;
+                buttons[selected].classList.replace('border-slate-100', 'border-green-500');
+                buttons[selected].classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<div class="p-5 bg-green-50 text-green-800 rounded-2xl border-2 border-green-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-green-500"></i><div>Correct!<br><span class="text-sm font-normal text-green-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                buttons[selected].classList.replace('border-slate-100', 'border-red-500');
+                buttons[selected].classList.add('bg-red-100', 'text-red-800', 'shake');
+                buttons[correct].classList.remove('opacity-50');
+                buttons[correct].classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                feedback.innerHTML = `<div class="p-5 bg-red-50 text-red-800 rounded-2xl border-2 border-red-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-red-500"></i><div>Oops!<br><span class="text-sm font-normal text-red-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (state.currentQuestion === 4) {
+                nextButton.innerHTML = `Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextButton.onclick = checkQuizResults;
+            }
+        }
+
+        function nextQuestion(moduleId, color) {
+            state.currentQuestion++;
+            showQuestion(moduleId, color);
+        }
+
+        function checkQuizResults() {
+            if (state.quizScore >= 3) {
+                document.getElementById('completion-modal').classList.remove('hidden');
+                triggerConfetti();
+                if (state.currentModule < modules.length - 1) {
+                    modules[state.currentModule + 1].locked = false;
+                    renderNavigation();
+                }
+            } else {
+                document.getElementById('quiz-score-display').textContent = state.quizScore;
+                document.getElementById('quiz-failed-modal').classList.remove('hidden');
+            }
+        }
+
+        function retryQuiz() {
+            document.getElementById('quiz-failed-modal').classList.add('hidden');
+            startQuiz(modules[state.currentModule].id, modules[state.currentModule].color);
+        }
+
+        function nextModule() {
+            document.getElementById('completion-modal').classList.add('hidden');
+            if (state.currentModule < modules.length - 1) {
+                switchTab(modules[state.currentModule + 1].id);
+            }
+        }
+
+        // --- VISUAL FX ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = Array.from({ length: 100 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10,
+                r: Math.random() * 6 + 4,
+                c: ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 2
+            }));
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

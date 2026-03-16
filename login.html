@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Club Authentication</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#f0f4ff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:40px 36px;
+  width:420px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.04),0 20px 60px rgba(99,102,241,0.1);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-weight:700;
+  font-size:0.9rem;
+}
+
+.logo-text{
+  font-weight:700;
+  font-size:1.1rem;
+  color:#1e1b4b;
+}
+.logo-text span{
+  font-weight:400;
+  color:#9ca3af;
+  font-size:0.8rem;
+  display:block;
+  margin-top:-1px;
+}
+
+.tabs{
+  display:flex;
+  background:#f5f5ff;
+  border-radius:10px;
+  padding:4px;
+  margin-bottom:28px;
+  gap:2px;
+}
+.tab{
+  flex:1;
+  padding:8px;
+  border:none;
+  background:transparent;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:0.82rem;
+  font-weight:500;
+  color:#6b7280;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.tab.active{
+  background:#fff;
+  color:#6366f1;
+  font-weight:600;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08);
+}
+.tab:hover:not(.active){color:#4f46e5}
+
+.section-title{
+  font-size:1.25rem;
+  font-weight:700;
+  color:#1e1b4b;
+  margin-bottom:3px;
+}
+.section-sub{
+  font-size:0.82rem;
+  color:#9ca3af;
+  margin-bottom:22px;
+}
+
+.field{margin-bottom:13px}
+.field label{
+  display:block;
+  font-size:0.77rem;
+  font-weight:600;
+  color:#374151;
+  margin-bottom:5px;
+}
+input{
+  width:100%;
+  padding:11px 14px;
+  border:1.5px solid #e5e7eb;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:0.87rem;
+  color:#111827;
+  outline:none;
+  background:#fafafa;
+  transition:all 0.2s ease;
+}
+input:focus{
+  border-color:#6366f1;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.1);
+}
+input::placeholder{color:#d1d5db}
+
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;
+  margin-top:6px;
+  box-shadow:0 4px 12px rgba(99,102,241,0.25);
+}
+
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(99,102,241,0.35)}
+.btn-primary:active{transform:translateY(0)}
+
+.btn-outline{
+  background:#fff;
+  color:#6366f1;
+  border:1.5px solid #e0e0f7;
+  margin-top:6px;
+  font-size:0.82rem;
+}
+
+
+.btn-outline:hover{background:#f5f5ff;border-color:#6366f1}
+
+hr{border:none;border-top:1px solid #f3f4f6;margin:18px 0}
+
+.hidden{display:none}
+.panel{animation:fadeUp 0.28s ease both}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+select{
+  width:100%;
+  padding:11px 14px;
+  border:1.5px solid #e5e7eb;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:0.87rem;
+  color:#111827;
+  outline:none;
+  background:#fafafa;
+  transition:all 0.2s ease;
+}
+
+select:focus{
+  border-color:#6366f1;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.1);
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+  <div class="logo">
+    <div class="logo-icon">JK</div>
+    <div class="logo-text">Jeevan Kaushal <span>Student Portal</span></div>
+  </div>
+
+  <div class="tabs">
+    <button onclick="showLogin()" class="tab active" id="tab-login">Login</button>
+    <button onclick="showRegister()" class="tab" id="tab-register">Register</button>
+    <button onclick="showForgot()" class="tab" id="tab-forgot">Forgot</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="panel">
+    <div class="section-title">Welcome back 👋</div>
+    <div class="section-sub">Sign in to your account</div>
+    <div class="field"><label>Roll Number</label><input id="loginRoll" placeholder="e.g. XXJRAAAAAA"></div>
+    <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter your password"></div>
+    <button onclick="loginUser()" class="btn btn-primary">Sign In</button>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerBox" class="hidden panel">
+    <div class="section-title">Create account ✨</div>
+    <div class="section-sub">Join us to enhance your talks</div>
+    <div class="field"><label>Full Name</label><input id="regName" placeholder="Your full name"></div>
+    <div class="field"><label>Roll Number</label><input id="regRoll" placeholder="e.g. XXJRXXXXXX"></div>
+   <div class="field">
+<label>Department</label>
+<select id="regDept">
+<option value="">Select Department</option>
+<option value="CSE">CSE</option>
+<option value="CSM">CSM</option>
+<option value="ECE">ECE</option>
+<option value="EEE">EEE</option>
+<option value="CSD">CSD</option>
+<option value="IT">IT</option>
+</select>
+</div>
+    <div class="field"><label>Email</label><input id="regEmail" placeholder="yourname@gmail.com"></div>
+    <div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="Create a password"></div>
+    <div class="field"><label>Confirm Password</label><input id="regConfirmPassword" type="password" placeholder="Re-enter your password"></div>
+    <button onclick="sendRegistrationOTP()" class="btn btn-outline">Send OTP to Email</button>
+    <hr>
+    <div class="field"><label>OTP Code</label><input id="regOtp" placeholder="Enter 6-digit OTP"></div>
+    <button onclick="verifyRegister()" class="btn btn-primary">Verify & Register</button>
+  </div>
+
+  <!-- FORGOT PASSWORD -->
+  <div id="forgotBox" class="hidden panel">
+    <div class="section-title">Reset password 🔑</div>
+    <div class="section-sub">We'll send an OTP to your email</div>
+    <div class="field"><label>Roll Number</label><input id="fpRoll" placeholder="e.g. XXJRXXXXXX"></div>
+    <button onclick="sendForgotOTP()" class="btn btn-outline">Send OTP</button>
+    <hr>
+    <div class="field"><label>OTP Code</label><input id="fpOtp" placeholder="Enter 6-digit OTP"></div>
+    <div class="field"><label>New Password</label><input id="fpNewPass" type="password" placeholder="Enter new password"></div>
+    <button onclick="resetPassword()" class="btn btn-primary">Reset Password</button>
+  </div>
+
+</div>
+
+<script>
+
+const API="https://jeevankaushal-backend.onrender.com/api/v1"
+
+function setTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))
+  document.getElementById('tab-'+id).classList.add('active')
+}
+
+function showLogin(){
+  setTab('login')
+  loginBox.className='panel'
+  registerBox.className='hidden'
+  forgotBox.className='hidden'
+}
+
+function showRegister(){
+  setTab('register')
+  registerBox.className='panel'
+  loginBox.className='hidden'
+  forgotBox.className='hidden'
+}
+
+function showForgot(){
+  setTab('forgot')
+  forgotBox.className='panel'
+  loginBox.className='hidden'
+  registerBox.className='hidden'
+}
+
+async function loginUser(){
+const roll=document.getElementById("loginRoll").value.toUpperCase()
+const password=document.getElementById("loginPassword").value
+const res=await fetch(`${API}/login`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({loginIdentifier:roll,password:password})
+})
+const data=await res.json()
+if(res.ok){
+localStorage.setItem("jwt_token",data.token)
+localStorage.setItem("rollNo",data.user.loginIdentifier)
+localStorage.setItem("user_data",JSON.stringify(data.user))
+window.location.href="index.html"
+}else{alert("Invalid credentials")}
+}
+
+async function sendRegistrationOTP(){
+
+const email=document.getElementById("regEmail").value
+const roll=document.getElementById("regRoll").value.toUpperCase()
+const password=document.getElementById("regPassword").value
+const confirmPassword=document.getElementById("regConfirmPassword").value
+
+if(!validatePassword(password)){
+alert("Password must contain:\n• Minimum 8 characters\n• One capital letter\n• One number\n• One symbol")
+return
+}
+
+if(password!==confirmPassword){
+alert("Passwords do not match")
+return
+}
+
+const res=await fetch(`${API}/otp/send`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({email:email,loginIdentifier:roll})
+})
+
+const data=await res.json()
+alert(data.message || data.error)
+
+}
+function validatePassword(password){
+
+const regex=/^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/
+
+return regex.test(password)
+
+}
+async function verifyRegister(){
+  
+
+const password = document.getElementById("regPassword").value
+const confirmPassword = document.getElementById("regConfirmPassword").value
+
+if(!validatePassword(password)){
+alert("Password must contain:\n• Minimum 8 characters\n• One capital letter\n• One number\n• One symbol")
+return
+}
+
+if(password !== confirmPassword){
+alert("Passwords do not match")
+return
+}
+
+const payload={
+name:document.getElementById("regName").value,
+rollNo:document.getElementById("regRoll").value.toUpperCase(),
+department:document.getElementById("regDept").value,
+email:document.getElementById("regEmail").value,
+hashedPassword:password,
+otp:document.getElementById("regOtp").value
+}
+const res=await fetch(`${API}/register`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+})
+const data=await res.json()
+if(res.ok){alert("Registration Successful");showLogin()}
+else{alert(data.error)}
+}
+
+async function sendForgotOTP(){
+const roll=document.getElementById("fpRoll").value.toUpperCase()
+const res=await fetch(`${API}/otp/send`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({loginIdentifier:roll})
+})
+const data=await res.json()
+alert(data.message || data.error)
+}
+
+async function resetPassword(){
+const roll=document.getElementById("fpRoll").value.toUpperCase()
+const otp=document.getElementById("fpOtp").value
+const newPass=document.getElementById("fpNewPass").value
+const res=await fetch(`${API}/password/reset`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({rollNo:roll,otp:otp,newPassword:newPass})
+})
+const data=await res.json()
+if(res.ok){
+alert("Password reset successful. Please login again.")
+document.getElementById("fpOtp").value=""
+document.getElementById("fpNewPass").value=""
+showLogin()
+}else{alert(data.message || "Reset failed")}
+}
+
+</script>
+</body>
+</html>

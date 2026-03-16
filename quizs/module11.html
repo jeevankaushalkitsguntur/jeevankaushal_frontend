@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 11: Advanced Communication Skills</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../js/api-glue.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'cyan': '#06b6d4',
+                            'teal': '#14b8a6',
+                            'orange': '#f97316',
+                            'amber': '#f59e0b',
+                            'rose': '#f43f5e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'violet': '#8b5cf6', 'violet-dark': '#6d28d9',
+                            'fuchsia': '#d946ef',
+                            'green': '#22c55e',
+                            'red': '#ef4444',
+                        },
+                    },
+                    animation: {
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slideUp': 'slideUp 0.3s ease-out',
+                        'flip': 'flip 0.6s',
+                    },
+                    keyframes: {
+                        'pop': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'slideUp': {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #1e293b;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%); /* Violet Tint */
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-3d {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-3d:active {
+            transform: scale(0.98);
+        }
+
+        /* Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-purple selection:text-white">
+
+    <!-- Header -->
+    <header class="h-20 bg-white/90 backdrop-blur-md border-b-4 border-candy-purple/20 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-4">
+            <button onclick="handleBack()" class="w-12 h-12 rounded-2xl bg-white hover:bg-purple-50 flex items-center justify-center text-slate-600 border-2 border-slate-200 shadow-sm active:translate-y-1 transition-all group">
+               <a href="../index.html"><i class="fas fa-arrow-left text-xl group-hover:scale-110 transition-transform"></i></a>
+            </button>
+            
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-candy-purple to-candy-violet flex items-center justify-center text-white font-bold shadow-lg animate-float">
+                    <i class="fas fa-brain text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-slate-800 text-xl tracking-wide brand-font leading-none">
+                        MODULE <span class="text-candy-purple">ELEVEN</span>
+                    </h1>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Advanced Skills</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow overflow-y-auto relative scroll-smooth p-4 md:p-8">
+        <div class="max-w-4xl mx-auto min-h-full pb-20">
+            
+            <!-- HOME SCREEN -->
+            <div id="home-screen" class="animate-pop space-y-10">
+                
+                <!-- Welcome Banner -->
+                <div class="relative bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl border-4 border-white overflow-hidden text-center group">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-candy-purple/10 to-candy-violet/10"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block py-2 px-6 rounded-full bg-candy-purple text-white text-sm font-black uppercase tracking-widest mb-6 shadow-lg transform -rotate-2">Topics 33-35</span>
+                        <h2 class="text-5xl md:text-6xl font-black text-slate-800 mb-6 brand-font tracking-tight">
+                            Advanced <span class="text-transparent bg-clip-text bg-gradient-to-r from-candy-purple to-candy-fuchsia">Communication</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto font-bold leading-relaxed">
+                            Welcome, Sam! Master the art of expressing opinions, logical cause & effect, and building confidence.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Study Card -->
+                    <div onclick="showStudy()" class="card-3d bg-white p-8 rounded-[2rem] shadow-xl border-4 border-white cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white to-candy-purple/5"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-purple to-candy-fuchsia text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-slate-800 mb-3 brand-font">Advanced Concepts</h3>
+                            <p class="text-slate-500 font-bold mb-8 text-lg">Modals (Would/Could have), Connectors, and Thinking in English.</p>
+                            <div class="mt-auto flex items-center text-candy-purple font-black text-lg">
+                                Open Module <i class="fas fa-arrow-right ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card -->
+                    <div onclick="startQuiz()" class="card-3d bg-slate-800 p-8 rounded-[2rem] shadow-xl border-4 border-slate-700 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-candy-violet to-candy-purple text-white flex items-center justify-center text-4xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-3 brand-font">Expert Quiz</h3>
+                            <p class="text-slate-400 font-bold mb-8 text-lg">10 challenging questions on nuance and logic. Pass: 7/10.</p>
+                            <div class="mt-auto flex items-center text-candy-violet font-black text-lg">
+                                Start Quiz <i class="fas fa-play ml-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDY SCREEN -->
+            <div id="study-screen" class="hidden animate-pop space-y-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black text-slate-800 brand-font">Study Materials</h2>
+                    <p class="text-slate-600 font-black mt-2">Module 11 Notes</p>
+                </div>
+
+                <!-- Topic 33: Opinions & Possibilities -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-purple/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-purple text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">33. Past Possibilities</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-6">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <!-- Could Have -->
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                                <p class="text-xs uppercase font-bold text-purple-400 mb-1">Ability (Unused)</p>
+                                <h4 class="font-black text-purple-800 text-lg mb-2">Could have</h4>
+                                <p class="text-slate-700 font-bold text-sm">"I <span class="text-purple-600">could have</span> won, but I didn't try."</p>
+                            </div>
+                             <!-- Would Have -->
+                             <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                                <p class="text-xs uppercase font-bold text-purple-400 mb-1">Willingness (Past)</p>
+                                <h4 class="font-black text-purple-800 text-lg mb-2">Would have</h4>
+                                <p class="text-slate-700 font-bold text-sm">"I <span class="text-purple-600">would have</span> called, but I had no signal."</p>
+                            </div>
+                             <!-- Might Have -->
+                             <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                                <p class="text-xs uppercase font-bold text-purple-400 mb-1">Possibility</p>
+                                <h4 class="font-black text-purple-800 text-lg mb-2">Might have</h4>
+                                <p class="text-slate-700 font-bold text-sm">"She <span class="text-purple-600">might have</span> missed the bus."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 34: Cause & Effect -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-violet/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-violet text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">34. Cause & Effect</h3>
+                    </div>
+                    
+                    <div class="p-8 space-y-4">
+                        <div class="bg-white p-4 rounded-xl border-l-4 border-violet-400 shadow-sm flex flex-col md:flex-row gap-4 items-center">
+                            <div class="text-center md:text-left flex-1">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Reason</p>
+                                <p class="font-black text-slate-800">It was raining.</p>
+                            </div>
+                            <div class="bg-violet-100 text-violet-700 px-3 py-1 rounded-lg font-bold text-sm">
+                                Therefore / Consequently
+                            </div>
+                            <div class="text-center md:text-right flex-1">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Result</p>
+                                <p class="font-black text-slate-800">We stayed inside.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-l-4 border-violet-400 shadow-sm flex flex-col md:flex-row gap-4 items-center">
+                            <div class="text-center md:text-left flex-1">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Result</p>
+                                <p class="font-black text-slate-800">We stayed inside.</p>
+                            </div>
+                            <div class="bg-violet-100 text-violet-700 px-3 py-1 rounded-lg font-bold text-sm">
+                                Because / Due to
+                            </div>
+                            <div class="text-center md:text-right flex-1">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Reason</p>
+                                <p class="font-black text-slate-800">the rain.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 35: Confidence -->
+                <div class="bg-white rounded-[2rem] shadow-lg border-4 border-white overflow-hidden">
+                    <div class="p-8 bg-gradient-to-r from-candy-fuchsia/10 to-transparent border-b border-slate-100 flex items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-candy-fuchsia text-white flex items-center justify-center text-xl mr-4 shadow-md">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800">35. Confidence Building</h3>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Card 1 -->
+                            <div class="flip-card w-full h-48" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front bg-fuchsia-50 border-2 border-fuchsia-100">
+                                        <h4 class="font-black text-slate-800 text-xl mb-2">Think in English</h4>
+                                        <p class="text-slate-500 font-bold">Stop translating in your head.</p>
+                                        <p class="text-fuchsia-400 text-xs font-black mt-4 uppercase tracking-widest">Tap for Tip</p>
+                                    </div>
+                                    <div class="flip-card-back bg-gradient-to-br from-candy-fuchsia to-purple-500 text-white shadow-xl">
+                                        <p class="font-bold text-lg leading-relaxed">"Name objects around you directly in English. Don't think 'Kitaab' -> 'Book'. Just see the object and think 'Book'."</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="flip-card w-full h-48" onclick="this.classList.toggle('flipped')">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front bg-purple-50 border-2 border-purple-100">
+                                        <h4 class="font-black text-slate-800 text-xl mb-2">Shadowing</h4>
+                                        <p class="text-slate-500 font-bold">Improve fluency and accent.</p>
+                                        <p class="text-purple-400 text-xs font-black mt-4 uppercase tracking-widest">Tap for Tip</p>
+                                    </div>
+                                    <div class="flip-card-back bg-gradient-to-br from-candy-purple to-violet-500 text-white shadow-xl">
+                                        <p class="font-bold text-lg leading-relaxed">"Listen to a native speaker audio and repeat immediately after them, mimicking their speed and tone."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-10"></div>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quiz-screen" class="hidden w-full mt-4">
+                <!-- Header Info -->
+                <div class="flex justify-between items-end mb-6 bg-white p-4 rounded-2xl shadow-sm border-2 border-purple-100">
+                    <div>
+                        <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Question</span>
+                        <p class="text-3xl font-black text-candy-purple"><span id="q-current">1</span><span class="text-lg text-slate-300 font-bold">/10</span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Score</div>
+                        <div class="bg-purple-50 px-4 py-2 rounded-xl font-black text-candy-purple text-xl" id="score-display">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white h-4 rounded-full mb-8 overflow-hidden shadow-inner border border-white">
+                    <div id="progress-bar" class="bg-gradient-to-r from-candy-purple to-candy-fuchsia h-full rounded-full transition-all duration-500 relative" style="width: 10%">
+                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative min-h-[450px] flex flex-col animate-pop">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <span id="q-category" class="inline-block py-2 px-4 rounded-xl bg-purple-50 text-purple-600 text-xs font-black uppercase tracking-wider mb-6">Topic</span>
+                        <h3 id="q-text" class="text-2xl md:text-3xl font-black text-slate-800 leading-snug mb-8">Question loading...</h3>
+
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback Area -->
+                    <div id="feedback-area" class="hidden p-6 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between animate-slideUp">
+                        <p class="font-bold text-slate-600 pl-2">Answer selected.</p>
+                        <button onclick="nextQuestion()" class="bg-slate-800 text-white px-8 py-3 rounded-2xl font-black hover:bg-black transition shadow-lg active:scale-95">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="result-screen" class="hidden w-full text-center pt-10 animate-pop">
+                <div id="result-icon" class="w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2 id="result-title" class="text-4xl font-black text-slate-800 mb-2 brand-font">Quiz Completed!</h2>
+                <p id="result-message" class="text-lg text-slate-500 font-bold mb-10">Here is your result.</p>
+
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border-4 border-white mb-10 relative overflow-hidden max-w-sm mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-candy-purple to-candy-fuchsia"></div>
+                    <div class="text-sm text-slate-400 font-black uppercase tracking-widest mb-2">Your Score</div>
+                    <div class="text-7xl font-black text-slate-800 mb-6 tracking-tight"><span id="final-score">0</span><span class="text-3xl text-slate-300">/10</span></div>
+                    <div id="pass-fail-badge" class="inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30">PASSED</div>
+                </div>
+
+                <div class="flex gap-4 max-w-sm mx-auto">
+                    <button onclick="goHome()" class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black border-2 border-slate-200 hover:bg-slate-50 transition text-lg shadow-sm">Home</button>
+                    <button id="result-action-btn" onclick="startQuiz()" class="flex-1 bg-gradient-to-r from-candy-purple to-candy-fuchsia text-white py-4 rounded-2xl font-black shadow-xl shadow-candy-purple/30 hover:scale-105 transition text-lg">Try Again</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WRONG ANSWER MODAL -->
+    <div id="wrong-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl animate-pop border-8 border-candy-red/10 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-candy-red/10 rounded-full blur-2xl"></div>
+            <div class="w-20 h-20 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-4xl mx-auto mb-6 relative z-10 animate-bounce">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3 class="text-3xl font-black text-center text-slate-800 mb-3 brand-font relative z-10">Not Quite!</h3>
+            <p class="text-center text-slate-500 mb-8 font-bold text-lg relative z-10">Here is why the correct answer is right:</p>
+            <div class="bg-purple-50 p-6 rounded-3xl border-2 border-purple-100 mb-8 relative z-10">
+                <p id="explanation-text" class="text-purple-900 font-bold leading-relaxed text-lg"></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 rounded-2xl bg-slate-800 text-white font-black text-lg hover:bg-black transition shadow-xl relative z-10 active:scale-95">Got it, continue</button>
+        </div>
+    </div>
+
+    <script>
+        // --- MODULE 11 QUESTIONS ---
+        const questions = [
+            {
+                q: "Complete: 'I didn't study for the test. I ______ passed.'",
+                options: ["would have", "couldn't have", "should have", "must have"],
+                correct: 1,
+                topic: "Modals of Possibility",
+                explanation: "'Couldn't have' expresses impossibility in the past. Without studying, passing was impossible."
+            },
+            {
+                q: "Complete: 'If I had known you were coming, I ______ baked a cake.'",
+                options: ["will have", "would have", "can have", "did have"],
+                correct: 1,
+                topic: "Modals (Conditionals)",
+                explanation: "Third conditional structure: If + past perfect ... would have + past participle."
+            },
+            {
+                q: "Select the logical connector: 'It rained heavily; ______, the match was cancelled.'",
+                options: ["because", "however", "therefore", "although"],
+                correct: 2,
+                topic: "Cause & Effect",
+                explanation: "'Therefore' introduces a result or consequence of the previous statement."
+            },
+            {
+                q: "Which sentence expresses a possibility in the past?",
+                options: ["He might have missed the bus.", "He will miss the bus.", "He must miss the bus.", "He can miss the bus."],
+                correct: 0,
+                topic: "Modals of Possibility",
+                explanation: "'Might have' + past participle is used to guess about past possibilities."
+            },
+            {
+                q: "What is 'Shadowing' in language learning?",
+                options: ["Writing in the dark.", "Listening and repeating immediately.", "Reading silently.", "Translating word for word."],
+                correct: 1,
+                topic: "Confidence Building",
+                explanation: "Shadowing involves mimicking a native speaker's audio almost simultaneously to improve flow and accent."
+            },
+            {
+                q: "Complete: 'The car broke down ______ the engine overheating.'",
+                options: ["because", "due to", "since", "so"],
+                correct: 1,
+                topic: "Cause & Effect",
+                explanation: "'Due to' is followed by a noun phrase ('the engine overheating'). 'Because' is usually followed by a clause."
+            },
+            {
+                q: "Strategy: How can you stop translating in your head?",
+                options: ["Use a dictionary more.", "Label objects directly in English.", "Speak slower.", "Memorize grammar rules."],
+                correct: 1,
+                topic: "Confidence Building",
+                explanation: "Associating objects directly with their English names helps bypass your native language."
+            },
+            {
+                q: "Complete: 'She isn't answering. She ______ fallen asleep.'",
+                options: ["should have", "must have", "will have", "would have"],
+                correct: 1,
+                topic: "Modals of Deduction",
+                explanation: "'Must have' is used when we are almost certain about a past deduction."
+            },
+            {
+                q: "Complete: 'I ______ helped you if you had asked me.'",
+                options: ["could have", "can have", "will have", "may have"],
+                correct: 0,
+                topic: "Modals (Conditionals)",
+                explanation: "'Could have' expresses the ability to do something in the past that didn't happen."
+            },
+            {
+                q: "Which word signals a reason?",
+                options: ["Consequently", "As a result", "Because", "Therefore"],
+                correct: 2,
+                topic: "Cause & Effect",
+                explanation: "'Because' introduces the cause or reason."
+            }
+        ];
+
+        // --- GAME STATE ---
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let score = 0;
+        const PASS_SCORE = 7;
+
+        // --- LOGIC ---
+        function handleBack() {
+            if (!document.getElementById('home-screen').classList.contains('hidden')) {
+                location.reload(); 
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            hideAll();
+            document.getElementById('home-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStudy() {
+            hideAll();
+            document.getElementById('study-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            hideAll();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Randomize
+            currentQuiz = [...questions].sort(() => 0.5 - Math.random());
+            
+            currentIndex = 0;
+            score = 0;
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function hideAll() {
+            ['home-screen', 'study-screen', 'quiz-screen', 'result-screen'].forEach(id => 
+                document.getElementById(id).classList.add('hidden')
+            );
+        }
+
+        function loadQuestion() {
+            const qData = currentQuiz[currentIndex];
+            
+            document.getElementById('q-current').innerText = currentIndex + 1;
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('q-category').innerText = qData.topic;
+            document.getElementById('progress-bar').style.width = `${((currentIndex) / 10) * 100}%`;
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-6 rounded-2xl border-2 border-slate-100 font-bold text-slate-600 hover:bg-purple-50 hover:border-purple-200 transition-all active:scale-[0.98] group flex items-center text-lg shadow-sm";
+                btn.onclick = () => checkAnswer(idx);
+                
+                const letter = String.fromCharCode(65 + idx);
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mr-5 group-hover:bg-candy-purple group-hover:text-white transition-colors font-black shadow-inner">${letter}</span>
+                    <span class="flex-grow">${opt}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx) {
+            const qData = currentQuiz[currentIndex];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.onclick = null;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            if (selectedIdx === qData.correct) {
+                score++;
+                updateScoreUI();
+                styleButton(buttons[selectedIdx], 'green');
+                showFeedback('Correct!', 'green');
+            } else {
+                styleButton(buttons[selectedIdx], 'red');
+                styleButton(buttons[qData.correct], 'green');
+                showWrongModal(qData.explanation);
+                showFeedback('Wrong Answer', 'red');
+            }
+        }
+
+        function styleButton(btn, color) {
+            btn.classList.remove('opacity-50', 'border-slate-100');
+            const colors = color === 'green' ? ['bg-green-50', 'border-green-400', 'text-green-800', 'bg-green-500'] : ['bg-red-50', 'border-red-400', 'text-red-800', 'bg-red-500'];
+            btn.classList.add(colors[0], colors[1], colors[2]);
+            btn.querySelector('span:first-child').classList.replace('bg-slate-100', colors[3]);
+            btn.querySelector('span:first-child').classList.replace('text-slate-500', 'text-white');
+        }
+
+        function showFeedback(msg, color) {
+            const feedback = document.getElementById('feedback-area');
+            feedback.classList.remove('hidden');
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('final-score');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+            const badge = document.getElementById('pass-fail-badge');
+            const icon = document.getElementById('result-icon');
+            const actionBtn = document.getElementById('result-action-btn');
+
+            let tempScore = 0;
+            const interval = setInterval(() => {
+                scoreDisplay.innerText = tempScore;
+                if (tempScore >= score) clearInterval(interval);
+                tempScore++;
+            }, 100);
+
+            if (score >= PASS_SCORE) {
+                title.innerText = "Outstanding, Sam!";
+                title.className = "text-4xl font-black text-candy-green mb-2 brand-font";
+                msg.innerText = "You've mastered Advanced Communication Skills!";
+                badge.innerText = "PASSED";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-green text-white shadow-lg shadow-candy-green/30 animate-pulse";
+                icon.className = "w-32 h-32 rounded-full bg-candy-green/10 text-candy-green flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white animate-bounce";
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                
+                actionBtn.innerHTML = 'Complete Course <i class="fas fa-check-circle ml-2"></i>';
+                actionBtn.classList.replace('from-candy-purple', 'from-candy-blue');
+                actionBtn.classList.replace('to-candy-fuchsia', 'to-candy-teal');
+                actionBtn.onclick = () => {
+                    alert("Congratulations on finishing Module 11! Keep practicing to maintain your fluency.");
+                    goHome();
+                };
+            } else {
+                title.innerText = "Keep Learning, Sam";
+                title.className = "text-4xl font-black text-slate-800 mb-2 brand-font";
+                msg.innerText = "Review the 'Advanced Concepts' section and try again.";
+                badge.innerText = "NEEDS PRACTICE";
+                badge.className = "inline-block px-6 py-3 rounded-2xl font-black text-sm bg-candy-red text-white shadow-lg shadow-candy-red/30";
+                icon.className = "w-32 h-32 rounded-full bg-candy-red/10 text-candy-red flex items-center justify-center text-6xl mx-auto mb-8 shadow-sm border-8 border-white";
+                icon.innerHTML = '<i class="fas fa-redo"></i>';
+                
+                actionBtn.innerHTML = 'Try Again';
+                actionBtn.onclick = () => startQuiz();
+            }
+        }
+        function finishModule() {
+    triggerConfetti();
+
+    // 8.3% for Module 1. 
+    // For Module 2, you would send 16.6%, and so on.
+    syncProgress(90.0); 
+
+    setTimeout(() => { 
+        window.location.href = '../index.html'; 
+    }, 2500);
+}
+
+        function updateScoreUI() {
+            document.getElementById('score-display').innerText = score;
+        }
+
+        function showWrongModal(text) {
+            document.getElementById('explanation-text').innerText = text;
+            document.getElementById('wrong-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('wrong-modal').classList.add('hidden');
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

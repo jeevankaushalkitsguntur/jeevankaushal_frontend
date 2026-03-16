@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obligation & Necessity Master Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy': {
+                            'blue': '#3b82f6', 'blue-dark': '#1d4ed8',
+                            'teal': '#14b8a6', 'teal-dark': '#0f766e',
+                            'pink': '#ec4899', 'pink-dark': '#be185d',
+                            'orange': '#f97316', 'orange-dark': '#c2410c',
+                            'yellow': '#eab308', 'yellow-dark': '#854d0e',
+                            'purple': '#a855f7', 'purple-dark': '#7e22ce',
+                            'green': '#22c55e', 'green-dark': '#15803d',
+                            'red': '#ef4444', 'red-dark': '#b91c1c',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        'pop': { '0%': { transform: 'scale(0.8)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        :root { --transition: 0.2s ease; --shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
+        body { font-family: 'Nunito', sans-serif; color: #1e293b; }
+        h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 
+            10%, 90% { transform: translate3d(-1px, 0, 0); } 
+            20%, 80% { transform: translate3d(2px, 0, 0); } 
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+            40%, 60% { transform: translate3d(4px, 0, 0); } 
+        }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 4px solid rgba(255, 255, 255, 0.5); border-radius: 1.5rem; box-shadow: var(--shadow); }
+        
+        .sidebar-item { transition: all var(--transition); border-radius: 12px; margin-bottom: 8px; border-left: 5px solid transparent; font-weight: 800; cursor: pointer; }
+        .sidebar-item:hover:not(.locked) { transform: translateX(4px); background-color: #e0f2fe; } 
+        .sidebar-item.active { background-color: #e0f2fe; border-left-color: #3b82f6; color: #1d4ed8; } 
+        .sidebar-item.locked { opacity: 0.6; cursor: not-allowed; filter: grayscale(100%); }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #60a5fa, #2563eb); border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: #eff6ff; }
+
+        .img-container {
+            width: 100%;
+            height: 160px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .img-container:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden selection:bg-candy-yellow selection:text-white bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 font-bold">
+
+    <!-- Header -->
+    <header class="h-16 bg-white/95 backdrop-blur border-b-4 border-blue-200 flex items-center justify-between px-4 z-20 shadow-sm shrink-0">
+        <div class="flex items-center space-x-3">
+            <button onclick="goBack()" class="w-10 h-10 rounded-xl bg-blue-50 hover:bg-blue-100 flex items-center justify-center text-blue-600 transition shadow-sm border-2 border-blue-200 active:scale-95 mr-2">
+                <a href="../../index.html"><i class="fas fa-arrow-left"></i> </button></a>
+            </button>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-candy-blue to-candy-purple flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fas fa-gavel text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-slate-800 text-lg tracking-wide brand-font">
+                    OBLIGATION & NECESSITY <span class="text-candy-blue text-xs ml-1 bg-blue-100 px-2 py-1 rounded-lg">MASTER CLASS</span>
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 bg-blue-50 px-4 py-2 rounded-full border-2 border-blue-200 shadow-inner">
+            <span class="text-sm text-blue-900 font-bold hidden sm:inline mr-2">Welcome, folks!</span>
+            <div class="w-24 h-3 bg-blue-200 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-candy-blue to-candy-purple transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="xp-text" class="text-sm text-blue-700 font-black font-mono">0 XP</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-grow overflow-hidden relative">
+        <aside class="hidden md:flex flex-col w-64 bg-white/90 backdrop-blur border-r border-blue-100 shrink-0 overflow-y-auto">
+            <div class="p-6">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 pl-1">Modules</h2>
+                <nav class="space-y-2" id="desktop-nav"></nav>
+            </div>
+        </aside>
+
+        <div class="md:hidden absolute top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-blue-100 z-10 overflow-x-auto scroll-hide shadow-md p-2">
+            <div class="flex space-x-2 min-w-max" id="mobile-nav"></div>
+        </div>
+
+        <main class="flex-grow overflow-y-auto relative scroll-smooth pt-16 md:pt-0" id="main-content"></main>
+
+        <!-- Modals -->
+        <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-green-100 animate-pop">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-5xl bounce-slow shadow-inner border-4 border-green-200">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 id="completion-title" class="text-3xl font-black text-slate-800 mb-2 brand-font">Module Complete!</h3>
+                <p id="completion-msg" class="text-slate-500 mb-8 font-bold text-lg">Great job, folks! You've unlocked the next level.</p>
+                <button id="completion-btn" onclick="nextModule()" class="w-full py-4 rounded-2xl bg-candy-green hover:bg-candy-green-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-green-800 active:border-b-0 active:translate-y-1">Next Module <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+        <div id="quiz-failed-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+            <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border-8 border-red-100 animate-pop">
+                <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500 text-5xl bounce-slow shadow-inner border-4 border-red-200"><i class="fas fa-heart-crack"></i></div>
+                <h3 class="text-3xl font-black text-slate-800 mb-2 brand-font">Not Quite...</h3>
+                <p class="text-slate-500 mb-4 font-bold text-lg">You got <span id="quiz-score-display">0</span>/5</p>
+                <button onclick="retryQuiz()" class="w-full py-4 rounded-2xl bg-candy-red hover:bg-candy-red-dark text-white font-extrabold text-xl shadow-xl transition active:scale-95 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 mb-3">Try Again <i class="fas fa-redo ml-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // --- DATA STRUCTURE: Obligation & Necessity ---
+        const modules = [
+            {
+                id: 'mod_have_to',
+                title: '1. Have to / Has to',
+                icon: 'fa-clipboard-list',
+                color: 'blue',
+                locked: false,
+                entry: {
+                    title: "The Rules",
+                    desc: "Express external obligation (laws, rules) using Have to and Has to.",
+                    btn: "Follow Rules ▶"
+                },
+                steps: [
+                    { 
+                        title: "External Obligation", 
+                        icon: "fa-gavel",
+                        content: `
+                            <div class="img-container">
+                                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=500&q=80" alt="Rules">
+                            </div>
+                            <p class="text-center text-slate-600 mb-3 font-bold">Use this when someone ELSE makes the rule.</p>
+                            <div class="bg-blue-50 p-4 rounded-xl border-2 border-blue-200 text-sm font-bold text-slate-700 space-y-2">
+                                <p><span class="text-candy-blue text-lg">HAVE TO</span> = I / You / We / They</p>
+                                <p class="bg-white p-2 rounded border">"I <b>have to</b> wear a uniform."</p>
+                                <hr>
+                                <p><span class="text-candy-pink text-lg">HAS TO</span> = He / She / It</p>
+                                <p class="bg-white p-2 rounded border">"She <b>has to</b> finish her work."</p>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Negative & Question",
+                        icon: "fa-question-circle",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-600 mb-3 font-bold">We need 'Do/Does' for help!</p>
+                                <div class="grid grid-cols-2 gap-3 text-sm font-bold">
+                                    <div class="bg-blue-100 p-3 rounded-lg border border-blue-300">
+                                        <p class="text-blue-800 text-xs uppercase mb-1">Negative</p>
+                                        <p>"I <b>don't</b> have to go."</p>
+                                        <p>"She <b>doesn't</b> have to go."</p>
+                                    </div>
+                                    <div class="bg-purple-100 p-3 rounded-lg border border-purple-300">
+                                        <p class="text-purple-800 text-xs uppercase mb-1">Question</p>
+                                        <p>"<b>Do</b> you have to go?"</p>
+                                        <p>"<b>Does</b> she have to go?"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Have or Has?",
+                        rounds: [
+                            { q: "She ___ to clean her room.", opts: [{ label: "has", icon: "fa-check", correct: true }, { label: "have", icon: "fa-times", correct: false }] },
+                            { q: "We ___ to study for the test.", opts: [{ label: "have", icon: "fa-book", correct: true }, { label: "has", icon: "fa-times", correct: false }] },
+                            { q: "___ he have to work?", opts: [{ label: "Does", icon: "fa-question", correct: true }, { label: "Do", icon: "fa-times", correct: false }] }
+                        ]
+                    },
+                    {
+                        type: 'match',
+                        title: "Match Rule to Meaning",
+                        rounds: [
+                            { 
+                                q: "Match the sentence to its meaning",
+                                pairs: [
+                                    { left: "You have to stop.", right: "Red Light Rule" },
+                                    { left: "She has to wear a uniform.", right: "School Rule" },
+                                    { left: "I don't have to cook.", right: "No obligation" },
+                                    { left: "Do we have to pay?", right: "Asking about rules" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "I ___ go to the doctor.", opts: ["have to", "has to", "must to"], a: 0, why: "I takes 'have to'." },
+                    { q: "She ___ finish her homework.", opts: ["have to", "has to", "haved to"], a: 1, why: "She takes 'has to'." },
+                    { q: "___ you have to leave now?", opts: ["Do", "Does", "Are"], a: 0, why: "Questions use 'Do' with You." },
+                    { q: "He ___ have to work on Sundays.", opts: ["don't", "doesn't", "isn't"], a: 1, why: "He takes 'doesn't'." },
+                    { q: "'Have to' usually expresses...", opts: ["Opinion", "External Rule", "Ability"], a: 1, why: "Rules from outside (laws, bosses)." }
+                ]
+            },
+            {
+                id: 'mod_had_to',
+                title: '2. Had to (Past)',
+                icon: 'fa-history',
+                color: 'teal',
+                locked: true,
+                entry: {
+                    title: "Past Obligation",
+                    desc: "Talk about rules and necessities in the past using 'Had to'.",
+                    btn: "Go Back ▶"
+                },
+                steps: [
+                    { 
+                        title: "The Past Form", 
+                        icon: "fa-clock",
+                        content: `
+                            <div class="img-container">
+                                <img src="https://images.unsplash.com/photo-1501139083538-0139583c61df?auto=format&fit=crop&w=500&q=80" alt="Old Clock">
+                            </div>
+                            <p class="text-center text-slate-600 mb-2 font-bold">Yesterday's Rules.</p>
+                            <div class="bg-teal-50 p-4 rounded-xl text-center border-2 border-teal-200">
+                                <p class="text-teal-900 text-lg font-black">"I <span class="text-candy-teal">HAD TO</span> work yesterday."</p>
+                                <p class="text-xs text-slate-500 mt-2 font-bold">HAD TO is used for everyone (I, You, He, She, They)!</p>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Negative & Question",
+                        icon: "fa-undo",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-600 mb-2 font-bold">Use 'Did' for the past.</p>
+                                <div class="bg-white p-3 rounded-lg border-2 border-teal-200 shadow-sm text-sm font-bold">
+                                    <p class="mb-2">Negative: "I <span class="text-candy-red">didn't</span> have to go."</p>
+                                    <p>Question: "<span class="text-candy-blue">Did</span> you have to wait?"</p>
+                                </div>
+                                <p class="text-xs text-orange-500 mt-2 font-bold">Note: After 'Did', use 'Have to' (not Had to).</p>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Past or Present?",
+                        rounds: [
+                            { q: "I ___ finish the report yesterday.", opts: [{ label: "had to", icon: "fa-history", correct: true }, { label: "have to", icon: "fa-clock", correct: false }] },
+                            { q: "She ___ go to school every day.", opts: [{ label: "has to", icon: "fa-calendar-day", correct: true }, { label: "had to", icon: "fa-calendar-times", correct: false }] },
+                            { q: "___ you have to pay last night?", opts: [{ label: "Did", icon: "fa-question", correct: true }, { label: "Do", icon: "fa-question-circle", correct: false }] }
+                        ]
+                    },
+                    {
+                        type: 'fixer',
+                        title: "Fix the Past",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>I didn't had to go.</span>", opts: ["I didn't have to go.", "I hadn't go.", "I didn't went."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>She had to went.</span>", opts: ["She had to go.", "She has to went.", "She must went."], correct: 0 }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "Yesterday, I ___ wake up early.", opts: ["have to", "had to", "must"], a: 1, why: "Past obligation." },
+                    { q: "We ___ wait for the bus last night.", opts: ["had to", "has to", "must to"], a: 0, why: "Past plural." },
+                    { q: "___ you have to work last weekend?", opts: ["Do", "Did", "Have"], a: 1, why: "Past question uses 'Did'." },
+                    { q: "He ___ didn't have to pay.", opts: ["yesterday", "tomorrow", "now"], a: 0, why: "Past time marker." },
+                    { q: "I didn't ___ cook dinner.", opts: ["had to", "have to", "has to"], a: 1, why: "After 'didn't', use base form 'have to'." }
+                ]
+            },
+            {
+                id: 'mod_need',
+                title: '3. Need to',
+                icon: 'fa-exclamation-circle',
+                color: 'orange',
+                locked: true,
+                entry: {
+                    title: "Necessity",
+                    desc: "It is important or necessary to do something. Not a rule, but a need.",
+                    btn: "Check Needs ▶"
+                },
+                steps: [
+                    { 
+                        title: "Need to", 
+                        icon: "fa-check-circle",
+                        content: `
+                            <div class="space-y-3 text-sm font-bold text-slate-700">
+                                <div class="bg-orange-50 p-3 rounded border-l-4 border-orange-500">
+                                    <span class="text-orange-600 text-lg font-black">Necessity:</span> <br> "I <b>need to</b> drink water." (Important)
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded border-l-4 border-orange-500">
+                                    <span class="text-orange-600 text-lg font-black">Requirement:</span> <br> "We <b>need to</b> buy tickets."
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Don't Need to",
+                        icon: "fa-times-circle",
+                        content: `
+                            <div class="text-center">
+                                <div class="img-container">
+                                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80" alt="Relaxing">
+                                </div>
+                                <p class="text-slate-600 mb-2 font-bold">No necessity.</p>
+                                <div class="bg-white p-3 rounded-lg border-2 border-slate-300 text-sm font-black">
+                                    "You <span class="text-candy-red">don't need to</span> rush." <br>
+                                    "She <span class="text-candy-red">doesn't need to</span> pay."
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'yesno',
+                        title: "Is it Necessary?",
+                        rounds: [
+                            { q: "You need to drink water to live. (Is it necessary?)", ans: true, feedback: "Yes! Essential for life." },
+                            { q: "You need to wear a funny hat to school. (Is it necessary?)", ans: false, feedback: "No! Not a requirement." },
+                            { q: "You need to study to pass the exam. (Is it necessary?)", ans: true, feedback: "Yes! Important for success." }
+                        ]
+                    },
+                    {
+                        type: 'fixer',
+                        title: "Fix the Need",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>He need to go.</span>", opts: ["He needs to go.", "He needing to go.", "He need go."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>We no need to pay.</span>", opts: ["We don't need to pay.", "We not need pay.", "We need not to paying."], correct: 0 }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "I'm thirsty. I ___ drink water.", opts: ["need to", "need", "needs"], a: 0, why: "Need + To + Verb." },
+                    { q: "She ___ to buy a new phone.", opts: ["needs", "need", "needing"], a: 0, why: "She + Needs." },
+                    { q: "You ___ bring food. There is plenty here.", opts: ["don't need to", "need to", "must"], a: 0, why: "Lack of necessity." },
+                    { q: "Do we ___ leave now?", opts: ["need", "need to", "needs"], a: 1, why: "Do we need TO..." },
+                    { q: "It's a holiday! We ___ work.", opts: ["don't need to", "need to", "needs not"], a: 0, why: "Not necessary." }
+                ]
+            },
+            {
+                id: 'mod_ought',
+                title: '4. Ought to',
+                icon: 'fa-balance-scale',
+                color: 'pink',
+                locked: true,
+                entry: {
+                    title: "Moral Duty",
+                    desc: "It means the same as 'Should', but sounds a bit more formal or like a duty.",
+                    btn: "Do Good ▶"
+                },
+                steps: [
+                    { 
+                        title: "The Right Thing", 
+                        icon: "fa-heart",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-600 mb-3 font-bold">Use this for advice or moral obligation.</p>
+                                <div class="bg-pink-100 p-4 rounded-xl border-2 border-pink-200">
+                                    <p class="font-black text-pink-800 text-lg">"You <span class="text-candy-pink">OUGHT TO</span> help her."</p>
+                                    <p class="text-xs text-slate-500 mt-1">(It's the right thing to do)</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "The Structure",
+                        icon: "fa-puzzle-piece",
+                        content: `
+                            <div class="text-center">
+                                <div class="img-container">
+                                    <img src="https://images.unsplash.com/photo-1544716278-e513176f20b5?auto=format&fit=crop&w=500&q=80" alt="Puzzle">
+                                </div>
+                                <p class="text-slate-600 mb-2 text-sm font-bold">Always use 'TO'!</p>
+                                <div class="bg-purple-100 p-3 rounded-lg border-2 border-purple-200 font-bold text-purple-900 space-y-2">
+                                    <p>Ought + <span class="text-candy-pink">TO</span> + Verb</p>
+                                    <p class="text-xs text-red-500 line-through">You ought help.</p>
+                                    <p class="text-green-600">You ought <b>TO</b> help.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'builder',
+                        title: "Build Advice",
+                        rounds: [
+                            { q: "Build: You ought to sleep.", parts: ["You", "ought", "to", "sleep."] },
+                            { q: "Build: We ought to help.", parts: ["We", "ought", "to", "help."] },
+                            { q: "Build: They ought to study.", parts: ["They", "ought", "to", "study."] }
+                        ]
+                    },
+                    {
+                        type: 'match',
+                        title: "Problem & Ought To",
+                        rounds: [
+                            { 
+                                q: "Give the right advice",
+                                pairs: [
+                                    { left: "I feel sick.", right: "You ought to see a doctor." },
+                                    { left: "She is tired.", right: "She ought to rest." },
+                                    { left: "It is late.", right: "We ought to go home." },
+                                    { left: "The room is dirty.", right: "You ought to clean it." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "You ___ apologize to him.", opts: ["ought to", "ought", "should to"], a: 0, why: "Ought needs 'to'." },
+                    { q: "We ___ be kind to others.", opts: ["ought to", "must to", "have"], a: 0, why: "Moral duty." },
+                    { q: "___ we to tell them?", opts: ["Ought", "Should", "Can"], a: 0, why: "Ought works with 'to'." },
+                    { q: "She ___ practice more.", opts: ["ought to", "oughts to", "should to"], a: 0, why: "No 's' on ought." },
+                    { q: "It implies a ___ duty.", opts: ["Legal", "Moral", "Physical"], a: 1, why: "Right thing to do." }
+                ]
+            },
+            {
+                id: 'mod_mistakes',
+                title: '5. Common Mistakes',
+                icon: 'fa-exclamation-triangle',
+                color: 'red',
+                locked: true,
+                entry: {
+                    title: "Don't Have To vs. Mustn't",
+                    desc: "This is the biggest mistake learners make! One is a choice, one is forbidden.",
+                    btn: "Solve It ▶"
+                },
+                steps: [
+                    { 
+                        title: "The Big Difference", 
+                        icon: "fa-balance-scale-right",
+                        content: `
+                            <div class="grid grid-cols-2 gap-3 text-center">
+                                <div class="bg-green-100 p-3 rounded-lg border-2 border-green-300">
+                                    <p class="text-green-800 font-black text-sm">DON'T HAVE TO</p>
+                                    <p class="text-xs text-slate-500 mt-1">Not necessary. You can if you want.</p>
+                                    <i class="fas fa-thumbs-up text-2xl text-green-500 mt-2"></i>
+                                </div>
+                                <div class="bg-red-100 p-3 rounded-lg border-2 border-red-300">
+                                    <p class="text-red-800 font-black text-sm">MUSTN'T</p>
+                                    <p class="text-xs text-slate-500 mt-1">Forbidden! Do not do it.</p>
+                                    <i class="fas fa-ban text-2xl text-red-500 mt-2"></i>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "The 'To' Trap",
+                        icon: "fa-link",
+                        content: `
+                            <div class="text-center">
+                                <p class="text-slate-700 mb-2 font-bold">Watch where you put 'TO'!</p>
+                                <div class="bg-white p-3 rounded-lg border-2 border-red-200 shadow-sm space-y-2">
+                                    <p class="text-green-600 font-bold">Have <span class="underline">TO</span> go.</p>
+                                    <p class="text-green-600 font-bold">Ought <span class="underline">TO</span> go.</p>
+                                    <p class="text-green-600 font-bold">Need <span class="underline">TO</span> go.</p>
+                                    <hr>
+                                    <p class="text-red-600 font-bold">Must <span class="line-through">to</span> go. (WRONG!)</p>
+                                    <p class="text-green-600 font-bold">Must go. (RIGHT!)</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                games: [
+                    {
+                        type: 'picker',
+                        title: "Choice or Rule?",
+                        rounds: [
+                            { q: "It's Sunday. You ___ go to school.", opts: [{ label: "don't have to", icon: "fa-bed", correct: true }, { label: "mustn't", icon: "fa-ban", correct: false }] },
+                            { q: "You ___ smoke in the hospital.", opts: [{ label: "mustn't", icon: "fa-ban", correct: true }, { label: "don't have to", icon: "fa-smoking", correct: false }] },
+                            { q: "The soup is optional. You ___ eat it.", opts: [{ label: "don't have to", icon: "fa-utensil-spoon", correct: true }, { label: "mustn't", icon: "fa-times", correct: false }] }
+                        ]
+                    },
+                    {
+                        type: 'fixer',
+                        title: "Fix the Modal",
+                        rounds: [
+                            { q: "Fix: <span class='text-red-500'>I must to study.</span>", opts: ["I must study.", "I must studying.", "I have study."], correct: 0 },
+                            { q: "Fix: <span class='text-red-500'>She no have to go.</span>", opts: ["She doesn't have to go.", "She don't have to go.", "She not have to go."], correct: 0 }
+                        ]
+                    }
+                ],
+                quiz: [
+                    { q: "It's a secret. You ___ tell anyone.", opts: ["mustn't", "don't have to", "can't to"], a: 0, why: "Prohibition/Forbidden." },
+                    { q: "The museum is free. You ___ pay.", opts: ["don't have to", "mustn't", "shouldn't"], a: 0, why: "No obligation." },
+                    { q: "Which sentence is correct?", opts: ["I must go.", "I must to go."], a: 0, why: "Must never takes 'to'." },
+                    { q: "You ___ touch the fire!", opts: ["mustn't", "don't have to", "needn't"], a: 0, why: "Dangerous/Forbidden." },
+                    { q: "I have plenty of time. I ___ hurry.", opts: ["don't have to", "mustn't", "can't"], a: 0, why: "Not necessary." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            currentModule: 0,
+            currentQuestion: 0,
+            xp: 0,
+            maxXp: 400,
+            matchSelection: { left: null, right: null, leftVal: null },
+            quizScore: 0,
+            gameProgress: {}
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            renderNavigation();
+            switchTab('mod_have_to');
+        }
+
+        function goBack() {
+            console.log("Back clicked");
+        }
+
+        // --- NAVIGATION & RENDERING ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            desktopNav.innerHTML = modules.map(createNavItem).join('');
+            mobileNav.innerHTML = modules.map(createNavItemMobile).join('');
+        }
+
+        function createNavItem(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            // Dynamic colors for sidebar
+            const bgClass = `bg-candy-${mod.color}/10`;
+            const textClass = `text-candy-${mod.color}`;
+            
+            return `
+                <div id="d-btn-${mod.id}" 
+                     class="sidebar-item w-full text-left px-4 py-3 text-sm text-slate-500 flex items-center ${mod.locked ? 'locked' : ''}" 
+                     ${clickAction}>
+                    <div class="w-8 h-8 rounded-lg ${bgClass} flex items-center justify-center mr-3 ${textClass}">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    ${mod.title}
+                    ${mod.locked ? '<i class="fas fa-lock ml-auto text-slate-300"></i>' : ''}
+                </div>
+            `;
+        }
+
+        function createNavItemMobile(mod) {
+            const clickAction = mod.locked ? '' : `onclick="switchTab('${mod.id}')"`;
+            return `
+                <button id="m-btn-${mod.id}" 
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border-2 border-slate-200 bg-white text-slate-500 mr-2 flex items-center ${mod.locked ? 'locked opacity-50' : ''}" 
+                        ${clickAction}>
+                    <i class="fas ${mod.icon} mr-2"></i> ${mod.title}
+                </button>
+            `;
+        }
+
+        function switchTab(moduleId) {
+            const modIndex = modules.findIndex(m => m.id === moduleId);
+            if (modules[modIndex].locked) return;
+
+            state.currentModule = modIndex;
+            updateNavigation(moduleId);
+            renderModule(modules[modIndex]);
+        }
+
+        function updateNavigation(activeId) {
+            modules.forEach(mod => {
+                const dBtn = document.getElementById(`d-btn-${mod.id}`);
+                const mBtn = document.getElementById(`m-btn-${mod.id}`);
+                
+                // Color mapping for active state borders
+                const borderClass = `border-candy-${mod.color}`;
+                const textClass = `text-candy-${mod.color}`;
+
+                if (mod.id === activeId) {
+                    dBtn?.classList.add('active');
+                    mBtn?.classList.add(borderClass, textClass);
+                } else {
+                    dBtn?.classList.remove('active');
+                    mBtn?.classList.remove(borderClass, textClass);
+                }
+            });
+        }
+
+        function renderModule(module) {
+            const container = document.getElementById('main-content');
+            const stepsHTML = module.steps.length > 0 ? createStepsHTML(module) : '';
+            
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-12 fade-in pb-32">
+                    <!-- ENTRY SCREEN -->
+                    <section class="glass-panel p-10 text-center relative overflow-hidden bg-gradient-to-br from-white to-candy-${module.color}/10">
+                        <div class="absolute top-0 left-0 w-full h-4 bg-candy-${module.color}"></div>
+                        <h2 class="text-4xl md:text-5xl font-black text-slate-800 mb-4 brand-font tracking-tight mt-4">${module.entry.title}</h2>
+                        <p class="text-xl text-slate-600 mb-8 leading-relaxed font-bold">${module.entry.desc}</p>
+                        <button onclick="revealSection('learning-flow')" 
+                                class="bg-candy-${module.color} hover:bg-candy-${module.color}-dark text-white px-10 py-4 rounded-2xl font-black text-xl shadow-xl transition animate-bounce border-b-4 border-candy-${module.color}-dark active:border-b-0 active:translate-y-1">
+                            ${module.entry.btn}
+                        </button>
+                    </section>
+
+                    <div id="learning-flow" class="hidden space-y-12 slide-up">
+                        ${stepsHTML}
+
+                        <!-- GAME ZONE -->
+                        <div class="bg-slate-900 rounded-[2.5rem] p-8 relative overflow-hidden border-8 border-white shadow-2xl">
+                            <div class="absolute -right-10 -top-10 text-white opacity-5 transform rotate-12">
+                                <i class="fas fa-gamepad text-9xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white mb-8 relative z-10 flex items-center">
+                                <span class="bg-candy-${module.color} w-12 h-12 rounded-xl flex items-center justify-center mr-4 text-2xl shadow-lg">🎮</span> GAME ZONE
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                ${renderGames(module.games, module.color, module.id)}
+                            </div>
+                        </div>
+
+                        <!-- QUIZ -->
+                        <div class="text-center">
+                            <p class="text-slate-400 font-bold mb-2">Ready to master this level?</p>
+                            <button onclick="startQuiz('${module.id}', '${module.color}')" 
+                                    class="bg-white text-slate-800 border-4 border-slate-200 px-10 py-4 rounded-2xl font-black text-xl shadow-xl hover:bg-white transition">
+                                Start Quiz <i class="fas fa-star text-yellow-400 ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-area" class="hidden">
+                            <section class="bg-white rounded-[2rem] border-4 border-candy-${module.color}-dark p-8 shadow-2xl relative mt-8">
+                                <div id="question-container"></div>
+                            </section>
+                        </div>
+                        <div class="h-20"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createStepsHTML(module) {
+            return `
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    ${module.steps.map((step, index) => `
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-candy-${module.color}/20 hover:border-candy-${module.color} transition group cursor-pointer flex flex-col justify-between" 
+                             onclick="revealStepContent(this)">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-candy-${module.color}/20 flex items-center justify-center text-candy-${module.color} text-xl shadow-sm shrink-0">
+                                    <i class="fas ${step.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-700">${step.title}</h3>
+                            </div>
+                            <div class="tap-hint text-center py-8 text-slate-400 font-bold animate-pulse">
+                                <i class="fas fa-hand-pointer mb-2 text-2xl"></i><br>TAP TO REVEAL
+                            </div>
+                            <div class="content-reveal hidden fade-in h-full flex flex-col justify-between">
+                                ${step.content}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+        function renderGames(games, color, moduleId) {
+            return games.map((game, index) => `
+                <div id="game-container-${index}" class="bg-slate-800 p-6 rounded-2xl border-2 border-slate-700 shadow-lg relative transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                        <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (index + 1)}</h4>
+                        <span id="game-progress-${index}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                            Round 1/${game.rounds.length}
+                        </span>
+                    </div>
+                    ${getGameContent(game, index, color, moduleId)}
+                </div>
+            `).join('');
+        }
+
+        function getGameContent(game, index, color, moduleId) {
+            const gameKey = `${moduleId}-${index}`;
+            const currentRoundIdx = state.gameProgress[gameKey] || 0;
+            
+            if (currentRoundIdx >= game.rounds.length) {
+                return `
+                    <div class="text-center py-8 animate-pop">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Game Complete!</h4>
+                        <p class="text-slate-400">Great practice!</p>
+                        <button onclick="resetGame('${gameKey}', ${index}, '${color}', '${moduleId}')" class="mt-4 text-sm text-slate-500 hover:text-white underline">Play Again</button>
+                    </div>
+                `;
+            }
+
+            const roundData = game.rounds[currentRoundIdx];
+            return `<div id="round-content-${gameKey}" class="fade-in">${generateRoundHTML(game.type, roundData, index, color, gameKey, game.rounds.length)}</div>`;
+        }
+
+        function generateRoundHTML(type, data, index, color, gameKey, totalRounds) {
+             if(type === 'picker') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-6 text-lg">${data.q}</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${data.opts.map(opt => `
+                                <button onclick="checkPicker(this, ${opt.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}', '${state.currentModule}')" 
+                                        class="bg-slate-700 p-4 rounded-xl hover:bg-slate-600 transition group relative flex flex-col items-center gap-2 border-2 border-slate-600">
+                                    <i class="fas ${opt.icon} text-3xl text-slate-400 group-hover:text-white transition"></i>
+                                    <span class="text-sm font-bold text-slate-300 group-hover:text-white">${opt.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="picker-feedback mt-4 h-6 text-lg font-bold"></div>
+                    </div>`;
+            } else if (type === 'match') {
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4 text-lg">${data.q}</p>
+                        <div class="flex justify-between gap-4">
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${data.pairs.map((pair, idx) => `
+                                    <button onclick="handleMatch(this, 'left', ${idx}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn left w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-sm border-2 border-transparent">${pair.left}</button>
+                                `).join('')}
+                            </div>
+                            <div class="flex flex-col gap-2 w-1/2">
+                                ${[...data.pairs].sort(() => Math.random() - 0.5).map(pair => `
+                                    <button onclick="handleMatch(this, 'right', '${pair.right}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="match-btn right w-full bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-sm border-2 border-transparent" data-val="${pair.right}">${pair.right}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="match-feedback mt-4 font-bold text-green-400 h-8"></div>
+                    </div>`;
+            } else if (type === 'yesno') {
+                return `
+                    <div class="text-center">
+                        <p class="text-2xl font-black text-white mb-6">"${data.q}"</p>
+                        <div class="flex justify-center gap-6">
+                            <button onclick="checkYesNo(this, true, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="yes-btn bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-green-700 active:border-b-0 active:translate-y-1">
+                                YES
+                            </button>
+                            <button onclick="checkYesNo(this, false, ${data.ans}, '${data.feedback}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" 
+                                    class="no-btn bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg transition border-b-4 border-red-700 active:border-b-0 active:translate-y-1">
+                                NO
+                            </button>
+                        </div>
+                        <div class="yn-feedback mt-4 h-auto text-lg font-bold text-yellow-300"></div>
+                    </div>`;
+            } else if (type === 'builder') {
+                const shuffled = [...data.parts].sort(() => Math.random() - 0.5);
+                return `
+                    <div class="text-center">
+                        <p class="text-slate-300 font-bold mb-4">${data.q}</p>
+                        <div id="build-zone-${index}" class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl p-4 min-h-[60px] flex gap-2 mb-4 flex-wrap justify-center"></div>
+                        <div class="flex gap-2 justify-center flex-wrap">
+                            ${shuffled.map(part => `<button onclick="moveWord(this, 'build-zone-${index}', '${data.parts.join(' ')}', '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-white text-slate-800 px-4 py-2 rounded-lg font-bold shadow hover:bg-candy-purple transition">${part}</button>`).join('')}
+                        </div>
+                        <div id="build-feedback-build-zone-${index}" class="mt-3 font-bold text-green-400 hidden"></div>
+                    </div>`;
+            } else if (type === 'fixer') {
+                 return `
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-slate-300 mb-4">${data.q}</p>
+                        <div class="flex flex-col gap-3">
+                            ${data.opts.map((opt, idx) => `
+                                <button onclick="checkFixer(this, ${idx}, ${data.correct}, '${gameKey}', ${totalRounds}, ${index}, '${color}')" class="bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-candy-${color} transition text-lg border-2 border-slate-600">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div class="fixer-feedback mt-4 h-8 text-xl font-bold"></div>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function nextRound(gameKey, gameIndex, color, moduleId) {
+            if (!state.gameProgress[gameKey]) state.gameProgress[gameKey] = 0;
+            state.gameProgress[gameKey]++;
+            
+            const module = modules.find(m => m.id === moduleId) || modules[state.currentModule];
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+            const progressEl = document.getElementById(`game-progress-${gameIndex}`);
+            if(progressEl) {
+                const nextR = Math.min(state.gameProgress[gameKey] + 1, game.rounds.length);
+                if (state.gameProgress[gameKey] < game.rounds.length) {
+                    progressEl.textContent = `Round ${nextR}/${game.rounds.length}`;
+                } else {
+                    progressEl.textContent = "Complete";
+                    progressEl.classList.replace('text-slate-400', 'text-green-400');
+                }
+            }
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold ${state.gameProgress[gameKey] >= game.rounds.length ? 'text-green-400' : 'text-slate-400'} bg-slate-900 px-2 py-1 rounded-lg">
+                        ${state.gameProgress[gameKey] >= game.rounds.length ? 'Complete' : `Round ${state.gameProgress[gameKey] + 1}/${game.rounds.length}`}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, module.id)}
+            `;
+        }
+
+        function resetGame(gameKey, gameIndex, color, moduleId) {
+            state.gameProgress[gameKey] = 0;
+            const module = modules.find(m => m.id === moduleId);
+            const game = module.games[gameIndex];
+            const container = document.getElementById(`game-container-${gameIndex}`);
+            
+             container.innerHTML = `
+                <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                    <h4 class="text-white font-bold text-lg">${game.title || 'Game ' + (gameIndex + 1)}</h4>
+                    <span id="game-progress-${gameIndex}" class="text-xs font-bold text-slate-400 bg-slate-900 px-2 py-1 rounded-lg">
+                        Round 1/${game.rounds.length}
+                    </span>
+                </div>
+                ${getGameContent(game, gameIndex, color, moduleId)}
+            `;
+        }
+
+
+        // --- INTERACTION HANDLERS ---
+        function revealSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden');
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+
+        function revealStepContent(element) {
+            element.querySelector('.content-reveal').classList.remove('hidden');
+            element.querySelector('.tap-hint').classList.add('hidden');
+        }
+
+        function addXP(amount) {
+            state.xp = Math.min(state.xp + amount, state.maxXp);
+            document.getElementById('xp-bar').style.width = `${(state.xp / state.maxXp) * 100}%`;
+            document.getElementById('xp-text').textContent = `${state.xp} XP`;
+        }
+
+        // --- GAME HANDLERS ---
+        function checkPicker(btn, correct, gameKey, total, idx, color, modId) {
+            const feedback = btn.parentElement.nextElementSibling;
+            if (correct) {
+                btn.classList.add('ring-4', 'ring-green-500', 'bg-green-900');
+                feedback.innerHTML = "<span class='text-green-400'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, modId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-900', 'border-red-500');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                feedback.innerHTML = "<span class='text-red-400'>Try again!</span>";
+            }
+        }
+
+        function checkYesNo(btn, choice, correct, txt, gameKey, total, idx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => b.style.pointerEvents = 'none');
+
+            if (choice === correct) {
+                btn.classList.remove('bg-green-500', 'bg-red-500');
+                btn.classList.add('bg-green-600');
+                feedback.innerHTML = "<span class='text-green-400'>Correct! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-600');
+                feedback.innerHTML = `<span class='text-red-400'>${txt || 'Try again!'}</span>`;
+                const correctBtn = correct ? buttons[0] : buttons[1];
+                correctBtn.classList.add('bg-green-600', 'border-green-300');
+            }
+        }
+
+        function moveWord(btn, zoneId, correctPhrase, gameKey, total, idx, color) {
+            const zone = document.getElementById(zoneId);
+            const feedback = document.getElementById(`build-feedback-${zoneId}`);
+            const moduleId = modules[state.currentModule].id;
+            
+            zone.appendChild(btn);
+            
+            const currentPhrase = Array.from(zone.children).map(c => c.textContent).join(' ');
+            
+            if (currentPhrase === correctPhrase) {
+                feedback.textContent = "Perfect! ✓";
+                feedback.classList.remove('hidden');
+                addXP(20);
+                setTimeout(() => nextRound(gameKey, idx, color, moduleId), 1000);
+            } else if (currentPhrase.length >= correctPhrase.length) {
+                setTimeout(() => {
+                    Array.from(zone.children).forEach(child => child.parentElement.parentElement.children[2].appendChild(child));
+                    feedback.classList.add('hidden');
+                }, 1000);
+            }
+        }
+
+        function checkFixer(btn, idx, correctIdx, gameKey, total, gameIdx, color) {
+            const feedback = btn.parentElement.nextElementSibling;
+            const moduleId = modules[state.currentModule].id;
+            if(idx === correctIdx) {
+                btn.classList.replace('bg-slate-700', 'bg-green-500');
+                feedback.innerHTML = "<span class='text-green-400'>Perfect! <i class='fas fa-check'></i></span>";
+                addXP(10);
+                setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+            } else {
+                btn.classList.add('shake', 'bg-red-500');
+                setTimeout(() => btn.classList.remove('shake', 'bg-red-500'), 500);
+            }
+        }
+
+        function handleMatch(btn, side, value, gameKey, total, gameIdx, color) {
+            btn.classList.add('bg-blue-600', 'border-blue-300');
+            const container = btn.closest('.text-center');
+            const feedback = container.querySelector('.match-feedback');
+            const moduleIndex = state.currentModule;
+            const moduleId = modules[moduleIndex].id;
+            
+            const roundIdx = state.gameProgress[gameKey] || 0;
+            const currentRoundData = modules[moduleIndex].games[gameIdx].rounds[roundIdx];
+
+            if (side === 'left') {
+                if (state.matchSelection.left) state.matchSelection.left.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.left = btn;
+                state.matchSelection.leftVal = currentRoundData.pairs[value].right;
+            } else {
+                if (state.matchSelection.right) state.matchSelection.right.classList.remove('bg-blue-600', 'border-blue-300');
+                state.matchSelection.right = btn;
+            }
+
+            if (state.matchSelection.left && state.matchSelection.right) {
+                const isMatch = state.matchSelection.right.dataset.val === state.matchSelection.leftVal;
+                
+                if (isMatch) {
+                    state.matchSelection.left.classList.add('opacity-0', 'pointer-events-none');
+                    state.matchSelection.right.classList.add('opacity-0', 'pointer-events-none');
+                    feedback.textContent = "Match!";
+                    addXP(10);
+                    state.matchSelection = { left: null, right: null, leftVal: null };
+                    
+                    const hiddenBtns = container.querySelectorAll('.opacity-0').length;
+                    if(hiddenBtns >= currentRoundData.pairs.length * 2) {
+                        setTimeout(() => nextRound(gameKey, gameIdx, color, moduleId), 1000);
+                    }
+                } else {
+                    state.matchSelection.left.classList.add('shake', 'bg-red-500');
+                    state.matchSelection.right.classList.add('shake', 'bg-red-500');
+                    setTimeout(() => {
+                        [state.matchSelection.left, state.matchSelection.right].forEach(b => b?.classList.remove('shake', 'bg-red-500', 'bg-blue-600', 'border-blue-300'));
+                        state.matchSelection = { left: null, right: null, leftVal: null };
+                    }, 500);
+                }
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(moduleId, color) {
+            state.currentQuestion = 0;
+            state.quizScore = 0;
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('hidden');
+            quizArea.scrollIntoView({ behavior: 'smooth' });
+            showQuestion(moduleId, color);
+        }
+
+        function showQuestion(moduleId, color) {
+            const module = modules.find(m => m.id === moduleId);
+            const question = module.quiz[state.currentQuestion];
+            const container = document.getElementById('question-container');
+            const progress = (state.currentQuestion / 5) * 100;
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Question ${state.currentQuestion + 1} / 5</span>
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-candy-${color}" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-2xl font-black text-slate-800 mb-8 leading-snug">${question.q}</p>
+                    <div class="grid gap-4">
+                        ${question.opts.map((option, index) => `
+                            <button onclick="handleAnswer('${moduleId}', ${index}, ${question.a}, '${color}')" 
+                                    class="w-full text-left px-8 py-5 rounded-2xl border-4 border-slate-100 text-slate-600 font-bold text-lg hover:bg-candy-${color} hover:text-white hover:border-candy-${color} transition quiz-opt-btn group">
+                                <span class="inline-block w-10 h-10 rounded-full bg-slate-200 text-slate-500 text-center leading-10 mr-4 font-black group-hover:bg-white group-hover:text-candy-${color}">${String.fromCharCode(65 + index)}</span>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 hidden"></div>
+                    <button id="next-quiz-btn" onclick="nextQuestion('${moduleId}', '${color}')" class="hidden mt-8 w-full bg-slate-800 text-white py-4 rounded-2xl font-black hover:bg-black transition text-xl shadow-xl">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAnswer(moduleId, selected, correct, color) {
+            const feedback = document.getElementById('quiz-feedback');
+            const nextButton = document.getElementById('next-quiz-btn');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const module = modules.find(m => m.id === moduleId);
+
+            buttons.forEach(btn => btn.classList.add('pointer-events-none', 'opacity-50'));
+            buttons[selected].classList.remove('opacity-50');
+
+            if (selected === correct) {
+                state.quizScore++;
+                buttons[selected].classList.replace('border-slate-100', 'border-green-500');
+                buttons[selected].classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<div class="p-5 bg-green-50 text-green-800 rounded-2xl border-2 border-green-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-check-circle text-3xl mr-4 text-green-500"></i><div>Correct!<br><span class="text-sm font-normal text-green-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+                addXP(20);
+            } else {
+                buttons[selected].classList.replace('border-slate-100', 'border-red-500');
+                buttons[selected].classList.add('bg-red-100', 'text-red-800', 'shake');
+                buttons[correct].classList.remove('opacity-50');
+                buttons[correct].classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                feedback.innerHTML = `<div class="p-5 bg-red-50 text-red-800 rounded-2xl border-2 border-red-200 font-bold text-lg flex items-center shadow-sm"><i class="fas fa-times-circle text-3xl mr-4 text-red-500"></i><div>Oops!<br><span class="text-sm font-normal text-red-700">${module.quiz[state.currentQuestion].why}</span></div></div>`;
+            }
+
+            feedback.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (state.currentQuestion === 4) {
+                nextButton.innerHTML = `Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>`;
+                nextButton.onclick = checkQuizResults;
+            }
+        }
+
+        function nextQuestion(moduleId, color) {
+            state.currentQuestion++;
+            showQuestion(moduleId, color);
+        }
+
+        function checkQuizResults() {
+            if (state.quizScore >= 3) {
+                const modal = document.getElementById('completion-modal');
+                modal.classList.remove('hidden');
+                triggerConfetti();
+                
+                if (state.currentModule < modules.length - 1) {
+                    modules[state.currentModule + 1].locked = false;
+                    renderNavigation();
+                }
+            } else {
+                document.getElementById('quiz-score-display').textContent = state.quizScore;
+                document.getElementById('quiz-failed-modal').classList.remove('hidden');
+            }
+        }
+
+        function retryQuiz() {
+            document.getElementById('quiz-failed-modal').classList.add('hidden');
+            startQuiz(modules[state.currentModule].id, modules[state.currentModule].color);
+        }
+
+        function nextModule() {
+            document.getElementById('completion-modal').classList.add('hidden');
+            if (state.currentModule < modules.length - 1) {
+                switchTab(modules[state.currentModule + 1].id);
+            }
+        }
+
+        // --- VISUAL FX ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = Array.from({ length: 100 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10,
+                r: Math.random() * 6 + 4,
+                c: ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)],
+                vx: Math.random() * 4 - 2,
+                vy: Math.random() * 4 + 2
+            }));
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                if (particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+        function completeLesson() {
+    window.dispatchEvent(new Event("lessonCompleted"));
+}
+    </script>
+    <script src="../../js/progress-tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeevan Kaushal| Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f4f8; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease; }
+        .progress-circle { transition: stroke-dashoffset 0.8s ease-in-out; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+            <div>
+                <h1 class="text-4xl font-extrabold text-slate-900">Welcome, <span id="display-name" class="text-indigo-600">Student</span>!</h1>
+                <p class="text-slate-500 font-medium mt-1">Roll ID: <span id="display-roll" class="text-slate-800 font-bold">---</span></p>
+            </div>
+            <div class="flex gap-4">
+                <button id="cert-btn" onclick="downloadCertificate()" class="hidden px-6 py-3 bg-green-600 text-white font-bold rounded-2xl hover:bg-green-700 transition shadow-lg flex items-center gap-2">
+                    <i class="fas fa-file-pdf"></i> Download Certificate
+                </button>
+                <button onclick="logout()" class="p-3 bg-white text-red-500 rounded-2xl border border-red-50 hover:bg-red-50 transition shadow-sm">
+                    <i class="fas fa-power-off"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-[2.5rem] shadow-sm flex flex-col items-center text-center">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Course Progress</p>
+                <div class="relative w-40 h-40 mb-6">
+                    <svg class="w-full h-full">
+                        <circle cx="80" cy="80" r="70" stroke="#f1f5f9" stroke-width="12" fill="transparent" />
+                        <circle cx="80" cy="80" r="70" stroke="#4f46e5" stroke-width="12" fill="transparent" 
+                                stroke-dasharray="439.8" stroke-dashoffset="439.8" id="progress-ring"
+                                class="progress-circle" stroke-linecap="round" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-3xl font-black text-slate-800"><span id="completion-percent">0</span>%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-8 rounded-[3rem] border-b-8 border-orange-500 flex items-center gap-6">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl"><i class="fas fa-fire"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Current Streak</p>
+                        <h2 class="text-4xl font-black text-slate-800" id="streak-current">0</h2>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-[3rem] border-b-8 border-indigo-500 flex items-center gap-6">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl"><i class="fas fa-trophy"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Longest Streak</p>
+                        <h2 class="text-4xl font-black text-slate-800" id="streak-longest">0</h2>
+                    </div>
+                </div>
+
+                <div id="sub-panel" class="lg:col-span-2 glass-card p-8 rounded-[3rem] flex items-center justify-between">
+                    <div>
+                        <h3 id="sub-status-title" class="text-xl font-bold text-slate-900">Account Status</h3>
+                        <p id="sub-status-desc" class="text-slate-500 font-medium">Loading subscription details...</p>
+                    </div>
+                    <button id="razorpay-btn" onclick="startRazorpay()" class="hidden px-8 py-4 bg-slate-900 text-white font-bold rounded-xl hover:bg-indigo-600 transition shadow-xl">
+                        Upgrade to PRO (₹100)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> <script>
+        const API_URL = "https://jeevankaushal-backend.onrender.com/api/v1";
+
+        async function loadUserData(){
+
+    const token = localStorage.getItem("jwt_token");
+
+    if(!token){
+        window.location.href="login.html";
+        return;
+    }
+
+    try{
+
+        const res = await fetch(`${API_URL}/user/me`, {
+    method: "GET",
+    headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+    }
+});
+
+        if(!res.ok){
+            throw new Error("Session expired");
+        }
+
+        const userData = await res.json();
+
+        /* -------- BASIC USER INFO -------- */
+
+        document.getElementById("display-name").innerText = userData.name;
+        document.getElementById("display-roll").innerText = userData.loginIdentifier;
+
+        document.getElementById("streak-current").innerText = userData.currentStreak || 0;
+        document.getElementById("streak-longest").innerText = userData.longestStreak || 0;
+
+
+        /* -------- PROGRESS CIRCLE -------- */
+
+        const percent = userData.courseCompletionPercentage || 0;
+        // PAYWALL LOGIC
+if (!userData.isSubscribed && percent >= 10) {
+
+    alert("Free course limit reached. Please upgrade to continue.");
+
+    startRazorpay(); // open payment popup
+}
+
+        document.getElementById("completion-percent").innerText = percent.toFixed(1);
+
+        const ring = document.getElementById("progress-ring");
+
+        const circumference = 439.8;
+
+        ring.style.strokeDashoffset =
+            circumference - (percent / 100) * circumference;
+
+
+        /* -------- SUBSCRIPTION -------- */
+
+        const subBtn = document.getElementById("razorpay-btn");
+
+        if(userData.subscribed){
+
+            document.getElementById("sub-status-title").innerText = "PRO Member";
+            document.getElementById("sub-status-desc").innerText = "Full content unlocked!";
+
+            subBtn.classList.add("hidden");
+
+        }else{
+
+            document.getElementById("sub-status-title").innerText = "Free Account";
+            document.getElementById("sub-status-desc").innerText = "Limited access (10% content).";
+
+            subBtn.classList.remove("hidden");
+        }
+
+
+        /* -------- CERTIFICATE -------- */
+
+        const certBtn = document.getElementById("cert-btn");
+
+        if(userData.isCourseCompleted || percent >= 100){
+            certBtn.classList.remove("hidden");
+        }
+
+    }
+    catch(err){
+
+        console.error(err);
+
+        localStorage.clear();
+
+        window.location.href="login.html";
+
+    }
+}
+
+        async function startRazorpay() {
+            const userData = JSON.parse(localStorage.getItem("user_data"));
+            const token = localStorage.getItem("jwt_token");
+
+            try {
+                const orderRes = await fetch(`${API_URL}/course/create-order`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+                    body: JSON.stringify({ loginIdentifier: userData.loginIdentifier })
+                });
+                const orderData = await orderRes.json();
+
+                const options = {
+                    "key": "YOUR_RAZORPAY_KEY", 
+                    "amount": orderData.amount,
+                    "order_id": orderData.id,
+                    "handler": async function (response) {
+                        const verifyRes = await fetch(`${API_URL}/course/verify-payment`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                                loginIdentifier: userData.loginIdentifier
+                            })
+                        });
+
+                        if (verifyRes.ok) {
+                            const updatedUser = await verifyRes.json();
+                            localStorage.setItem("user_data", JSON.stringify(updatedUser));
+                            location.reload();
+                        }
+                    }
+                };
+                new Razorpay(options).open();
+            } catch (err) { alert("Could not start payment."); }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.replace("login.html");
+        }
+
+        window.onload = loadUserData;
+    </script>
+</body>
+</html>
